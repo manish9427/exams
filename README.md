@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (default `http://localhost:5173`). Production build: `npm run build`.
+Open the URL shown in the terminal (default `http://localhost:5173`). Production build: `npm run build`. Unit tests: `npm test` (7 tests covering linear equations, quadratics, percentages, ratios, geometry, unknown types and every question in all banks).
 
 ## Navbar switcher
 
@@ -25,8 +25,8 @@ The exam tabs at the top switch between the three exams. Switching resets the te
 
 A **Practice Day** dropdown appears in the navbar when Station Master is selected:
 
-- **Day 1** — the original 100-question paper (`src/data/stationMaster.js`)
-- **Day 2** — a fresh 100-question paper with new questions and two new RC passages (`src/data/stationMasterDay2.js`), selected by default
+- **Day 1** — the 100-question practice paper imported from `RRB Station Master - Day 1 Practice Paper.pdf`, including its passenger-traffic table, beverage Venn data and Kavach RC passage (`src/data/day1Pdf.js`)
+- **Day 2** — a fresh 100-question paper with new questions and two new RC passages (`src/data/stationMasterDay2.js`), selected by default. This will be replaced when the Day 2 PDF is supplied; only the question/passage data changes.
 
 Both days use the same official 60/20/20 pattern, 120-minute timer and 1/3 negative marking. Switching days resets the test to that day's instructions screen, and the chosen day is shown on the instructions, exam header and result screen. Add future days by appending a `{ id, label, subtitle, questions, passages }` entry to the `days` array in `src/data/exams.js`.
 
@@ -34,7 +34,7 @@ Both days use the same official 60/20/20 pattern, 120-minute timer and 1/3 negat
 
 - **Save my progress**: every finished test (full paper or topic quiz) is saved in browser local storage with score, accuracy, date, exam and day. The **📊 Progress** button in the navbar opens a drawer with totals, best score, recent attempts, a **Download backup** / **Import backup** pair for a JSON file, and a button to restart the 4-week plan.
 - **Week-wise topic tracker**: a 4-week plan per exam, calculated from the date you first opened the app. The current week is highlighted on the instructions screen and in the progress drawer; you can switch weeks manually to see each week's focus topics.
-- **Short tricks**: a topic-wise tricks library on the instructions screen, plus an inline "⚡ Quick Trick" card below every exam question (with expandable extra tips).
+- **Step-by-Step Solution card**: shown under every question and built by the strictly guarded generator in `src/data/questionTricks.js`. The card title is **⚡ Step-by-Step Solution** and it always contains four parts: numbered solving steps taken from the same approach as the post-submit explanation, a **Formula / Rule Used** box with the general law/formula (or Key Concept for RC and factual questions), a **Quick Tip** box with a topic-specific exam shortcut, and a **Watch out** box with that topic's common trap. Rules are topic-guarded (a quadratic rule only fires for x², conceptual RC never gets a fake equation, work problems legitimately use LCM), and unknown types get a generic breakdown. No question text or raw parameter lists are injected.
 - **Topic-wise exams**: choose any topic from the current paper for a 10-question quiz (or fewer if the topic has fewer questions) with the normal palette, timer, marking and result review. Topic quizzes are saved separately in progress.
 
 ## Features

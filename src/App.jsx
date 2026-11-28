@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EXAMS, DEFAULT_EXAM_ID, DEFAULT_DAY_ID, getExam } from './data/exams.js'
 import { getQuestionsForTopic, getTopicCounts } from './data/topics.js'
-import { getInlineTips, getTrickGroups } from './data/tricks.js'
+import { getTrickGroups } from './data/tricks.js'
+import { getSolveTrick } from './data/questionTricks.js'
 import { getCurrentWeek, getPlan } from './data/planner.js'
 import { getVisual } from './data/visuals.js'
 import Visual from './components/Visual.jsx'
@@ -658,11 +659,12 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
   const [showSubmit, setShowSubmit] = useState(false)
   const [showInstructions, setShowInstructions] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [solutionOpen, setSolutionOpen] = useState(false)
   const submittedRef = useRef(false)
 
   const currentQuestion = questionById(currentId, exam.questions)
   const visual = getVisual(exam, currentId)
-  const inlineTips = getInlineTips(exam.id, currentQuestion.section)
+  const solveTrick = getSolveTrick(currentQuestion)
   const sectionList = questionsInSection(section, exam.questions)
   const currentNumberInSection = sectionList.findIndex((q) => q.id === currentId) + 1
 
@@ -905,20 +907,43 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
 
             <p className="question-text">{currentQuestion.text}</p>
 
-            {inlineTips.length > 0 && (
-              <div className="inline-trick">
-                <div className="inline-trick-head">⚡ Quick Trick</div>
-                <p>{inlineTips[0]}</p>
-                {inlineTips.length > 1 && (
-                  <details>
-                    <summary>More tricks for this topic</summary>
-                    <ul>
-                      {inlineTips.slice(1).map((tip) => <li key={tip}>{tip}</li>)}
-                    </ul>
-                  </details>
-                )}
+            <div className={`solution-card ${solutionOpen ? 'open' : ''}`}>
+              <div className="solution-head">
+                <span className="solution-bolt" aria-hidden="true">⚡</span>
+                <span className="solution-title">Step-by-Step Solution</span>
+                <button
+                  type="button"
+                  className="solution-toggle"
+                  aria-expanded={solutionOpen}
+                  aria-controls="solution-body"
+                  onClick={() => setSolutionOpen((value) => !value)}
+                >
+                  {solutionOpen ? 'Hide Solution' : 'Show Solution'}
+                  <span className="solution-chevron" aria-hidden="true">▾</span>
+                </button>
               </div>
-            )}
+              <div className="solution-body" id="solution-body" role="region" aria-label="Step-by-Step Solution">
+                <div className="solution-inner">
+                  <div className="solution-content">
+                    <ol className="solution-steps">
+                      {solveTrick.steps.map((step, i) => <li key={i}>{step}</li>)}
+                    </ol>
+                    <div className="solution-box formula-box">
+                      <strong>Formula / Rule Used</strong>
+                      <p>{solveTrick.formula}</p>
+                    </div>
+                    <div className="solution-box tip-box">
+                      <strong>Quick Tip</strong>
+                      <p>{solveTrick.quickTip}</p>
+                    </div>
+                    <div className="solution-box warning-box">
+                      <strong>Watch out</strong>
+                      <p>{solveTrick.watchOut}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             {currentQuestion.type === 'tita' ? (
               <div className="tita-box">
@@ -1009,6 +1034,7 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
                 <button
                   key={q.id}
                   className={`palette-btn ${status} ${currentId === q.id ? 'current' : ''}`}
+                  aria-current={currentId === q.id ? 'true' : undefined}
                   onClick={() => goTo(q.id)}
                   title={`Question ${index + 1} — ${status.replace('-', ' ')}`}
                 >
@@ -1297,28 +1323,40 @@ function ResultScreen({ exam, candidate, language, result, timeTaken, onRetake }
                           <p>{exam.passages[d.passageId].text}</p>
                         </div>
                       )}
-                      <div className="answer-comparison">
-                        <div>
-                          <span className="detail-label">Your Answer</span>
-                          <span className={d.status === 'correct' ? 'text-green' : 'text-red'}>
-                            {d.type === 'tita'
-                              ? d.given === undefined || String(d.given).trim() === ''
+                      {d.type === 'tita' ? (
+                        <div className="answer-comparison">
+                          <div>
+                            <span className="detail-label">Your Answer</span>
+                            <span className={d.status === 'correct' ? 'text-green' : 'text-red'}>
+                              {d.given === undefined || String(d.given).trim() === ''
                                 ? 'Not attempted'
-                                : d.given
-                              : d.given === undefined
-                                ? 'Not attempted'
-                                : `${OPTION_LABELS[d.given]}. ${d.options[d.given]}`}
-                          </span>
+                                : d.given}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="detail-label">Correct Answer</span>
+                            <span className="text-green">{d.answer}</span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="detail-label">Correct Answer</span>
-                          <span className="text-green">
-                            {d.type === 'tita'
-                              ? d.answer
-                              : `${OPTION_LABELS[d.answer]}. ${d.options[d.answer]}`}
-                          </span>
+                      ) : (
+                        <div className="review-options">
+                          {d.options.map((option, index) => {
+                            const isCorrect = index === d.answer
+                            const isChosen = d.given === index
+                            return (
+                              <div
+                                key={index}
+                                className={`option-row ${isCorrect ? 'is-correct' : ''} ${isChosen && !isCorrect ? 'is-incorrect' : ''}`}
+                              >
+                                <span className="option-label">{OPTION_LABELS[index]}</span>
+                                <span className="option-text">{option}</span>
+                                {isCorrect && <span className="option-state-tag correct">Correct</span>}
+                                {isChosen && !isCorrect && <span className="option-state-tag incorrect">Your answer</span>}
+                              </div>
+                            )
+                          })}
                         </div>
-                      </div>
+                      )}
                       <div className="explanation">
                         <strong>Explanation:</strong> {d.explanation}
                       </div>

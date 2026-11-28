@@ -9,6 +9,10 @@ import {
   NEGATIVE_MARKING_LABEL as smNegativeLabel,
 } from './stationMaster.js'
 import {
+  PASSAGES as day1PdfPassages,
+  QUESTIONS as day1PdfQuestions,
+} from './day1Pdf.js'
+import {
   PASSAGES as day2Passages,
   QUESTIONS as day2Questions,
 } from './stationMasterDay2.js'
@@ -44,9 +48,9 @@ export const EXAMS = [
       {
         id: 'day-1',
         label: 'Day 1',
-        subtitle: 'Previous practice paper',
-        questions: smQuestions,
-        passages: smPassages,
+        subtitle: 'PDF practice paper',
+        questions: day1PdfQuestions,
+        passages: day1PdfPassages,
       },
       {
         id: 'day-2',
