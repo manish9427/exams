@@ -1,6 +1,12 @@
-# RRB Station Master — TCS iON Style Mock Test
+# Multi-Exam Mock Test App (TCS iON style)
 
-A React + Vite practice application following the **official CEN 08/2026 exam pattern and syllabus** for RRB Station Master (source: `RRB-Station-Master-CEN-08-2026-ExamPattern-Syllabus.pdf`).
+A React + Vite app with a navbar switcher for three exams:
+
+| Exam | Questions | Duration | Sections | Marking |
+| --- | --- | --- | --- | --- |
+| RRB Station Master (CEN 08/2026) | 100 | 120 min | Basic Science, Mathematical & Analytical Capability 60 · Logical Capability 20 · Mental Reasoning 20 | +1 / −1/3 |
+| RRB NTPC (Under Graduate) CBT-1 | 100 | 90 min | General Awareness 40 · General Intelligence & Reasoning 30 · Numerical Ability 30 | +1 / −1/3 |
+| CAT | 66 | 120 min (40 min per section) | VARC 24 · DILR 22 · QA 20 | +1 / −1 for MCQs; TITA has no negative marking |
 
 ## Run it
 
@@ -9,49 +15,46 @@ npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (by default `http://localhost:5173`).
+Open the URL shown in the terminal (default `http://localhost:5173`). Production build: `npm run build`.
 
-Production build: `npm run build` (output in `dist/`).
+## Navbar switcher
 
-## Official pattern implemented
+The exam tabs at the top switch between the three exams. Switching resets the test to the instructions screen for that exam and restores its default medium. The selected exam controls the section tabs, syllabus chips, timer, marking scheme, language policy and result layout.
 
-| Section | Questions / Marks |
-| --- | --- |
-| Basic Science, Mathematical and Analytical Capability | **60 / 60** |
-| Logical Capability | **20 / 20** |
-| Mental Reasoning | **20 / 20** |
-| **Total** | **100 / 100** in **120 minutes** |
+## Day-wise practice (Station Master only)
 
-- **Negative marking:** 1/3 mark deducted for each wrong answer.
-- **Normalisation:** CBT held in multiple shifts uses normalised marks (official para 15.4). The result screen shows the raw score and notes this.
-- The first section covers **Basic Science & Mathematics (30 marks)** — number system, ratio/proportion, averages, percentages, profit/loss/discounts, time/speed/distance, power & work, algebra, linear equations, AP, LCM/HCF, geometry & trigonometry, area/volumes, basic probability & statistics, units, density, energy, friction, heat, electricity, levers — and **Data Analysis & Interpretation (30 marks)** — text, tabular and graphical data, scatter plots, pie charts, statistical curves, Venn diagrams, data sufficiency and data arrangement.
-- **Logical Capability:** binary logic, syllogism, clocks & calendars, assumptions, blood relations/family tree, logic-based puzzles, plus English Reading Comprehension (passages from History, Society, Literature, Science, Environment, Abstract, Mythology, Technology and Culture; main idea, supporting idea, application, logical structure & style).
-- **Mental Reasoning:** analogy, series completion, coding–decoding, ranking & arrangements.
-- Topic lists and the 60/20/20 split are **indicative**, as stated in the notification.
+A **Practice Day** dropdown appears in the navbar when Station Master is selected:
 
-## Language policy
+- **Day 1** — the original 100-question paper (`src/data/stationMaster.js`)
+- **Day 2** — a fresh 100-question paper with new questions and two new RC passages (`src/data/stationMasterDay2.js`), selected by default
 
-Questions are available in **English, Hindi and 13 regional Indian languages** (Assamese, Bengali, Gujarati, Kannada, Konkani, Malayalam, Manipuri, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu). Questions are displayed in the opted language **and in English**; the language option cannot be changed after application. This practice app shows the English version for all questions and locks the chosen medium when the test starts. **Reading Comprehension passages and questions are in English only.**
+Both days use the same official 60/20/20 pattern, 120-minute timer and 1/3 negative marking. Switching days resets the test to that day's instructions screen, and the chosen day is shown on the instructions, exam header and result screen. Add future days by appending a `{ id, label, subtitle, questions, passages }` entry to the `days` array in `src/data/exams.js`.
 
-## Selection process shown on the instructions screen
+## Learning features
 
-- CBT qualifying marks: UR/EWS 40%, OBC-NCL 30%, SC 30%, ST 25%.
-- CBAT: candidates up to 8 times the vacancies per community; English/Hindi only; minimum T-Score 42 in each battery; no negative marking.
-- Final merit: 70% normalized CBT + 30% CBAT; tie-break by age then given name (A–Z).
+- **Save my progress**: every finished test (full paper or topic quiz) is saved in browser local storage with score, accuracy, date, exam and day. The **📊 Progress** button in the navbar opens a drawer with totals, best score, recent attempts, a **Download backup** / **Import backup** pair for a JSON file, and a button to restart the 4-week plan.
+- **Week-wise topic tracker**: a 4-week plan per exam, calculated from the date you first opened the app. The current week is highlighted on the instructions screen and in the progress drawer; you can switch weeks manually to see each week's focus topics.
+- **Short tricks**: a topic-wise tricks library on the instructions screen, plus an inline "⚡ Quick Trick" card below every exam question (with expandable extra tips).
+- **Topic-wise exams**: choose any topic from the current paper for a 10-question quiz (or fewer if the topic has fewer questions) with the normal palette, timer, marking and result review. Topic quizzes are saved separately in progress.
 
-## App features
+## Features
 
-- Instructions screen with official pattern, syllabus chips, language selection, qualifying marks and selection process.
-- Exam interface: 120-minute timer, three section tabs, passage display for English RC, colour-coded question palette, scrollable palette for the 60-question section.
-- TCS iON-style actions: Save & Next, Clear Response, Mark for Review & Next, submission confirmation; ← / → arrow keys navigate.
-- Auto-submit when the timer reaches zero.
-- Result screen: raw score with 1/3 negative marking, accuracy, section-wise performance, and expandable review with passages, answers and explanations. Filters: Correct / Incorrect / Skipped / Marked.
+- **Instructions screen**: exam-specific pattern, syllabus chips, language selection (or English-only note for CAT), marking scheme and candidate details. Station Master also shows the official qualification/CBAT/merit details.
+- **Exam interface**: sticky navbar, total timer, colour-coded question palette, section tabs, passage display for passage-based questions, and scrollable palettes for large sections.
+- **CAT-specific**: a separate 40-minute timer per section with automatic advance when a section expires, plus TITA numeric input questions ("No negative" marker).
+- **TCS iON-style actions**: Save & Next, Clear Response, Mark for Review & Next, submission confirmation; ← / → arrow keys navigate questions.
+- **Auto-submit** when the total timer reaches zero.
+- **Result screen**: raw score with each exam's marking scheme, accuracy, section-wise performance, and expandable review with passages, answers and explanations. Filters: Correct / Incorrect / Skipped / Marked.
 
-## Customise
+## Data files
 
-- Sections, syllabus topics, languages, passages, questions, duration and marking: `src/data/questions.js`.
-  - Question fields: `id`, `section`, optional `passageId`, `text`, `options`, `answer` (0-based index), `explanation`.
-  - RC passages live in the `PASSAGES` object.
-- Screen logic: `src/App.jsx` · Styling: `src/styles.css`
+- `src/data/exams.js` — exam registry and per-exam config (duration, marking, languages, sections, questions, passages).
+- `src/data/stationMaster.js` — Day 1 official CEN 08/2026 question bank (100).
+- `src/data/stationMasterDay2.js` — Day 2 new question bank (100) with fresh passages.
+- `src/data/ntpcUG.js` — NTPC UG bank (100; reuses relevant Station Master reasoning/math questions).
+- `src/data/cat.js` — CAT-style bank (66) with VARC/DILR passages and TITA questions.
+- `src/App.jsx` — screens and exam logic. `src/styles.css` — styling.
 
-Practice tool only; not affiliated with RRB or TCS iON.
+Question fields: `id`, `section`, optional `passageId`, `text`, `options` (empty for TITA), `answer` (0-based MCQ index or numeric value for TITA), `explanation`, optional `type: 'tita'` and `tolerance`.
+
+Practice tool only; not affiliated with RRB, CAT validators or TCS iON.
