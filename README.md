@@ -43,6 +43,8 @@ Both days use the same official 60/20/20 pattern, 120-minute timer and 1/3 negat
 - **Exam interface**: sticky navbar, total timer, colour-coded question palette, section tabs, passage display for passage-based questions, and scrollable palettes for large sections.
 - **CAT-specific**: a separate 40-minute timer per section with automatic advance when a section expires, plus TITA numeric input questions ("No negative" marker).
 - **TCS iON-style actions**: Save & Next, Clear Response, Mark for Review & Next, submission confirmation; ← / → arrow keys navigate questions.
+- **Stop Timer**: in practice mode, the Stop Timer button (or `P` key) pauses both the total and sectional timers. Click Resume or press `P` again to continue; a paused banner makes the state obvious. Not available in the real exam.
+- **Real exam-style visuals**: DI questions display proper rendered tables, bar charts, line graphs, pie charts, scatter plots, statistical curves, stacked bars and Venn diagrams instead of text descriptions. Visuals are shared across question sets and also appear in the answer review.
 - **Auto-submit** when the total timer reaches zero.
 - **Result screen**: raw score with each exam's marking scheme, accuracy, section-wise performance, and expandable review with passages, answers and explanations. Filters: Correct / Incorrect / Skipped / Marked.
 
@@ -51,6 +53,7 @@ Both days use the same official 60/20/20 pattern, 120-minute timer and 1/3 negat
 - `src/data/exams.js` — exam registry and per-exam config (duration, marking, languages, sections, questions, passages).
 - `src/data/stationMaster.js` — Day 1 official CEN 08/2026 question bank (100).
 - `src/data/stationMasterDay2.js` — Day 2 new question bank (100) with fresh passages.
+- `src/data/visuals.js` + `src/components/Visual.jsx` — chart/table specs and SVG/CSS renderers for DI questions in both days.
 - `src/data/ntpcUG.js` — NTPC UG bank (100; reuses relevant Station Master reasoning/math questions).
 - `src/data/cat.js` — CAT-style bank (66) with VARC/DILR passages and TITA questions.
 - `src/App.jsx` — screens and exam logic. `src/styles.css` — styling.

@@ -3,6 +3,8 @@ import { EXAMS, DEFAULT_EXAM_ID, DEFAULT_DAY_ID, getExam } from './data/exams.js
 import { getQuestionsForTopic, getTopicCounts } from './data/topics.js'
 import { getInlineTips, getTrickGroups } from './data/tricks.js'
 import { getCurrentWeek, getPlan } from './data/planner.js'
+import { getVisual } from './data/visuals.js'
+import Visual from './components/Visual.jsx'
 import {
   exportProgress,
   importProgress,
@@ -553,6 +555,11 @@ function InstructionsScreen({
             </li>
             <li>The question palette shows the status of every question by colour.</li>
             <li>The test ends automatically when the timer reaches zero. Do not refresh the page.</li>
+            <li>
+              In practice mode you can <b>stop the timer</b> with the Stop Timer button
+              (or the <kbd>P</kbd> key) and resume whenever you are ready. This is not
+              allowed in the real exam.
+            </li>
           </ol>
         </section>
 
@@ -650,9 +657,11 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
   const [sectionNotice, setSectionNotice] = useState('')
   const [showSubmit, setShowSubmit] = useState(false)
   const [showInstructions, setShowInstructions] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
   const submittedRef = useRef(false)
 
   const currentQuestion = questionById(currentId, exam.questions)
+  const visual = getVisual(exam, currentId)
   const inlineTips = getInlineTips(exam.id, currentQuestion.section)
   const sectionList = questionsInSection(section, exam.questions)
   const currentNumberInSection = sectionList.findIndex((q) => q.id === currentId) + 1
@@ -683,6 +692,7 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
   }, [answers, marked, secondsLeft, onFinish])
 
   useEffect(() => {
+    if (isPaused) return undefined
     const timer = window.setInterval(() => {
       setSecondsLeft((s) => Math.max(0, s - 1))
       if (exam.sectionTimeLimit) {
@@ -693,7 +703,7 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
       }
     }, 1000)
     return () => window.clearInterval(timer)
-  }, [exam, section])
+  }, [exam, section, isPaused])
 
   useEffect(() => {
     if (secondsLeft === 0) finish()
@@ -746,8 +756,11 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
   useEffect(() => {
     const handler = (e) => {
       if (showSubmit || showInstructions) return
+      const tag = e.target?.tagName
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return
       if (e.key === 'ArrowRight') nextQuestion()
       if (e.key === 'ArrowLeft') previousQuestion()
+      if (e.key.toLowerCase() === 'p') setIsPaused((v) => !v)
     }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
@@ -800,16 +813,23 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
             </span>
           )}
           {exam.sectionTimeLimit && (
-            <div className="timer section-timer">
-              <span className="timer-label">Section</span>
+            <div className={`timer section-timer ${isPaused ? 'timer-paused' : ''}`}>
+              <span className="timer-label">{isPaused ? 'Section paused' : 'Section'}</span>
               <strong>{formatTime(sectionTimes[section] ?? exam.sectionTimeLimit)}</strong>
             </div>
           )}
-          <div className={`timer ${timeWarning ? 'timer-warning' : ''}`}>
+          <div className={`timer ${timeWarning && !isPaused ? 'timer-warning' : ''} ${isPaused ? 'timer-paused' : ''}`}>
             <ClockIcon />
-            <span className="timer-label">Time Left</span>
+            <span className="timer-label">{isPaused ? 'Paused' : 'Time Left'}</span>
             <strong>{formatTime(secondsLeft)}</strong>
           </div>
+          <button
+            className={`pause-btn ${isPaused ? 'resume' : ''}`}
+            onClick={() => setIsPaused((v) => !v)}
+            title="Shortcut: P"
+          >
+            {isPaused ? '▶ Resume' : '⏸ Stop Timer'}
+          </button>
           <button
             className="header-btn"
             onClick={() => setShowInstructions((v) => !v)}
@@ -821,6 +841,13 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
           </button>
         </div>
       </header>
+
+      {isPaused && (
+        <div className="paused-banner" role="status">
+          ⏸ Timer stopped — take your time. Press <kbd>P</kbd> or click <b>Resume</b> in the
+          header to continue. This is only available in practice mode.
+        </div>
+      )}
 
       <div className="exam-body">
         <main className="question-panel">
@@ -873,6 +900,8 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
                 <p>{exam.passages[currentQuestion.passageId].text}</p>
               </div>
             )}
+
+            {visual && <Visual spec={visual} />}
 
             <p className="question-text">{currentQuestion.text}</p>
 
@@ -1261,6 +1290,7 @@ function ResultScreen({ exam, candidate, language, result, timeTaken, onRetake }
                   </button>
                   {isOpen && (
                     <div className="review-detail">
+                      {getVisual(exam, d.id) && <Visual spec={getVisual(exam, d.id)} />}
                       {d.passageId && exam.passages[d.passageId] && (
                         <div className="review-passage">
                           <strong>{exam.passages[d.passageId].title}</strong>

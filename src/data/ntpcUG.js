@@ -1,7 +1,7 @@
 // RRB NTPC (Under Graduate) CBT-1 — 100 questions / 100 marks / 90 minutes
 // Indicative split: General Awareness 40, General Intelligence & Reasoning 30,
 // Numerical Ability 30. Negative marking: 1/3 for each wrong answer.
-import { QUESTIONS as SM_QUESTIONS } from './stationMaster.js'
+import { REASONING as REASONING_QUESTIONS, MATHS as MATHS_QUESTIONS } from './ntpcReused.js'
 
 export const SECTIONS = [
   { id: 'ga', name: 'General Awareness', short: 'GA', topics: ['History & polity', 'Geography & environment', 'Railway facts & records', 'Static GK and current affairs'] },
@@ -212,18 +212,8 @@ const GA_QUESTIONS = [
   },
 ]
 
-// Reuse relevant questions from the Station Master bank, renumbered for this exam.
-const REASONING_SOURCE_IDS = [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
-const MATHS_SOURCE_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58]
-
-const reused = (sourceIds, section, startId) =>
-  sourceIds.map((sid, index) => {
-    const q = SM_QUESTIONS.find((item) => item.id === sid)
-    return { ...q, id: startId + index, section }
-  })
-
 export const QUESTIONS = [
   ...GA_QUESTIONS,
-  ...reused(REASONING_SOURCE_IDS, 'reasoning', 41),
-  ...reused(MATHS_SOURCE_IDS, 'maths', 71),
+  ...REASONING_QUESTIONS,
+  ...MATHS_QUESTIONS,
 ]
