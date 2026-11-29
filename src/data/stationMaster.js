@@ -49,24 +49,6 @@ export const SECTIONS = [
   },
 ]
 
-export const LANGUAGES = [
-  { code: 'en', name: 'English', native: 'English' },
-  { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
-  { code: 'as', name: 'Assamese', native: 'অসমীয়া' },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা' },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી' },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ' },
-  { code: 'kon', name: 'Konkani', native: 'कोंकणी' },
-  { code: 'ml', name: 'Malayalam', native: 'മലയാളം' },
-  { code: 'mn', name: 'Manipuri', native: 'মৈতৈলোন্' },
-  { code: 'mr', name: 'Marathi', native: 'मराठी' },
-  { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ' },
-  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ' },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
-  { code: 'te', name: 'Telugu', native: 'తెలుగు' },
-  { code: 'ur', name: 'Urdu', native: 'اردو' },
-]
-
 export const PASSAGES = {
   railwaysEnvironment: {
     title: 'Passage 1 — Railways and the Environment',

@@ -1,12 +1,6 @@
-# Multi-Exam Mock Test App (TCS iON style)
+# RRB Station Master Mock Test (TCS iON style)
 
-A React + Vite app with a navbar switcher for three exams:
-
-| Exam | Questions | Duration | Sections | Marking |
-| --- | --- | --- | --- | --- |
-| RRB Station Master (CEN 08/2026) | 100 | 120 min | Basic Science, Mathematical & Analytical Capability 60 · Logical Capability 20 · Mental Reasoning 20 | +1 / −1/3 |
-| RRB NTPC (Under Graduate) CBT-1 | 100 | 90 min | General Awareness 40 · General Intelligence & Reasoning 30 · Numerical Ability 30 | +1 / −1/3 |
-| CAT | 66 | 120 min (40 min per section) | VARC 24 · DILR 22 · QA 20 | +1 / −1 for MCQs; TITA has no negative marking |
+A React + Vite practice app for RRB Station Master (CEN 08/2026), using the official 100-question / 120-minute / 1-mark pattern with 1/3 negative marking.
 
 ## Run it
 
@@ -15,49 +9,34 @@ npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (default `http://localhost:5173`). Production build: `npm run build`. Unit tests: `npm test` (7 tests covering linear equations, quadratics, percentages, ratios, geometry, unknown types and every question in all banks).
+Production build: `npm run build`. Unit tests: `npm test`.
 
-## Navbar switcher
+## Day-wise practice
 
-The exam tabs at the top switch between the three exams. Switching resets the test to the instructions screen for that exam and restores its default medium. The selected exam controls the section tabs, syllabus chips, timer, marking scheme, language policy and result layout.
+The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
-## Day-wise practice (Station Master only)
+- **Day 1** — questions from `RRB Station Master - Day 1 Practice Paper.pdf` (`src/data/day1Pdf.js`)
+- **Day 2** — questions from `RRB Station Master - Day 2 Practice Paper.pdf` (`src/data/day2Pdf.js`), selected by default
 
-A **Practice Day** dropdown appears in the navbar when Station Master is selected:
-
-- **Day 1** — the 100-question practice paper imported from `RRB Station Master - Day 1 Practice Paper.pdf`, including its passenger-traffic table, beverage Venn data and Kavach RC passage (`src/data/day1Pdf.js`)
-- **Day 2** — a fresh 100-question paper with new questions and two new RC passages (`src/data/stationMasterDay2.js`), selected by default. This will be replaced when the Day 2 PDF is supplied; only the question/passage data changes.
-
-Both days use the same official 60/20/20 pattern, 120-minute timer and 1/3 negative marking. Switching days resets the test to that day's instructions screen, and the chosen day is shown on the instructions, exam header and result screen. Add future days by appending a `{ id, label, subtitle, questions, passages }` entry to the `days` array in `src/data/exams.js`.
-
-## Learning features
-
-- **Save my progress**: every finished test (full paper or topic quiz) is saved in browser local storage with score, accuracy, date, exam and day. The **📊 Progress** button in the navbar opens a drawer with totals, best score, recent attempts, a **Download backup** / **Import backup** pair for a JSON file, and a button to restart the 4-week plan.
-- **Week-wise topic tracker**: a 4-week plan per exam, calculated from the date you first opened the app. The current week is highlighted on the instructions screen and in the progress drawer; you can switch weeks manually to see each week's focus topics.
-- **Step-by-Step Solution card**: shown under every question and built by the strictly guarded generator in `src/data/questionTricks.js`. The card title is **⚡ Step-by-Step Solution** and it always contains four parts: numbered solving steps taken from the same approach as the post-submit explanation, a **Formula / Rule Used** box with the general law/formula (or Key Concept for RC and factual questions), a **Quick Tip** box with a topic-specific exam shortcut, and a **Watch out** box with that topic's common trap. Rules are topic-guarded (a quadratic rule only fires for x², conceptual RC never gets a fake equation, work problems legitimately use LCM), and unknown types get a generic breakdown. No question text or raw parameter lists are injected.
-- **Topic-wise exams**: choose any topic from the current paper for a 10-question quiz (or fewer if the topic has fewer questions) with the normal palette, timer, marking and result review. Topic quizzes are saved separately in progress.
+Both papers use the official sections: Basic Science, Mathematical and Analytical Capability (60), Logical Capability (20) and Mental Reasoning (20), with answer keys from the PDFs, their charts/tables/RC passages, and short explanations.
 
 ## Features
 
-- **Instructions screen**: exam-specific pattern, syllabus chips, language selection (or English-only note for CAT), marking scheme and candidate details. Station Master also shows the official qualification/CBAT/merit details.
-- **Exam interface**: sticky navbar, total timer, colour-coded question palette, section tabs, passage display for passage-based questions, and scrollable palettes for large sections.
-- **CAT-specific**: a separate 40-minute timer per section with automatic advance when a section expires, plus TITA numeric input questions ("No negative" marker).
-- **TCS iON-style actions**: Save & Next, Clear Response, Mark for Review & Next, submission confirmation; ← / → arrow keys navigate questions.
-- **Stop Timer**: in practice mode, the Stop Timer button (or `P` key) pauses both the total and sectional timers. Click Resume or press `P` again to continue; a paused banner makes the state obvious. Not available in the real exam.
-- **Real exam-style visuals**: DI questions display proper rendered tables, bar charts, line graphs, pie charts, scatter plots, statistical curves, stacked bars and Venn diagrams instead of text descriptions. Visuals are shared across question sets and also appear in the answer review.
-- **Auto-submit** when the total timer reaches zero.
-- **Result screen**: raw score with each exam's marking scheme, accuracy, section-wise performance, and expandable review with passages, answers and explanations. Filters: Correct / Incorrect / Skipped / Marked.
+- **Exam interface**: sticky utility navbar with metadata-rich CHOOSE EXAM and PRACTICE DAY dropdowns and a live answered counter, plus a dark test banner with candidate, total timer, average-time-per-question pace, Stop Timer, Instructions and Submit; section tabs; colour-coded question palette with active highlighting; submission summary.
+- **Step-by-Step Solution card**: collapsible card under each question with numbered steps, Formula / Rule Used, Quick Tip and Watch Out callouts, generated dynamically per question.
+- **Google Lens button**: next to each question (and in answer review) opens the exact question text in a new tab with Google Search AI Mode (`&udm=50`). The tooltip reads "Open in Google AI Mode".
+- **Questions Covered in This Paper**: a paper-mapped topic browser with grouped/flat views, section filters and search. Each topic card shows exact question-number pills (e.g. Q54–Q56) from the selected paper, taken from per-question tags in `src/data/questionTopics.js`. Click a topic name for a 10-question quiz or a number pill to jump straight to that question in the full paper.
+- **Saved progress**: scores, attempts and selection auto-saved in browser local storage, with JSON backup/import and a progress drawer.
 
 ## Data files
 
-- `src/data/exams.js` — exam registry and per-exam config (duration, marking, languages, sections, questions, passages).
-- `src/data/stationMaster.js` — Day 1 official CEN 08/2026 question bank (100).
-- `src/data/stationMasterDay2.js` — Day 2 new question bank (100) with fresh passages.
-- `src/data/visuals.js` + `src/components/Visual.jsx` — chart/table specs and SVG/CSS renderers for DI questions in both days.
-- `src/data/ntpcUG.js` — NTPC UG bank (100; reuses relevant Station Master reasoning/math questions).
-- `src/data/cat.js` — CAT-style bank (66) with VARC/DILR passages and TITA questions.
-- `src/App.jsx` — screens and exam logic. `src/styles.css` — styling.
+- `src/data/stationMaster.js` — sections and exam constants
+- `src/data/day1Pdf.js`, `src/data/day2Pdf.js` — question banks
+- `src/data/exams.js` — exam/day registry
+- `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals
+- `src/data/questionTopics.js`, `src/data/topics.js` — paper-specific topic tags and quizzes
+- `src/data/questionTricks.js` — solution-card generator
+- `src/lib/progress.js` — storage and backup
+- `src/App.jsx`, `src/styles.css` — screens and styling
 
-Question fields: `id`, `section`, optional `passageId`, `text`, `options` (empty for TITA), `answer` (0-based MCQ index or numeric value for TITA), `explanation`, optional `type: 'tita'` and `tolerance`.
-
-Practice tool only; not affiliated with RRB, CAT validators or TCS iON.
+Practice tool only; not affiliated with RRB or TCS iON.

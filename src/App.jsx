@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EXAMS, DEFAULT_EXAM_ID, DEFAULT_DAY_ID, getExam } from './data/exams.js'
-import { getQuestionsForTopic, getTopicCounts } from './data/topics.js'
-import { getTrickGroups } from './data/tricks.js'
+import {
+  formatQuestionRanges,
+  getQuestionsForTopic,
+  getTopicGroups,
+} from './data/topics.js'
 import { getSolveTrick } from './data/questionTricks.js'
-import { getCurrentWeek, getPlan } from './data/planner.js'
 import { getVisual } from './data/visuals.js'
 import Visual from './components/Visual.jsx'
 import {
@@ -84,18 +86,24 @@ function evaluate(answers, marked, exam) {
 export default function App() {
   const initialProgress = useMemo(() => loadProgress(), [])
   const [progress, setProgress] = useState(initialProgress)
-  const [examId, setExamId] = useState(initialProgress.examId || DEFAULT_EXAM_ID)
+  const [examId, setExamId] = useState(
+    EXAMS.some((item) => item.id === initialProgress.examId)
+      ? initialProgress.examId
+      : DEFAULT_EXAM_ID,
+  )
   const [dayId, setDayId] = useState(initialProgress.dayId || DEFAULT_DAY_ID)
   const exam = useMemo(() => getExam(examId, dayId), [examId, dayId])
   const examConfig = EXAMS.find((item) => item.id === examId)
   const [screen, setScreen] = useState('instructions')
   const [candidate, setCandidate] = useState('')
-  const [language, setLanguage] = useState(initialProgress.language || 'en')
   const [examData, setExamData] = useState(null)
+  const [startAtId, setStartAtId] = useState(1)
   const [quizExam, setQuizExam] = useState(null)
   const [showProgress, setShowProgress] = useState(false)
+  const [liveStats, setLiveStats] = useState({ answered: 0, total: exam.questions.length, elapsed: 0 })
 
   const activeExam = quizExam || exam
+  const handleProgress = useCallback((stats) => setLiveStats(stats), [])
 
   const result = useMemo(
     () => (examData ? evaluate(examData.answers, examData.marked, activeExam) : null),
@@ -104,30 +112,28 @@ export default function App() {
 
   useEffect(() => saveProgress(progress), [progress])
   useEffect(() => {
-    setProgress((prev) => ({ ...prev, examId, dayId, language }))
-  }, [examId, dayId, language])
+    setProgress((prev) => ({ ...prev, examId, dayId }))
+  }, [examId, dayId])
 
-  const selectExam = (id) => {
-    const next = getExam(id)
-    setExamId(next.id)
-    if (next.days) setDayId(next.days[next.days.length - 1].id)
-    setLanguage(next.languages[0].code)
+  const startExam = (name, questionId = 1) => {
     setQuizExam(null)
-    setExamData(null)
-    setScreen('instructions')
-  }
-
-  const startExam = (name) => {
-    setQuizExam(null)
+    setLiveStats({ answered: 0, total: exam.questions.length, elapsed: 0 })
+    setStartAtId(questionId)
     setCandidate(name)
     setExamData(null)
     setScreen('exam')
+  }
+
+  const jumpToQuestion = (questionId, name) => {
+    startExam(name, questionId)
   }
 
   const startTopicQuiz = (topic, name) => {
     const questions = getQuestionsForTopic(exam, topic, 10)
     if (!questions.length) return
     const sections = exam.sections.filter((s) => questions.some((q) => q.section === s.id))
+    setStartAtId(questions[0].id)
+    setLiveStats({ answered: 0, total: questions.length, elapsed: 0 })
     setQuizExam({
       ...exam,
       questions,
@@ -170,6 +176,16 @@ export default function App() {
     setScreen('instructions')
   }
 
+  const changeExam = (id) => {
+    const next = getExam(id)
+    setExamId(next.id)
+    setDayId(next.days ? next.days[next.days.length - 1].id : DEFAULT_DAY_ID)
+    setStartAtId(1)
+    setQuizExam(null)
+    setExamData(null)
+    setScreen('instructions')
+  }
+
   return (
     <div className="app-shell">
       <nav className="exam-navbar">
@@ -177,52 +193,56 @@ export default function App() {
           <span className="brand-mark small">iON</span>
           <span className="navbar-title">Digital Assessments</span>
         </div>
-        <div className="exam-switcher" role="tablist" aria-label="Choose an exam">
-          {EXAMS.map((item) => (
-            <button
-              key={item.id}
-              role="tab"
-              aria-selected={item.id === exam.id}
-              className={`exam-switch-btn ${item.id === exam.id ? 'active' : ''}`}
-              onClick={() => selectExam(item.id)}
-            >
-              <span>{item.shortName}</span>
-              <small>{item.tagline}</small>
-            </button>
-          ))}
-        </div>
+        <HeaderSelect
+          label="Choose Exam"
+          value={examId}
+          onChange={changeExam}
+          options={[
+            ...EXAMS.map((item) => ({
+              value: item.id,
+              label: item.name,
+              meta: item.tagline,
+              sub: `${item.questions.length} Q · ${item.durationSeconds / 60} min`,
+            })),
+            { value: 'soon', label: 'More exams coming soon', meta: 'Soon', disabled: true },
+          ]}
+        />
         {examConfig?.days && (
-          <label className="day-selector">
-            <span>Practice Day</span>
-            <select
-              value={dayId}
-              onChange={(e) => {
-                setDayId(e.target.value)
-                setQuizExam(null)
-                setExamData(null)
-                setScreen('instructions')
-              }}
-            >
-              {examConfig.days.map((day) => (
-                <option key={day.id} value={day.id}>
-                  {day.label} — {day.subtitle}
-                </option>
-              ))}
-            </select>
-          </label>
+          <HeaderSelect
+            label="Practice Day"
+            value={dayId}
+            onChange={(id) => {
+              setDayId(id)
+              setStartAtId(1)
+              setLiveStats({ answered: 0, total: exam.questions.length, elapsed: 0 })
+              setQuizExam(null)
+              setExamData(null)
+              setScreen('instructions')
+            }}
+            options={examConfig.days.map((day) => ({
+              value: day.id,
+              label: `${day.label} — ${day.subtitle}`,
+              meta: `${day.questions.length} Q`,
+              sub: '60 + 20 + 20 · 120 min',
+            }))}
+          />
         )}
-        <button className="navbar-progress-btn" onClick={() => setShowProgress(true)}>
-          📊 Progress
-        </button>
+        <div className="navbar-right">
+          <span className="navbar-count" title="Questions answered in this test">
+            <b>{liveStats.answered}</b> / {liveStats.total} answered
+          </span>
+          <button className="navbar-progress-btn" onClick={() => setShowProgress(true)}>
+            📊 Progress
+          </button>
+        </div>
       </nav>
 
       {screen === 'instructions' && (
         <InstructionsScreen
           exam={exam}
-          language={language}
-          onLanguageChange={setLanguage}
           onStart={startExam}
           onStartTopic={startTopicQuiz}
+          onJumpToQuestion={jumpToQuestion}
           onOpenProgress={() => setShowProgress(true)}
           progress={progress}
         />
@@ -231,7 +251,8 @@ export default function App() {
         <ExamScreen
           exam={activeExam}
           candidate={candidate}
-          language={language}
+          startAtId={startAtId}
+          onProgress={handleProgress}
           onFinish={finishExam}
         />
       )}
@@ -239,7 +260,6 @@ export default function App() {
         <ResultScreen
           exam={activeExam}
           candidate={candidate}
-          language={language}
           result={result}
           timeTaken={examData.timeTaken}
           onRetake={retake}
@@ -249,23 +269,22 @@ export default function App() {
         <ProgressDrawer
           progress={progress}
           exam={exam}
-          week={getCurrentWeek(progress.startDate)}
           onClose={() => setShowProgress(false)}
           onExport={() => exportProgress(progress)}
           onImport={async (file) => {
             try {
               const imported = await importProgress(file)
               setProgress(imported)
-              setExamId(imported.examId || DEFAULT_EXAM_ID)
+              setExamId(
+                EXAMS.some((item) => item.id === imported.examId)
+                  ? imported.examId
+                  : DEFAULT_EXAM_ID,
+              )
               setDayId(imported.dayId || DEFAULT_DAY_ID)
-              setLanguage(imported.language || 'en')
             } catch {
               window.alert('That file does not contain valid progress data.')
             }
           }}
-          onResetStart={() =>
-            setProgress((prev) => ({ ...prev, startDate: new Date().toISOString() }))
-          }
         />
       )}
     </div>
@@ -278,26 +297,20 @@ export default function App() {
 
 function InstructionsScreen({
   exam,
-  language,
-  onLanguageChange,
   onStart,
   onStartTopic,
+  onJumpToQuestion,
   onOpenProgress,
   progress,
 }) {
   const [name, setName] = useState('')
   const [agreed, setAgreed] = useState(false)
   const [error, setError] = useState('')
-  const currentWeek = getCurrentWeek(progress.startDate)
-  const [selectedWeek, setSelectedWeek] = useState(currentWeek)
-  const plan = getPlan(exam.id)
-  const weekPlan = plan[selectedWeek - 1]
-  const topics = useMemo(() => getTopicCounts(exam), [exam])
-  const trickGroups = getTrickGroups(exam.id)
-  const [activeTrick, setActiveTrick] = useState(trickGroups[0]?.topic || '')
-  const activeTrickGroup = trickGroups.find((g) => g.topic === activeTrick) || trickGroups[0]
+  const [coverageView, setCoverageView] = useState('grouped')
+  const [sectionFilter, setSectionFilter] = useState('all')
+  const [coverageSearch, setCoverageSearch] = useState('')
+  const groups = useMemo(() => getTopicGroups(exam), [exam])
   const summary = summarizeProgress(progress, exam.id, exam.activeDay?.id || null)
-  const selectedLanguage = exam.languages.find((l) => l.code === language) || exam.languages[0]
 
   const validate = () => {
     if (!name.trim()) {
@@ -321,6 +334,47 @@ function InstructionsScreen({
     const candidateName = validate()
     if (candidateName) onStartTopic(topic, candidateName)
   }
+
+  const handleJump = (questionId) => {
+    const candidateName = validate()
+    if (candidateName) onJumpToQuestion(questionId, candidateName)
+  }
+
+  const sectionCounts = exam.sections.map((section) => ({
+    ...section,
+    count: exam.questions.filter((q) => q.section === section.id).length,
+  }))
+
+  const searchText = coverageSearch.trim().toLowerCase()
+  const visibleGroups = groups.filter((group) => {
+    if (sectionFilter !== 'all' && group.section !== sectionFilter) return false
+    if (!searchText) return true
+    if (group.name.toLowerCase().includes(searchText)) return true
+    return group.numbers.some((n) => `q${n}`.includes(searchText) || String(n).includes(searchText))
+  })
+
+  const TopicCard = ({ group, questionCount }) => (
+    <div className="coverage-topic-card">
+      <div className="coverage-topic-head">
+        <button type="button" className="coverage-topic-title" onClick={() => handleTopicStart(group.name)}>
+          {group.name}
+        </button>
+        <span className="coverage-count">{group.count} questions in paper</span>
+      </div>
+      <div className="coverage-pills">
+        {formatQuestionRanges(group.numbers).map((range) => (
+          <button
+            type="button"
+            key={range}
+            className="coverage-pill"
+            onClick={() => handleJump(group.ids[group.numbers.indexOf(Number(range.match(/\d+/)[0]))])}
+          >
+            {range}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
 
   return (
     <div className="landing">
@@ -387,81 +441,90 @@ function InstructionsScreen({
           </div>
         </section>
 
-        <section className="section-card">
+        <section className="section-card coverage-card">
           <h2>
-            Weekly Study Plan
-            <span className="target-tag">Week {currentWeek} of 4</span>
+            Questions Covered in This Paper
+            <span className="target-tag">{exam.questions.length} Questions Mapped</span>
           </h2>
           <p className="pattern-note">
-            Your plan starts from the day you first opened the app. You are currently in
-            <b> Week {currentWeek}</b>. Select any week to see its focus topics.
+            Exact question numbers from the RRB Station Master {exam.activeDay?.label} paper
+            mapped to their actual count. Click any topic or question pill to inspect or
+            jump to practice.
           </p>
-          <div className="week-tabs">
-            {plan.map((p) => (
-              <button
-                key={p.week}
-                className={`week-tab ${selectedWeek === p.week ? 'active' : ''}`}
-                onClick={() => setSelectedWeek(p.week)}
-              >
-                Week {p.week}
-              </button>
-            ))}
-          </div>
-          <div className="week-focus">
-            <strong>{weekPlan.title}</strong>
-            <div className="topic-chips">
-              {weekPlan.topics.map((topic) => (
-                <span className="topic-chip" key={topic}>{topic}</span>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        <section className="section-card">
-          <h2>
-            Topic-wise Practice
-            <span className="target-tag">10 questions each</span>
-          </h2>
-          <p className="pattern-note">
-            Choose a topic for a quick quiz from the current paper. It uses the usual
-            palette, timer and marking scheme.
-          </p>
-          <div className="topic-quiz-grid">
-            {topics.map((topic) => (
-              <button
-                key={topic.name}
-                className="topic-quiz-btn"
-                onClick={() => handleTopicStart(topic.name)}
-              >
-                <strong>{topic.name}</strong>
-                <small>{topic.count} question{topic.count === 1 ? '' : 's'} available</small>
-              </button>
-            ))}
+          <div className="coverage-view-tabs">
+            <button
+              type="button"
+              className={coverageView === 'grouped' ? 'active' : ''}
+              onClick={() => setCoverageView('grouped')}
+            >
+              Grouped by CBT Section
+            </button>
+            <button
+              type="button"
+              className={coverageView === 'flat' ? 'active' : ''}
+              onClick={() => setCoverageView('flat')}
+            >
+              Flat Topic Grid
+            </button>
           </div>
-        </section>
 
-        <section className="section-card">
-          <h2>Short Tricks</h2>
-          <p className="pattern-note">
-            Quick rules and formulas. The first trick also appears beside each question
-            during a test.
-          </p>
-          <div className="trick-tabs">
-            {trickGroups.map((group) => (
+          <div className="coverage-filters">
+            <button
+              type="button"
+              className={`coverage-filter ${sectionFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setSectionFilter('all')}
+            >
+              All Sections ({exam.questions.length})
+            </button>
+            {sectionCounts.map((section, index) => (
               <button
-                key={group.topic}
-                className={`trick-tab ${activeTrick === group.topic ? 'active' : ''}`}
-                onClick={() => setActiveTrick(group.topic)}
+                type="button"
+                key={section.id}
+                className={`coverage-filter ${sectionFilter === section.id ? 'active' : ''}`}
+                onClick={() => setSectionFilter(section.id)}
               >
-                {group.topic}
+                Sec {index + 1}: {index === 0 ? 'Math, Science & Data' : section.name} ({section.count})
               </button>
             ))}
+            <input
+              className="coverage-search"
+              type="search"
+              placeholder="Search topic or Q# (e.g. Q54)"
+              value={coverageSearch}
+              onChange={(e) => setCoverageSearch(e.target.value)}
+              aria-label="Search topic or question number"
+            />
           </div>
-          {activeTrickGroup && (
-            <ul className="trick-list">
-              {activeTrickGroup.tips.map((tip) => <li key={tip}>{tip}</li>)}
-            </ul>
+
+          {visibleGroups.length === 0 && (
+            <p className="pattern-note">No topics match this filter.</p>
           )}
+
+          {coverageView === 'grouped'
+            ? exam.sections.map((section, index) => {
+                const sectionGroups = visibleGroups.filter((g) => g.section === section.id)
+                if (!sectionGroups.length) return null
+                const shown = sectionGroups.reduce((sum, g) => sum + g.count, 0)
+                return (
+                  <div className="coverage-section" key={section.id}>
+                    <div className="coverage-section-head">
+                      <h3>
+                        <span className="section-dot" /> Sec {index + 1}: {section.name}
+                      </h3>
+                      <span>{shown} questions shown</span>
+                    </div>
+                    <div className="coverage-grid">
+                      {sectionGroups.map((group) => <TopicCard key={group.name} group={group} />)}
+                    </div>
+                  </div>
+                )
+              })
+            : (
+              <div className="coverage-grid">
+                {visibleGroups.map((group) => <TopicCard key={group.name} group={group} />)}
+              </div>
+            )}
         </section>
 
         <section className="section-card">
@@ -478,46 +541,6 @@ function InstructionsScreen({
           <button className="action-btn outline" onClick={onOpenProgress}>
             View progress &amp; backup
           </button>
-        </section>
-
-        <section className="section-card">
-          <h2>Medium of Examination</h2>
-          {exam.languages.length === 1 ? (
-            <p className="pattern-note">
-              The {exam.name} paper is conducted in <b>English only</b>, including all
-              Reading Comprehension passages and questions.
-            </p>
-          ) : (
-            <>
-              <p className="pattern-note">
-                As per the official notification, CBT questions are available in English,
-                Hindi and 13 regional Indian languages — Assamese, Bengali, Gujarati,
-                Kannada, Konkani, Malayalam, Manipuri, Marathi, Odia, Punjabi, Tamil,
-                Telugu and Urdu. Questions are displayed in the language opted <b>and in
-                English</b>. No change in the language option is allowed once selected at
-                the application stage. Reading Comprehension passages and questions are
-                given in English only. This practice test displays the English version
-                for all questions.
-              </p>
-              <label className="field-label" htmlFor="medium-select">Select your medium</label>
-              <select
-                id="medium-select"
-                className="text-input language-select"
-                value={language}
-                onChange={(e) => onLanguageChange(e.target.value)}
-              >
-                {exam.languages.map((l) => (
-                  <option key={l.code} value={l.code}>
-                    {l.name} — {l.native}
-                  </option>
-                ))}
-              </select>
-              <p className="language-note">
-                Selected medium: <b>{selectedLanguage.name} ({selectedLanguage.native})</b>
-                {' · '}English display paired. RC questions are English only.
-              </p>
-            </>
-          )}
         </section>
 
         <section className="section-card">
@@ -543,12 +566,7 @@ function InstructionsScreen({
                 When a section timer expires you move to the next section automatically.
               </li>
             )}
-            {exam.languages.length > 1 && (
-              <li>
-                Your medium is locked once selected here, as in the real application.
-                English is displayed alongside the opted language; RC is English only.
-              </li>
-            )}
+            <li>The paper is in English only; Reading Comprehension is also in English.</li>
             <li>You may move between questions and sections at any time during the test.</li>
             <li>
               Use <b>Save &amp; Next</b> to store your answer, <b>Clear Response</b> to
@@ -642,13 +660,14 @@ function InstructionsScreen({
 /* Exam screen                                                         */
 /* ------------------------------------------------------------------ */
 
-function ExamScreen({ exam, candidate, language, onFinish }) {
-  const selectedLanguage = exam.languages.find((l) => l.code === language) || exam.languages[0]
+function ExamScreen({ exam, candidate, startAtId, onProgress, onFinish }) {
   const [answers, setAnswers] = useState({})
   const [marked, setMarked] = useState([])
-  const [visited, setVisited] = useState([1])
-  const [currentId, setCurrentId] = useState(1)
-  const [section, setSection] = useState(exam.sections[0].id)
+  const [visited, setVisited] = useState([startAtId])
+  const [currentId, setCurrentId] = useState(startAtId)
+  const [section, setSection] = useState(
+    () => exam.questions.find((q) => q.id === startAtId)?.section || exam.sections[0].id,
+  )
   const [secondsLeft, setSecondsLeft] = useState(exam.durationSeconds)
   const [sectionTimes, setSectionTimes] = useState(() =>
     exam.sectionTimeLimit
@@ -665,6 +684,7 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
   const currentQuestion = questionById(currentId, exam.questions)
   const visual = getVisual(exam, currentId)
   const solveTrick = getSolveTrick(currentQuestion)
+
   const sectionList = questionsInSection(section, exam.questions)
   const currentNumberInSection = sectionList.findIndex((q) => q.id === currentId) + 1
 
@@ -681,7 +701,30 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
       if (s === 'not-visited') notVisited++
     })
     return { answered, notAnswered, markedCount, notVisited }
-  }, [answers, marked, visited])
+  }, [answers, marked, visited, exam.questions])
+
+  const sectionCounts = { answered: 0, notAnswered: 0, marked: 0, answeredMarked: 0, notVisited: 0 }
+  sectionList.forEach((q) => {
+    const status = getStatus(q, answers, marked, visited)
+    if (status === 'answered') sectionCounts.answered++
+    else if (status === 'not-answered') sectionCounts.notAnswered++
+    else if (status === 'marked') sectionCounts.marked++
+    else if (status === 'answered-marked') sectionCounts.answeredMarked++
+    else sectionCounts.notVisited++
+  })
+
+  const answeredCount = Object.entries(answers).filter(([id, value]) => {
+    const question = exam.questions.find((q) => q.id === Number(id))
+    return value !== undefined && !(question?.type === 'tita' && String(value).trim() === '')
+  }).length
+
+  useEffect(() => {
+    onProgress?.({
+      answered: answeredCount,
+      total: exam.questions.length,
+      elapsed: exam.durationSeconds - secondsLeft,
+    })
+  }, [answeredCount, secondsLeft, exam.questions.length, exam.durationSeconds, onProgress])
 
   const finish = useCallback(() => {
     if (submittedRef.current) return
@@ -809,11 +852,6 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
           </div>
         </div>
         <div className="exam-header-right">
-          {exam.languages.length > 1 && (
-            <span className="medium-pill" title="Medium locked at application stage">
-              🌐 {selectedLanguage.name}
-            </span>
-          )}
           {exam.sectionTimeLimit && (
             <div className={`timer section-timer ${isPaused ? 'timer-paused' : ''}`}>
               <span className="timer-label">{isPaused ? 'Section paused' : 'Section'}</span>
@@ -824,6 +862,14 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
             <ClockIcon />
             <span className="timer-label">{isPaused ? 'Paused' : 'Time Left'}</span>
             <strong>{formatTime(secondsLeft)}</strong>
+          </div>
+          <div className="timer pace-timer" title="Average time spent per answered question">
+            <span className="timer-label">Avg / Q</span>
+            <strong>
+              {answeredCount
+                ? formatTime(Math.round((exam.durationSeconds - secondsLeft) / answeredCount))
+                : '—'}
+            </strong>
           </div>
           <button
             className={`pause-btn ${isPaused ? 'resume' : ''}`}
@@ -865,15 +911,6 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
             ))}
           </div>
 
-          {language !== 'en' && (
-            <div className="language-banner">
-              <span aria-hidden="true">🌐</span>
-              {currentQuestion.passageId
-                ? 'English Reading Comprehension is available in English only.'
-                : `Medium: ${selectedLanguage.name} (${selectedLanguage.native}) — English version displayed for practice.`}
-            </div>
-          )}
-
           {sectionNotice && (
             <div className="section-notice" role="status">⏱ {sectionNotice}</div>
           )}
@@ -884,11 +921,14 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
                 <span className="question-no">Question No. {currentNumberInSection}</span>
                 <span className="question-of"> / {sectionList.length}</span>
               </div>
-              <div className="marks-meta">
-                <span className="marks-positive">+{exam.marksPerQuestion}</span>
-                <span className={currentQuestion.type === 'tita' ? 'marks-tita' : 'marks-negative'}>
-                  {currentQuestion.type === 'tita' ? 'No negative' : `−${exam.negativeLabel}`}
-                </span>
+              <div className="question-meta-actions">
+                <LensButton text={currentQuestion.text} />
+                <div className="marks-meta">
+                  <span className="marks-positive">+{exam.marksPerQuestion}</span>
+                  <span className={currentQuestion.type === 'tita' ? 'marks-tita' : 'marks-negative'}>
+                    {currentQuestion.type === 'tita' ? 'No negative' : `−${exam.negativeLabel}`}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -1006,24 +1046,31 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
         <aside className="palette-panel">
           <div className="palette-header">
             <h3>{exam.sections.find((s) => s.id === section)?.name}</h3>
-            <p>Question Palette</p>
+            <p>Choose a Question</p>
           </div>
 
           <div className="legend-grid">
             <div className="legend-item">
-              <span className="legend-box status-answered" /> Answered
+              <span className="legend-shape answered">{sectionCounts.answered}</span>
+              <span>Answered</span>
             </div>
             <div className="legend-item">
-              <span className="legend-box status-not-answered" /> Not Answered
+              <span className="legend-shape not-answered">{sectionCounts.notAnswered}</span>
+              <span>Not Answered</span>
             </div>
             <div className="legend-item">
-              <span className="legend-box status-marked" /> Marked for Review
+              <span className="legend-shape marked">{sectionCounts.marked}</span>
+              <span>Marked for Review</span>
             </div>
             <div className="legend-item">
-              <span className="legend-box status-answered-marked" /> Answered &amp; Marked
+              <span className="legend-shape answered-marked">
+                {sectionCounts.answeredMarked}<span className="legend-tick">✓</span>
+              </span>
+              <span>Answered &amp; Marked</span>
             </div>
             <div className="legend-item">
-              <span className="legend-box status-not-visited" /> Not Visited
+              <span className="legend-shape not-visited">{sectionCounts.notVisited}</span>
+              <span>Not Visited</span>
             </div>
           </div>
 
@@ -1088,7 +1135,6 @@ function ExamScreen({ exam, candidate, language, onFinish }) {
               {exam.sectionTimeLimit && (
                 <li>Each section has {exam.sectionTimeLimit / 60} minutes and advances automatically.</li>
               )}
-              <li>Your medium can be changed from the header; English is always paired with it. English RC is English only.</li>
               <li>English RC questions share a passage displayed above the question; answer only from the passage.</li>
               <li>Answered questions appear green, not answered appear red in the palette.</li>
               <li>Questions marked for review appear purple.</li>
@@ -1158,8 +1204,7 @@ function SubmitModal({ exam, stats, onCancel, onConfirm }) {
 /* Result screen                                                       */
 /* ------------------------------------------------------------------ */
 
-function ResultScreen({ exam, candidate, language, result, timeTaken, onRetake }) {
-  const selectedLanguage = exam.languages.find((l) => l.code === language) || exam.languages[0]
+function ResultScreen({ exam, candidate, result, timeTaken, onRetake }) {
   const [filter, setFilter] = useState('all')
   const [expanded, setExpanded] = useState(null)
 
@@ -1210,11 +1255,7 @@ function ResultScreen({ exam, candidate, language, result, timeTaken, onRetake }
                   : `${exam.questions.length} questions · ${exam.sections.length} sections`}
                 {!exam.isTopicQuiz && exam.activeDay ? ` · ${exam.activeDay.label}` : ''}
               </span>
-              <span>
-                {exam.languages.length > 1
-                  ? `Medium: ${selectedLanguage.name} · English paired`
-                  : 'Medium: English only'}
-              </span>
+              <span>Medium: English only</span>
               <span>
                 {exam.showSelectionProcess
                   ? 'Score shown is raw; actual scores are normalised across shifts.'
@@ -1316,6 +1357,7 @@ function ResultScreen({ exam, candidate, language, result, timeTaken, onRetake }
                   </button>
                   {isOpen && (
                     <div className="review-detail">
+                      <div className="review-lens"><LensButton text={d.text} /></div>
                       {getVisual(exam, d.id) && <Visual spec={getVisual(exam, d.id)} />}
                       {d.passageId && exam.passages[d.passageId] && (
                         <div className="review-passage">
@@ -1378,7 +1420,7 @@ function ResultScreen({ exam, candidate, language, result, timeTaken, onRetake }
   )
 }
 
-function ProgressDrawer({ progress, exam, week, onClose, onExport, onImport, onResetStart }) {
+function ProgressDrawer({ progress, exam, onClose, onExport, onImport }) {
   const fileRef = useRef(null)
   const summary = summarizeProgress(progress, exam.id, exam.activeDay?.id || null)
   const attempts = [...progress.attempts].reverse().slice(0, 10)
@@ -1390,9 +1432,7 @@ function ProgressDrawer({ progress, exam, week, onClose, onExport, onImport, onR
           <h3>Saved Progress</h3>
           <button className="icon-btn" onClick={onClose}>✕</button>
         </div>
-        <p className="pattern-note">
-          Progress is stored in this browser. You are in Week {week} of your 4-week plan.
-        </p>
+        <p className="pattern-note">Progress is stored in this browser on this device.</p>
         <div className="progress-summary">
           <div><strong>{summary.totalTests}</strong><span>Total tests</span></div>
           <div><strong>{summary.examTests}</strong><span>This paper</span></div>
@@ -1433,11 +1473,95 @@ function ProgressDrawer({ progress, exam, week, onClose, onExport, onImport, onR
             }}
           />
         </div>
-        <button className="reset-plan-btn" onClick={onResetStart}>
-          Restart my 4-week plan from today
-        </button>
       </div>
     </div>
+  )
+}
+
+function HeaderSelect({ label, value, options, onChange }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const close = (event) => {
+      if (!ref.current?.contains(event.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [open])
+
+  const current = options.find((option) => option.value === value) || options[0]
+
+  return (
+    <div className={`header-select ${open ? 'open' : ''}`} ref={ref}>
+      <span className="header-select-label">{label}</span>
+      <button
+        type="button"
+        className="header-select-btn"
+        onClick={() => setOpen((wasOpen) => !wasOpen)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+      >
+        <span className="header-select-value">{current?.label}</span>
+        {current?.meta && <span className="header-select-meta">{current.meta}</span>}
+        <span className="header-select-chevron" aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="header-select-menu" role="listbox" aria-label={label}>
+          {options.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              role="option"
+              aria-selected={option.value === value}
+              className={option.value === value ? 'selected' : ''}
+              disabled={option.disabled}
+              onClick={() => {
+                setOpen(false)
+                if (!option.disabled && option.value !== value) onChange(option.value)
+              }}
+            >
+              <span className="header-option-main">
+                <strong>{option.label}</strong>
+                {option.sub && <small>{option.sub}</small>}
+              </span>
+              <span className="header-option-meta">{option.meta}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function LensButton({ text }) {
+  return (
+    <button
+      type="button"
+      className="lens-btn"
+      onClick={() => {
+        const query = encodeURIComponent(text)
+        window.open(`https://www.google.com/search?q=${query}&udm=50`, '_blank', 'noopener,noreferrer')
+      }}
+      title="Open in Google AI Mode"
+      aria-label="Open in Google AI Mode"
+    >
+      <LensIcon /> <span>Google Lens</span>
+    </button>
+  )
+}
+
+function LensIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 9V5a1 1 0 0 1 1-1h4" stroke="#4285f4" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M15 4h4a1 1 0 0 1 1 1v4" stroke="#34a853" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M20 15v4a1 1 0 0 1-1 1h-4" stroke="#fbbc05" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M9 20H5a1 1 0 0 1-1-1v-4" stroke="#ea4335" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="3.2" fill="#4285f4" />
+      <circle cx="12" cy="12" r="1.3" fill="#fff" />
+    </svg>
   )
 }
 

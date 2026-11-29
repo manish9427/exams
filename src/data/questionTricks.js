@@ -215,7 +215,7 @@ const RULES = [
   },
   {
     id: 'ratio',
-    when: (q) => has(q, /\d+\s*:\s*\d+/),
+    when: (q) => has(q, /\d+\s*:\s*\d+/) && !has(q, /clock|hour hand|minute hand|\b\d{1,2}:\d{2}\b/i),
     build(question) {
       const text = norm(question.text)
       const ratio = text.match(/(\d+)\s*:\s*(\d+)/)
@@ -264,7 +264,9 @@ const RULES = [
   },
   {
     id: 'speed',
-    when: (q) => has(q, /speed|km\/h|m\/s|km\/hr|train.*pole|distance.*time/i),
+    when: (q) =>
+      has(q, /speed|km\/h|km\/hr|train|distance.*time|convert\s+\d+\s*km\/h/i) &&
+      !has(q, /weight|\bforce\b|\bmass\b|acceleration|m\/s²/i),
     build(question) {
       const n = nums(question)
       return result(
@@ -350,6 +352,14 @@ const RULES = [
     id: 'number-system',
     when: (q) => has(q, /\bLCM\b|\bHCF\b|prime number|is prime|divisible|remainder|unit digit/i),
     build(question) {
+      if (has(question, /unit digit/i)) {
+        return result(
+          ['Write the repeating unit-digit cycle for the base.', 'Divide the exponent by the cycle length and use the remainder.', 'Pick that position from the cycle.'],
+          'Unit digits of powers repeat in a short cycle (usually 4).',
+          'Write the cycle once — never calculate the full power.',
+          'Do not use the exponent as a plain multiplier.',
+        )
+      }
       if (has(question, /prime number|is prime/i)) {
         return result(
           ['A prime number has only two factors: 1 and itself.', 'Test small primes up to the square root of the number.', 'If none divide it, the number is prime.'],

@@ -1,5 +1,7 @@
 // Lightweight topic classifier used by the topic-wise practice feature.
-// Questions are grouped by keywords in their text/explanation and by section.
+// Station Master PDF papers use explicit per-question topics taken from the
+// actual question paper; other banks fall back to keyword classification.
+import { TOPIC_BY_ID } from './questionTopics.js'
 
 const MATH_PATTERNS = [
   ['Number System', /LCM|HCF|prime|divisible|remainder|four-digit|number system/i],
@@ -29,6 +31,9 @@ function mentalTopic(q) {
 }
 
 export function getTopicOfQuestion(q, exam) {
+  const key = `${exam.id}:${exam.activeDay?.id || 'main'}`
+  const tagged = TOPIC_BY_ID[key]?.[q.id]
+  if (tagged) return tagged
   if (q.passageId) {
     if (exam.id === 'cat' && q.section === 'dilr') return 'Data Interpretation & Statistics'
     return 'Reading Comprehension'
@@ -53,4 +58,42 @@ export function getTopicCounts(exam) {
 
 export function getQuestionsForTopic(exam, topic, limit = 10) {
   return exam.questions.filter((q) => getTopicOfQuestion(q, exam) === topic).slice(0, limit)
+}
+
+// Groups topics with the exact question numbers from the paper. Numbers are
+// section-relative (as printed in the paper), e.g. Q54–Q56.
+export function getTopicGroups(exam) {
+  const sectionNumbers = new Map()
+  exam.sections.forEach((section) => {
+    exam.questions
+      .filter((q) => q.section === section.id)
+      .forEach((q, index) => sectionNumbers.set(q.id, index + 1))
+  })
+
+  const groups = new Map()
+  exam.questions.forEach((q) => {
+    const name = getTopicOfQuestion(q, exam)
+    if (!groups.has(name)) groups.set(name, { name, section: q.section, ids: [], numbers: [] })
+    const group = groups.get(name)
+    group.ids.push(q.id)
+    group.numbers.push(sectionNumbers.get(q.id))
+  })
+  return [...groups.values()].map((group) => ({ ...group, count: group.ids.length }))
+}
+
+export function formatQuestionRanges(numbers) {
+  const sorted = [...numbers].sort((a, b) => a - b)
+  const ranges = []
+  let start = sorted[0]
+  let end = sorted[0]
+  for (let i = 1; i <= sorted.length; i += 1) {
+    if (sorted[i] === end + 1) {
+      end = sorted[i]
+    } else {
+      ranges.push(start === end ? `Q${start}` : `Q${start}–Q${end}`)
+      start = sorted[i]
+      end = sorted[i]
+    }
+  }
+  return ranges
 }
