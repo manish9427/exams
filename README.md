@@ -26,7 +26,7 @@ Both papers use the official sections: Basic Science, Mathematical and Analytica
 - **Step-by-Step Solution card**: collapsible card under each question with numbered steps, Formula / Rule Used, Quick Tip and Watch Out callouts, generated dynamically per question.
 - **Google Lens button**: next to each question (and in answer review) opens the exact question text in a new tab with Google Search AI Mode (`&udm=50`). The tooltip reads "Open in Google AI Mode".
 - **Questions Covered in This Paper**: a paper-mapped topic browser with grouped/flat views, section filters and search. Each topic card shows exact question-number pills (e.g. Q54–Q56) from the selected paper, taken from per-question tags in `src/data/questionTopics.js`. Click a topic name for a 10-question quiz or a number pill to jump straight to that question in the full paper.
-- **Saved progress**: scores, attempts and selection auto-saved in browser local storage, with JSON backup/import and a progress drawer.
+- **Saved progress**: scores, attempts, selection and the live exam session (answers, markings, visited questions, current question and timer) auto-save in browser local storage, so a reload resumes the same paper exactly where you left off. Includes JSON backup/import and a progress drawer. Submitting or retaking clears the active session.
 
 ## Data files
 

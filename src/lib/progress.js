@@ -4,6 +4,7 @@ export function defaultProgress() {
   return {
     startDate: new Date().toISOString(),
     attempts: [],
+    session: null,
     examId: 'station-master',
     dayId: 'day-2',
     language: 'en',
@@ -15,7 +16,12 @@ export function loadProgress() {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return defaultProgress()
     const parsed = JSON.parse(raw)
-    return { ...defaultProgress(), ...parsed, attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [] }
+    return {
+      ...defaultProgress(),
+      ...parsed,
+      attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
+      session: parsed.session && typeof parsed.session === 'object' ? parsed.session : null,
+    }
   } catch {
     return defaultProgress()
   }

@@ -83,27 +83,57 @@ function evaluate(answers, marked, exam) {
   return { details, correct, incorrect, skipped, attempted, score, maxScore, accuracy, sections }
 }
 
+function buildQuizExam(exam, topic) {
+  const questions = getQuestionsForTopic(exam, topic, 10)
+  if (!questions.length) return null
+  const sections = exam.sections.filter((section) => questions.some((q) => q.section === section.id))
+  return {
+    ...exam,
+    questions,
+    sections,
+    sectionTimeLimit: null,
+    durationSeconds: Math.max(600, questions.length * 90),
+    isTopicQuiz: true,
+    topicName: topic,
+  }
+}
+
 export default function App() {
   const initialProgress = useMemo(() => loadProgress(), [])
+  const savedSession = initialProgress.session
   const [progress, setProgress] = useState(initialProgress)
   const [examId, setExamId] = useState(
-    EXAMS.some((item) => item.id === initialProgress.examId)
-      ? initialProgress.examId
-      : DEFAULT_EXAM_ID,
+    savedSession && EXAMS.some((item) => item.id === savedSession.examId)
+      ? savedSession.examId
+      : EXAMS.some((item) => item.id === initialProgress.examId)
+        ? initialProgress.examId
+        : DEFAULT_EXAM_ID,
   )
-  const [dayId, setDayId] = useState(initialProgress.dayId || DEFAULT_DAY_ID)
+  const [dayId, setDayId] = useState(savedSession?.dayId || initialProgress.dayId || DEFAULT_DAY_ID)
   const exam = useMemo(() => getExam(examId, dayId), [examId, dayId])
   const examConfig = EXAMS.find((item) => item.id === examId)
-  const [screen, setScreen] = useState('instructions')
-  const [candidate, setCandidate] = useState('')
+  const [screen, setScreen] = useState(savedSession ? 'exam' : 'instructions')
+  const [candidate, setCandidate] = useState(savedSession?.candidate || '')
   const [examData, setExamData] = useState(null)
-  const [startAtId, setStartAtId] = useState(1)
-  const [quizExam, setQuizExam] = useState(null)
+  const [startAtId, setStartAtId] = useState(savedSession?.currentId || 1)
+  const [quizExam, setQuizExam] = useState(() =>
+    savedSession?.topicName
+      ? buildQuizExam(getExam(examId, savedSession.dayId || dayId), savedSession.topicName)
+      : null,
+  )
+  const [resumeSession, setResumeSession] = useState(savedSession || null)
   const [showProgress, setShowProgress] = useState(false)
-  const [liveStats, setLiveStats] = useState({ answered: 0, total: exam.questions.length, elapsed: 0 })
+  const [liveStats, setLiveStats] = useState({
+    answered: savedSession?.answered || 0,
+    total: exam.questions.length,
+    elapsed: savedSession?.elapsed || 0,
+  })
 
   const activeExam = quizExam || exam
-  const handleProgress = useCallback((stats) => setLiveStats(stats), [])
+  const handleProgress = useCallback((stats) => {
+    setLiveStats(stats)
+    if (stats.session) setProgress((prev) => ({ ...prev, session: stats.session }))
+  }, [])
 
   const result = useMemo(
     () => (examData ? evaluate(examData.answers, examData.marked, activeExam) : null),
@@ -117,6 +147,8 @@ export default function App() {
 
   const startExam = (name, questionId = 1) => {
     setQuizExam(null)
+    setResumeSession(null)
+    setProgress((prev) => ({ ...prev, session: null }))
     setLiveStats({ answered: 0, total: exam.questions.length, elapsed: 0 })
     setStartAtId(questionId)
     setCandidate(name)
@@ -129,20 +161,13 @@ export default function App() {
   }
 
   const startTopicQuiz = (topic, name) => {
-    const questions = getQuestionsForTopic(exam, topic, 10)
-    if (!questions.length) return
-    const sections = exam.sections.filter((s) => questions.some((q) => q.section === s.id))
-    setStartAtId(questions[0].id)
-    setLiveStats({ answered: 0, total: questions.length, elapsed: 0 })
-    setQuizExam({
-      ...exam,
-      questions,
-      sections,
-      sectionTimeLimit: null,
-      durationSeconds: Math.max(600, questions.length * 90),
-      isTopicQuiz: true,
-      topicName: topic,
-    })
+    const nextQuiz = buildQuizExam(exam, topic)
+    if (!nextQuiz) return
+    setResumeSession(null)
+    setProgress((prev) => ({ ...prev, session: null }))
+    setStartAtId(nextQuiz.questions[0].id)
+    setLiveStats({ answered: 0, total: nextQuiz.questions.length, elapsed: 0 })
+    setQuizExam(nextQuiz)
     setCandidate(name)
     setExamData(null)
     setScreen('exam')
@@ -166,18 +191,23 @@ export default function App() {
       attempted: computed.attempted,
       date: new Date().toISOString(),
     }
-    setProgress((prev) => ({ ...prev, attempts: [...prev.attempts, attempt] }))
+    setProgress((prev) => ({ ...prev, attempts: [...prev.attempts, attempt], session: null }))
+    setResumeSession(null)
     setExamData(data)
     setScreen('result')
   }
 
   const retake = () => {
+    setProgress((prev) => ({ ...prev, session: null }))
+    setResumeSession(null)
     setExamData(null)
     setScreen('instructions')
   }
 
   const changeExam = (id) => {
     const next = getExam(id)
+    setProgress((prev) => ({ ...prev, session: null }))
+    setResumeSession(null)
     setExamId(next.id)
     setDayId(next.days ? next.days[next.days.length - 1].id : DEFAULT_DAY_ID)
     setStartAtId(1)
@@ -213,6 +243,8 @@ export default function App() {
             value={dayId}
             onChange={(id) => {
               setDayId(id)
+              setProgress((prev) => ({ ...prev, session: null }))
+              setResumeSession(null)
               setStartAtId(1)
               setLiveStats({ answered: 0, total: exam.questions.length, elapsed: 0 })
               setQuizExam(null)
@@ -251,7 +283,10 @@ export default function App() {
         <ExamScreen
           exam={activeExam}
           candidate={candidate}
+          examId={examId}
+          dayId={dayId}
           startAtId={startAtId}
+          resumeSession={resumeSession}
           onProgress={handleProgress}
           onFinish={finishExam}
         />
@@ -660,19 +695,25 @@ function InstructionsScreen({
 /* Exam screen                                                         */
 /* ------------------------------------------------------------------ */
 
-function ExamScreen({ exam, candidate, startAtId, onProgress, onFinish }) {
-  const [answers, setAnswers] = useState({})
-  const [marked, setMarked] = useState([])
-  const [visited, setVisited] = useState([startAtId])
-  const [currentId, setCurrentId] = useState(startAtId)
+function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, onProgress, onFinish }) {
+  const [answers, setAnswers] = useState(resumeSession?.answers || {})
+  const [marked, setMarked] = useState(resumeSession?.marked || [])
+  const [visited, setVisited] = useState(resumeSession?.visited || [startAtId])
+  const [currentId, setCurrentId] = useState(resumeSession?.currentId || startAtId)
   const [section, setSection] = useState(
-    () => exam.questions.find((q) => q.id === startAtId)?.section || exam.sections[0].id,
+    () =>
+      resumeSession?.section ||
+      exam.questions.find((q) => q.id === startAtId)?.section ||
+      exam.sections[0].id,
   )
-  const [secondsLeft, setSecondsLeft] = useState(exam.durationSeconds)
+  const [secondsLeft, setSecondsLeft] = useState(
+    resumeSession?.secondsLeft ?? exam.durationSeconds,
+  )
   const [sectionTimes, setSectionTimes] = useState(() =>
-    exam.sectionTimeLimit
+    resumeSession?.sectionTimes ||
+    (exam.sectionTimeLimit
       ? Object.fromEntries(exam.sections.map((s) => [s.id, exam.sectionTimeLimit]))
-      : {},
+      : {}),
   )
   const [sectionNotice, setSectionNotice] = useState('')
   const [showSubmit, setShowSubmit] = useState(false)
@@ -723,8 +764,38 @@ function ExamScreen({ exam, candidate, startAtId, onProgress, onFinish }) {
       answered: answeredCount,
       total: exam.questions.length,
       elapsed: exam.durationSeconds - secondsLeft,
+      session: {
+        kind: exam.isTopicQuiz ? 'topic' : 'full',
+        examId,
+        dayId,
+        candidate,
+        topicName: exam.topicName || null,
+        answers,
+        marked,
+        visited,
+        currentId,
+        section,
+        secondsLeft,
+        sectionTimes,
+        answered: answeredCount,
+      },
     })
-  }, [answeredCount, secondsLeft, exam.questions.length, exam.durationSeconds, onProgress])
+  }, [
+    answeredCount,
+    secondsLeft,
+    exam,
+    exam.durationSeconds,
+    examId,
+    dayId,
+    candidate,
+    answers,
+    marked,
+    visited,
+    currentId,
+    section,
+    sectionTimes,
+    onProgress,
+  ])
 
   const finish = useCallback(() => {
     if (submittedRef.current) return
