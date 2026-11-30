@@ -13,6 +13,10 @@ import {
   PASSAGES as day2PdfPassages,
   QUESTIONS as day2PdfQuestions,
 } from './day2Pdf.js'
+import {
+  PASSAGES as day3PdfPassages,
+  QUESTIONS as day3PdfQuestions,
+} from './day3Pdf.js'
 
 export const EXAMS = [
   {
@@ -46,12 +50,19 @@ export const EXAMS = [
         questions: day2PdfQuestions,
         passages: day2PdfPassages,
       },
+      {
+        id: 'day-3',
+        label: 'Day 3',
+        subtitle: 'PDF practice paper',
+        questions: day3PdfQuestions,
+        passages: day3PdfPassages,
+      },
     ],
   },
 ]
 
 export const DEFAULT_EXAM_ID = EXAMS[0].id
-export const DEFAULT_DAY_ID = 'day-2'
+export const DEFAULT_DAY_ID = 'day-3'
 
 export function getExam(id, dayId = DEFAULT_DAY_ID) {
   const base = EXAMS.find((exam) => exam.id === id) || EXAMS[0]
