@@ -14,7 +14,9 @@ const line = (title, labels, values, unit = '') => ({ type: 'line', title, label
 const pie = (title, slices) => ({ type: 'pie', title, slices })
 const scatter = (title, points, trend = null) => ({ type: 'scatter', title, points, trend })
 const curve = () => ({ type: 'curve', title: 'Normal (bell-shaped) distribution' })
-const venn2 = (title, left, both, right, universe = null) => ({ type: 'venn2', title, left, both, right, universe })
+const venn2 = (title, left, both, right, outside = null, leftLabel = 'Set 1', rightLabel = 'Set 2', total = undefined) => ({
+  type: 'venn2', title, left, both, right, outside, leftLabel, rightLabel, total,
+})
 const venn3 = (title, values) => ({ type: 'venn3', title, values })
 const stacked = (title, segments) => ({ type: 'stackedBar', title, segments })
 
@@ -41,6 +43,46 @@ export const VISUALS = {
     33: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
     34: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
     35: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
+    36: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
+    37: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
+    38: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
+    39: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
+    40: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
+    41: pie('Budget allocation — total ₹10,000 Crores', [
+      { label: 'Infrastructure', value: 40, color: blue },
+      { label: 'Rolling Stock', value: 25, color: green },
+      { label: 'Maintenance', value: 20, color: amber },
+      { label: 'Employee Salaries', value: 15, color: purple },
+    ]),
+    42: pie('Budget allocation — total ₹10,000 Crores', [
+      { label: 'Infrastructure', value: 40, color: blue },
+      { label: 'Rolling Stock', value: 25, color: green },
+      { label: 'Maintenance', value: 20, color: amber },
+      { label: 'Employee Salaries', value: 15, color: purple },
+    ]),
+    43: pie('Budget allocation — total ₹10,000 Crores', [
+      { label: 'Infrastructure', value: 40, color: blue },
+      { label: 'Rolling Stock', value: 25, color: green },
+      { label: 'Maintenance', value: 20, color: amber },
+      { label: 'Employee Salaries', value: 15, color: purple },
+    ]),
+    44: pie('Budget allocation — total ₹12,000 Crores', [
+      { label: 'Infrastructure', value: 40, color: blue },
+      { label: 'Rolling Stock', value: 25, color: green },
+      { label: 'Maintenance', value: 20, color: amber },
+      { label: 'Employee Salaries', value: 15, color: purple },
+    ]),
+    45: pie('Budget allocation — total ₹10,000 Crores', [
+      { label: 'Infrastructure', value: 40, color: blue },
+      { label: 'Rolling Stock', value: 25, color: green },
+      { label: 'Maintenance', value: 20, color: amber },
+      { label: 'Employee Salaries', value: 15, color: purple },
+    ]),
+    46: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
+    47: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
+    48: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
+    49: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
+    50: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
   },
 }
 

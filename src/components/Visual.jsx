@@ -126,19 +126,30 @@ function CurveView() {
 }
 
 function Venn2View({ spec }) {
-  const a = spec.left + spec.both
-  const b = spec.right + spec.both
+  const leftLabel = spec.leftLabel || 'Set 1'
+  const rightLabel = spec.rightLabel || 'Set 2'
+  const leftTotal = spec.left + spec.both
+  const rightTotal = spec.right + spec.both
   return (
-    <svg viewBox="0 0 420 190" className="chart-svg" role="img" aria-label="Venn diagram with two sets">
-      <circle cx="165" cy="95" r="68" fill="#2563eb" fillOpacity="0.18" stroke="#2563eb" strokeWidth="2" />
-      <circle cx="255" cy="95" r="68" fill="#16a34a" fillOpacity="0.18" stroke="#16a34a" strokeWidth="2" />
-      <text x="112" y="50" className="set-label">A</text>
-      <text x="300" y="50" className="set-label">B</text>
-      <text x="128" y="100" textAnchor="middle" className="venn-count">{spec.left}</text>
-      <text x="210" y="100" textAnchor="middle" className="venn-count">{spec.both}</text>
-      <text x="292" y="100" textAnchor="middle" className="venn-count">{spec.right}</text>
-      <text x="210" y="180" textAnchor="middle" className="chart-label">A = {a}, B = {b}{spec.universe !== null ? `, Universe = ${spec.universe}` : ''}</text>
-    </svg>
+    <div className="venn-wrap">
+      <svg viewBox="0 0 420 200" className="chart-svg" role="img" aria-label={`Venn diagram: ${leftLabel} and ${rightLabel}`}>
+        <rect x="24" y="16" width="372" height="152" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+        <circle cx="165" cy="92" r="62" fill="#2563eb" fillOpacity="0.18" stroke="#2563eb" strokeWidth="2" />
+        <circle cx="255" cy="92" r="62" fill="#16a34a" fillOpacity="0.18" stroke="#16a34a" strokeWidth="2" />
+        <text x="112" y="34" textAnchor="middle" className="set-label">{leftLabel}</text>
+        <text x="308" y="34" textAnchor="middle" className="set-label">{rightLabel}</text>
+        <text x="128" y="98" textAnchor="middle" className="venn-count">{spec.left}</text>
+        <text x="210" y="98" textAnchor="middle" className="venn-count venn-all">{spec.both}</text>
+        <text x="292" y="98" textAnchor="middle" className="venn-count">{spec.right}</text>
+        <text x="38" y="158" className="chart-label">Outside circles = Neither</text>
+        <text x="382" y="158" textAnchor="end" className="chart-label">{spec.outside ?? '—'}</text>
+      </svg>
+      <p className="venn-caption">
+        {leftLabel} only = {spec.left} · Both = {spec.both} · {rightLabel} only = {spec.right}
+        {' · '}Total in {leftLabel} = {leftTotal} · Total in {rightLabel} = {rightTotal}
+        {spec.total !== undefined && ` · Surveyed = ${spec.total}`}
+      </p>
+    </div>
   )
 }
 

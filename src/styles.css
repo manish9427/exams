@@ -1037,6 +1037,8 @@ kbd {
 .chart-axis { stroke: #94a3b8; stroke-width: 1.5; }
 .chart-value { font-size: 11px; font-weight: 700; fill: #1e293b; }
 .chart-label { font-size: 10px; fill: #64748b; }
+.venn-wrap { display: flex; flex-direction: column; align-items: center; }
+.venn-caption { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: #475569; text-align: center; }
 .set-label { font-size: 12px; font-weight: 700; fill: #334155; }
 .venn-count { font-size: 12px; font-weight: 700; fill: #1e293b; }
 .venn-all { fill: var(--purple); }
