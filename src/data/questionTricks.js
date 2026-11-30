@@ -130,7 +130,7 @@ const RULES = [
   },
   {
     id: 'percent-of',
-    when: (q) => has(q, /what is \d+% of|find \d+% of|calculate \d+% of|\d+%/i) && !has(q, /profit|loss|discount/i),
+    when: (q) => has(q, /what is \d+% of|find \d+% of|calculate \d+% of|\d+%/i) && !has(q, /profit|loss|discount|pie chart|sector|central angle/i),
     build(question) {
       const n = nums(question)
       const percent = n[0]
@@ -266,7 +266,8 @@ const RULES = [
     id: 'speed',
     when: (q) =>
       has(q, /speed|km\/h|km\/hr|train|distance.*time|convert\s+\d+\s*km\/h/i) &&
-      !has(q, /weight|\bforce\b|\bmass\b|acceleration|m\/s²/i),
+      !has(q, /weight|\bforce\b|\bmass\b|acceleration|m\/s²/i) &&
+      !has(q, /chart|graph|bar|pie|table|survey|passenger traffic|coded|code language|written as|coding/i),
     build(question) {
       const n = nums(question)
       return result(
@@ -350,7 +351,7 @@ const RULES = [
   },
   {
     id: 'number-system',
-    when: (q) => has(q, /\bLCM\b|\bHCF\b|prime number|is prime|divisible|remainder|unit digit/i),
+    when: (q) => has(q, /\bLCM\b|\bHCF\b|prime number|is prime|divisible|remainder|unit digit/i) && !has(q, /data sufficiency/i),
     build(question) {
       if (has(question, /unit digit/i)) {
         return result(

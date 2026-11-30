@@ -25,6 +25,16 @@ export const SECTIONS = [
     ],
   },
   {
+    id: 'dataAnalysis',
+    name: 'Data Analysis & Interpretation',
+    short: 'Data Analysis',
+    topics: [
+      'Data Analysis & Interpretation (30 marks)',
+      'Tabular, bar-chart, pie-chart & Venn-diagram data',
+      'Data sufficiency and data arrangement',
+    ],
+  },
+  {
     id: 'logical',
     name: 'Logical Capability',
     short: 'Logical',

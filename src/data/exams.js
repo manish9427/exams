@@ -33,7 +33,7 @@ export const EXAMS = [
     passages: day1PdfPassages,
     questions: day1PdfQuestions,
     patternNote:
-      'Official CEN 08/2026 pattern: 60 + 20 + 20 questions, 1 mark each, 120 minutes. 1/3 mark deducted per wrong answer. Scores are normalised across shifts. Topic lists and the section split are indicative.',
+      'Revised Day 1 paper: 30 Science/Math + 30 Data Analysis + 20 Logical + 20 Mental = 100 questions, 1 mark each, 120 minutes. 1/3 mark deducted per wrong answer. Scores are normalised across shifts.',
     showSelectionProcess: true,
     days: [
       {

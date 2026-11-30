@@ -4,6 +4,7 @@ import {
   formatQuestionRanges,
   getQuestionsForTopic,
   getTopicGroups,
+  getTopicOfQuestion,
 } from './data/topics.js'
 import { getSolveTrick } from './data/questionTricks.js'
 import { getVisual } from './data/visuals.js'
@@ -83,8 +84,8 @@ function evaluate(answers, marked, exam) {
   return { details, correct, incorrect, skipped, attempted, score, maxScore, accuracy, sections }
 }
 
-function buildQuizExam(exam, topic) {
-  const questions = getQuestionsForTopic(exam, topic, 10)
+function buildQuizExam(exam, topic, sectionId = null) {
+  const questions = getQuestionsForTopic(exam, topic, 10, sectionId)
   if (!questions.length) return null
   const sections = exam.sections.filter((section) => questions.some((q) => q.section === section.id))
   return {
@@ -160,8 +161,8 @@ export default function App() {
     startExam(name, questionId)
   }
 
-  const startTopicQuiz = (topic, name) => {
-    const nextQuiz = buildQuizExam(exam, topic)
+  const startTopicQuiz = (topic, section, name) => {
+    const nextQuiz = buildQuizExam(exam, topic, section)
     if (!nextQuiz) return
     setResumeSession(null)
     setProgress((prev) => ({ ...prev, session: null }))
@@ -204,6 +205,15 @@ export default function App() {
     setScreen('instructions')
   }
 
+  const goHome = () => {
+    setProgress((prev) => ({ ...prev, session: null }))
+    setResumeSession(null)
+    setStartAtId(1)
+    setQuizExam(null)
+    setExamData(null)
+    setScreen('instructions')
+  }
+
   const changeExam = (id) => {
     const next = getExam(id)
     setProgress((prev) => ({ ...prev, session: null }))
@@ -219,7 +229,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <nav className="exam-navbar">
-        <div className="navbar-brand">
+        <div className="navbar-brand" onClick={goHome} style={{ cursor: 'pointer' }}>
           <span className="brand-mark small">iON</span>
           <span className="navbar-title">Digital Assessments</span>
         </div>
@@ -333,7 +343,7 @@ export default function App() {
 function InstructionsScreen({
   exam,
   onStart,
-  onStartTopic,
+  onStartTopic, // (topic, sectionId, name)
   onJumpToQuestion,
   onOpenProgress,
   progress,
@@ -346,6 +356,23 @@ function InstructionsScreen({
   const [coverageSearch, setCoverageSearch] = useState('')
   const groups = useMemo(() => getTopicGroups(exam), [exam])
   const summary = summarizeProgress(progress, exam.id, exam.activeDay?.id || null)
+
+  const tricksBySection = useMemo(() => {
+    const result = new Map()
+    exam.sections.forEach((section) => {
+      const topicMap = new Map()
+      exam.questions
+        .filter((q) => q.section === section.id)
+        .forEach((q) => {
+          const topic = getTopicOfQuestion(q, exam)
+          if (!topicMap.has(topic)) {
+            topicMap.set(topic, getSolveTrick(q))
+          }
+        })
+      result.set(section.id, [...topicMap.entries()].map(([name, trick]) => ({ name, trick })))
+    })
+    return result
+  }, [exam])
 
   const validate = () => {
     if (!name.trim()) {
@@ -365,9 +392,9 @@ function InstructionsScreen({
     if (candidateName) onStart(candidateName)
   }
 
-  const handleTopicStart = (topic) => {
+  const handleTopicStart = (topic, section) => {
     const candidateName = validate()
-    if (candidateName) onStartTopic(topic, candidateName)
+    if (candidateName) onStartTopic(topic, section, candidateName)
   }
 
   const handleJump = (questionId) => {
@@ -391,7 +418,7 @@ function InstructionsScreen({
   const TopicCard = ({ group, questionCount }) => (
     <div className="coverage-topic-card">
       <div className="coverage-topic-head">
-        <button type="button" className="coverage-topic-title" onClick={() => handleTopicStart(group.name)}>
+        <button type="button" className="coverage-topic-title" onClick={() => handleTopicStart(group.name, group.section)}>
           {group.name}
         </button>
         <span className="coverage-count">{group.count} questions in paper</span>
@@ -560,6 +587,47 @@ function InstructionsScreen({
                 {visibleGroups.map((group) => <TopicCard key={group.name} group={group} />)}
               </div>
             )}
+        </section>
+
+        <section className="section-card">
+          <h2>Tricks to Use Before Solving</h2>
+          <p className="pattern-note">
+            Key formulas, shortcuts, and watch-outs for each topic in this paper. Review these
+            before you start to solve faster and avoid common mistakes.
+          </p>
+          {exam.sections.map((section, index) => {
+            const tricks = tricksBySection.get(section.id) || []
+            if (!tricks.length) return null
+            return (
+              <div className="trick-section" key={section.id}>
+                <h3>
+                  <span className="section-dot" /> Sec {index + 1}: {section.name}
+                </h3>
+                <div className="trick-grid">
+                  {tricks.map(({ name, trick }) => (
+                    <div key={name} className="trick-card">
+                      <div className="trick-topic">{name}</div>
+                      {trick.formula && (
+                        <div className="trick-field">
+                          <span className="trick-label">Formula:</span> {trick.formula}
+                        </div>
+                      )}
+                      {trick.quickTip && (
+                        <div className="trick-field">
+                          <span className="trick-label">Quick Tip:</span> {trick.quickTip}
+                        </div>
+                      )}
+                      {trick.watchOut && (
+                        <div className="trick-field">
+                          <span className="trick-label">Watch Out:</span> {trick.watchOut}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
         </section>
 
         <section className="section-card">

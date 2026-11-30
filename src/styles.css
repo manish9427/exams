@@ -886,6 +886,20 @@ kbd {
 .coverage-pill { border: 1px solid #dbe4ef; background: #f8fafc; color: #475569; border-radius: 6px; padding: 5px 9px; font-size: 11px; font-weight: 600; }
 .coverage-pill:hover { border-color: var(--blue); color: var(--blue-dark); background: #eff6ff; }
 
+.trick-section { margin-top: 20px; }
+.trick-section h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 15px; color: var(--navy); }
+.trick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.trick-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--white); }
+.trick-topic { font-size: 13px; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
+.trick-field { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.45; color: #334155; margin-bottom: 8px; }
+.trick-field:last-child { margin-bottom: 0; }
+.trick-label { flex-shrink: 0; font-weight: 700; color: var(--blue-dark); font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; }
+.trick-card .trick-field .trick-label + span { flex: 1; }
+
+@media (max-width: 640px) {
+  .trick-grid { grid-template-columns: 1fr; }
+}
+
 .mini-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 14px; }
 .mini-stats > div {
   background: #f8fafc; border: 1px solid var(--border); border-radius: 9px;

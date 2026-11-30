@@ -56,8 +56,10 @@ export function getTopicCounts(exam) {
   return [...counts.entries()].map(([name, count]) => ({ name, count }))
 }
 
-export function getQuestionsForTopic(exam, topic, limit = 10) {
-  return exam.questions.filter((q) => getTopicOfQuestion(q, exam) === topic).slice(0, limit)
+export function getQuestionsForTopic(exam, topic, limit = 10, sectionId = null) {
+  return exam.questions
+    .filter((q) => getTopicOfQuestion(q, exam) === topic && (sectionId === null || q.section === sectionId))
+    .slice(0, limit)
 }
 
 // Groups topics with the exact question numbers from the paper. Numbers are
@@ -73,8 +75,9 @@ export function getTopicGroups(exam) {
   const groups = new Map()
   exam.questions.forEach((q) => {
     const name = getTopicOfQuestion(q, exam)
-    if (!groups.has(name)) groups.set(name, { name, section: q.section, ids: [], numbers: [] })
-    const group = groups.get(name)
+    const key = `${name}|${q.section}` // keep the same topic in different sections separate
+    if (!groups.has(key)) groups.set(key, { name, section: q.section, ids: [], numbers: [] })
+    const group = groups.get(key)
     group.ids.push(q.id)
     group.numbers.push(sectionNumbers.get(q.id))
   })
