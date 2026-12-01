@@ -17,7 +17,8 @@ The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a 
 
 - **Day 1** — questions from `RRB Station Master - Day 1 Practice Paper (Revised).pdf` (`src/data/day1Pdf.js`), revised 30/30/20/20 split
 - **Day 2** — questions from `RRB Station Master - Day 2 Practice Paper.pdf` (`src/data/day2Pdf.js`)
-- **Day 3** — questions from `RRB Station Master - Day 3 Practice Paper.pdf` (`src/data/day3Pdf.js`), selected by default for new users
+- **Day 3** — questions from `RRB Station Master - Day 3 Practice Paper.pdf` (`src/data/day3Pdf.js`), revised 30/30/20/20 split
+- **Day 4** — questions from `RRB Station Master - Day 4 Practice (Revised).pdf` (`src/data/day4Pdf.js`), revised 30/30/20/20 split
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with answer keys from the PDFs, their charts/tables/RC passages, and short explanations.
 

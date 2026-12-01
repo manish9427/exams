@@ -236,6 +236,88 @@ export const VISUALS = {
     49: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
     50: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
   },
+  'station-master:day-4': {
+    // Q31–35: Tabular data — mobile phones sold by 4 companies over 4 years
+    31: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
+      ['Company P', '1500', '1800', '1600', '2100'],
+      ['Company Q', '1200', '1400', '1700', '1900'],
+      ['Company R', '2000', '1900', '2200', '2400'],
+      ['Company S', '1800', '2100', '2000', '2300'],
+    ]),
+    32: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
+      ['Company P', '1500', '1800', '1600', '2100'],
+      ['Company Q', '1200', '1400', '1700', '1900'],
+      ['Company R', '2000', '1900', '2200', '2400'],
+      ['Company S', '1800', '2100', '2000', '2300'],
+    ]),
+    33: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
+      ['Company P', '1500', '1800', '1600', '2100'],
+      ['Company Q', '1200', '1400', '1700', '1900'],
+      ['Company R', '2000', '1900', '2200', '2400'],
+      ['Company S', '1800', '2100', '2000', '2300'],
+    ]),
+    34: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
+      ['Company P', '1500', '1800', '1600', '2100'],
+      ['Company Q', '1200', '1400', '1700', '1900'],
+      ['Company R', '2000', '1900', '2200', '2400'],
+      ['Company S', '1800', '2100', '2000', '2300'],
+    ]),
+    35: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
+      ['Company P', '1500', '1800', '1600', '2100'],
+      ['Company Q', '1200', '1400', '1700', '1900'],
+      ['Company R', '2000', '1900', '2200', '2400'],
+      ['Company S', '1800', '2100', '2000', '2300'],
+    ]),
+    // Q36–40: Bar chart — annual profit (lakhs)
+    36: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
+    37: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
+    38: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
+    39: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
+    40: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
+    // Q41–45: Pie chart — family expenditure, total ₹50,000
+    41: pie('Family monthly expenditure — total ₹50,000', [
+      { label: 'Rent', value: 25, color: blue },
+      { label: 'Food', value: 30, color: green },
+      { label: 'Education', value: 15, color: amber },
+      { label: 'Savings', value: 20, color: purple },
+      { label: 'Others', value: 10, color: red },
+    ]),
+    42: pie('Family monthly expenditure — total ₹50,000', [
+      { label: 'Rent', value: 25, color: blue },
+      { label: 'Food', value: 30, color: green },
+      { label: 'Education', value: 15, color: amber },
+      { label: 'Savings', value: 20, color: purple },
+      { label: 'Others', value: 10, color: red },
+    ]),
+    43: pie('Family monthly expenditure — total ₹50,000', [
+      { label: 'Rent', value: 25, color: blue },
+      { label: 'Food', value: 30, color: green },
+      { label: 'Education', value: 15, color: amber },
+      { label: 'Savings', value: 20, color: purple },
+      { label: 'Others', value: 10, color: red },
+    ]),
+    44: pie('Family monthly expenditure — total ₹50,000', [
+      { label: 'Rent', value: 25, color: blue },
+      { label: 'Food', value: 30, color: green },
+      { label: 'Education', value: 15, color: amber },
+      { label: 'Savings', value: 20, color: purple },
+      { label: 'Others', value: 10, color: red },
+    ]),
+    45: pie('Family monthly expenditure — total ₹50,000', [
+      { label: 'Rent', value: 25, color: blue },
+      { label: 'Food', value: 30, color: green },
+      { label: 'Education', value: 15, color: amber },
+      { label: 'Savings', value: 20, color: purple },
+      { label: 'Others', value: 10, color: red },
+    ]),
+    // Q46–50: Venn diagram — sports preference (80 students)
+    46: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
+    47: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
+    48: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
+    49: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
+    50: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
+    // Q51–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+  },
 }
 
 export function getVisual(exam, questionId) {
