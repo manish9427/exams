@@ -886,20 +886,6 @@ kbd {
 .coverage-pill { border: 1px solid #dbe4ef; background: #f8fafc; color: #475569; border-radius: 6px; padding: 5px 9px; font-size: 11px; font-weight: 600; }
 .coverage-pill:hover { border-color: var(--blue); color: var(--blue-dark); background: #eff6ff; }
 
-.trick-section { margin-top: 20px; }
-.trick-section h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 15px; color: var(--navy); }
-.trick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.trick-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--white); }
-.trick-topic { font-size: 13px; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
-.trick-field { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.45; color: #334155; margin-bottom: 8px; }
-.trick-field:last-child { margin-bottom: 0; }
-.trick-label { flex-shrink: 0; font-weight: 700; color: var(--blue-dark); font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; }
-.trick-card .trick-field .trick-label + span { flex: 1; }
-
-@media (max-width: 640px) {
-  .trick-grid { grid-template-columns: 1fr; }
-}
-
 .mini-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 14px; }
 .mini-stats > div {
   background: #f8fafc; border: 1px solid var(--border); border-radius: 9px;
@@ -960,14 +946,6 @@ kbd {
 .solution-content { padding: 0 18px 18px; border-top: 1px solid #eef2f7; }
 .solution-card.open .solution-content { padding-top: 16px; }
 
-.solution-steps { margin: 0; padding-left: 22px; }
-.solution-steps li {
-  font-size: 13px;
-  line-height: 1.65;
-  color: #334155;
-  margin-bottom: 6px;
-}
-.solution-steps li::marker { color: var(--blue); font-weight: 800; }
 .solution-box {
   margin-top: 10px;
   padding: 10px 12px;
@@ -979,12 +957,6 @@ kbd {
 .formula-box { background: #eff6ff; border-color: #93c5fd; }
 .formula-box strong { color: #1e40af; }
 .formula-box p { color: #1e3a8a; }
-.tip-box { background: #ecfdf5; border-color: #6ee7b7; }
-.tip-box strong { color: #047857; }
-.tip-box p { color: #065f46; }
-.warning-box { background: #fff7ed; border-color: #fdba74; }
-.warning-box strong { color: #c2410c; }
-.warning-box p { color: #9a3412; }
 
 .progress-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
 .progress-summary > div {
@@ -1116,7 +1088,7 @@ kbd {
   .solution-title { font-size: 13px; }
   .solution-content { padding: 0 14px 14px; }
   .solution-toggle { font-size: 11px; padding: 6px 10px; }
-  .solution-steps li, .solution-box p { font-size: 12px; }
+  .solution-box p { font-size: 12px; }
   .section-timer .timer-label { display: none; }
   .navbar-progress-btn { font-size: 11px; padding: 6px 9px; }
   .pause-btn { font-size: 11px; padding: 6px 8px; }
@@ -1134,4 +1106,132 @@ kbd {
   .perf-head, .perf-row { grid-template-columns: 1.6fr repeat(3, .7fr) 1fr; font-size: 11px; padding: 11px 10px; gap: 6px; }
   .answer-comparison { grid-template-columns: 1fr; }
   .filter-tab { font-size: 11px; padding: 6px 9px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Tricks & Formulas Modal                                            */
+/* ------------------------------------------------------------------ */
+
+.navbar-tricks-btn {
+  margin-left: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.navbar-tricks-btn:hover { background: #f8fafc; border-color: var(--blue); color: var(--blue-dark); }
+
+.tricks-modal { width: min(720px, 94vw); max-height: 92vh; overflow-y: auto; text-align: left; }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--navy);
+  flex: 1;
+}
+.modal-header .modal-close {
+  flex-shrink: 0;
+}
+
+.modal-note {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--grey);
+  line-height: 1.6;
+}
+
+.trick-filter-wrap {
+  margin-bottom: 16px;
+}
+.trick-filter {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--white);
+}
+.trick-filter:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.tricks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.trick-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 140px;
+}
+
+.trick-formula {
+  margin-bottom: 2px;
+}
+.trick-formula .trick-label { color: #1e40af; }
+.trick-formula p { margin: 0; font-size: 13px; line-height: 1.55; color: #1e3a8a; font-weight: 600; }
+
+.trick-field {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+.trick-label {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--blue-dark);
+  padding-top: 2px;
+}
+.trick-field p { margin: 0; flex: 1; }
+
+.trick-topic-badges {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #eef2f7;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.trick-topic-badges .topic-badge {
+  font-size: 11px;
+  color: var(--blue-dark);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .tricks-modal { width: min(96vw, 560px); }
+  .tricks-grid { grid-template-columns: 1fr; }
 }

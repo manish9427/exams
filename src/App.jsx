@@ -124,6 +124,7 @@ export default function App() {
   )
   const [resumeSession, setResumeSession] = useState(savedSession || null)
   const [showProgress, setShowProgress] = useState(false)
+  const [showTricksModal, setShowTricksModal] = useState(false)
   const [liveStats, setLiveStats] = useState({
     answered: savedSession?.answered || 0,
     total: exam.questions.length,
@@ -269,6 +270,14 @@ export default function App() {
             }))}
           />
         )}
+        <button
+          type="button"
+          className="navbar-tricks-btn"
+          onClick={() => setShowTricksModal(true)}
+          title="Tricks & Formulas"
+        >
+          📐 Tricks
+        </button>
         <div className="navbar-right">
           <span className="navbar-count" title="Questions answered in this test">
             <b>{liveStats.answered}</b> / {liveStats.total} answered
@@ -332,12 +341,116 @@ export default function App() {
           }}
         />
       )}
+      {showTricksModal && (
+        <TricksModal exam={exam} onClose={() => setShowTricksModal(false)} />
+      )}
     </div>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/* Instructions / landing screen                                       */
+/* Tricks & Formulas Modal                                            */
+/* ------------------------------------------------------------------ */
+
+function TricksModal({ exam, onClose }) {
+  const [filter, setFilter] = useState('')
+
+  // Collect all tricks from the current day's paper, grouped by formula/rule.
+  // Topics that share the same formula are listed as topic badges on that card.
+  const formulaMap = useMemo(() => {
+    const map = new Map()
+    exam.sections.forEach((section) => {
+      const seenTopics = new Set()
+      exam.questions
+        .filter((q) => q.section === section.id)
+        .forEach((q) => {
+          const topic = getTopicOfQuestion(q, exam)
+          if (seenTopics.has(topic)) return
+          seenTopics.add(topic)
+          const trick = getSolveTrick(q)
+          const key = trick.formula || trick.quickTip || trick.watchOut || 'General rule'
+          if (!map.has(key)) {
+            map.set(key, { formula: trick.formula, quickTip: trick.quickTip, watchOut: trick.watchOut, topics: new Set() })
+          }
+          map.get(key).topics.add(topic)
+        })
+    })
+    return [...map.entries()]
+  }, [exam])
+
+  const filtered = formulaMap.filter(([key, data]) => {
+    const haystack = (key + ' ' + [...data.topics].join(' ')).toLowerCase()
+    return haystack.includes(filter.toLowerCase())
+  })
+
+  useEffect(() => {
+    const onEsc = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onEsc)
+    return () => window.removeEventListener('keydown', onEsc)
+  }, [onClose])
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-card tricks-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <h2>📐 Tricks & Formulas</h2>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <p className="modal-note">
+          Key formulas, shortcuts, and watch-outs across all topics in this paper.
+          Identical rules are grouped — topic badges below each card show where the rule applies.
+        </p>
+
+        <div className="trick-filter-wrap">
+          <input
+            className="trick-filter"
+            type="text"
+            placeholder="Filter by formula or topic…"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          />
+        </div>
+
+        <div className="tricks-grid">
+          {filtered.length === 0 ? (
+            <p className="pattern-note">No matching formulas or topics.</p>
+          ) : (
+            filtered.map(([key, data], i) => (
+              <div key={i} className="trick-card">
+                {data.formula && (
+                  <div className="trick-formula">
+                    <span className="trick-label">Formula / Rule</span>
+                    <p>{data.formula}</p>
+                  </div>
+                )}
+                {data.quickTip && (
+                  <div className="trick-field">
+                    <span className="trick-label">Quick Tip</span>
+                    <p>{data.quickTip}</p>
+                  </div>
+                )}
+                {data.watchOut && (
+                  <div className="trick-field">
+                    <span className="trick-label">Watch Out</span>
+                    <p>{data.watchOut}</p>
+                  </div>
+                )}
+                <div className="trick-topic-badges">
+                  {[...data.topics].map((t, j) => (
+                    <span key={j} className="topic-badge">{t}</span>
+                  ))}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Progress Drawer                                                    */
 /* ------------------------------------------------------------------ */
 
 function InstructionsScreen({
@@ -356,23 +469,6 @@ function InstructionsScreen({
   const [coverageSearch, setCoverageSearch] = useState('')
   const groups = useMemo(() => getTopicGroups(exam), [exam])
   const summary = summarizeProgress(progress, exam.id, exam.activeDay?.id || null)
-
-  const tricksBySection = useMemo(() => {
-    const result = new Map()
-    exam.sections.forEach((section) => {
-      const topicMap = new Map()
-      exam.questions
-        .filter((q) => q.section === section.id)
-        .forEach((q) => {
-          const topic = getTopicOfQuestion(q, exam)
-          if (!topicMap.has(topic)) {
-            topicMap.set(topic, getSolveTrick(q))
-          }
-        })
-      result.set(section.id, [...topicMap.entries()].map(([name, trick]) => ({ name, trick })))
-    })
-    return result
-  }, [exam])
 
   const validate = () => {
     if (!name.trim()) {
@@ -587,47 +683,6 @@ function InstructionsScreen({
                 {visibleGroups.map((group) => <TopicCard key={group.name} group={group} />)}
               </div>
             )}
-        </section>
-
-        <section className="section-card">
-          <h2>Tricks to Use Before Solving</h2>
-          <p className="pattern-note">
-            Key formulas, shortcuts, and watch-outs for each topic in this paper. Review these
-            before you start to solve faster and avoid common mistakes.
-          </p>
-          {exam.sections.map((section, index) => {
-            const tricks = tricksBySection.get(section.id) || []
-            if (!tricks.length) return null
-            return (
-              <div className="trick-section" key={section.id}>
-                <h3>
-                  <span className="section-dot" /> Sec {index + 1}: {section.name}
-                </h3>
-                <div className="trick-grid">
-                  {tricks.map(({ name, trick }) => (
-                    <div key={name} className="trick-card">
-                      <div className="trick-topic">{name}</div>
-                      {trick.formula && (
-                        <div className="trick-field">
-                          <span className="trick-label">Formula:</span> {trick.formula}
-                        </div>
-                      )}
-                      {trick.quickTip && (
-                        <div className="trick-field">
-                          <span className="trick-label">Quick Tip:</span> {trick.quickTip}
-                        </div>
-                      )}
-                      {trick.watchOut && (
-                        <div className="trick-field">
-                          <span className="trick-label">Watch Out:</span> {trick.watchOut}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
         </section>
 
         <section className="section-card">
@@ -1104,20 +1159,9 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
               <div className="solution-body" id="solution-body" role="region" aria-label="Step-by-Step Solution">
                 <div className="solution-inner">
                   <div className="solution-content">
-                    <ol className="solution-steps">
-                      {solveTrick.steps.map((step, i) => <li key={i}>{step}</li>)}
-                    </ol>
                     <div className="solution-box formula-box">
                       <strong>Formula / Rule Used</strong>
                       <p>{solveTrick.formula}</p>
-                    </div>
-                    <div className="solution-box tip-box">
-                      <strong>Quick Tip</strong>
-                      <p>{solveTrick.quickTip}</p>
-                    </div>
-                    <div className="solution-box warning-box">
-                      <strong>Watch out</strong>
-                      <p>{solveTrick.watchOut}</p>
                     </div>
                   </div>
                 </div>

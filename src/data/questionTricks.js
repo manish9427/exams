@@ -122,7 +122,7 @@ const RULES = [
           `If ${percent}% is ${part}, then 1% is ${part} ÷ ${percent} = ${onePercent}.`,
           `So 100% is ${onePercent} × 100 = ${onePercent * 100}.`,
         ],
-        'Whole = part ÷ percent × 100.',
+        'Whole = part / percent × 100.',
         'Find 1% first, then jump straight to 100%.',
         'Do not subtract the percent from the number; divide instead.',
       )
@@ -180,14 +180,14 @@ const RULES = [
               ? `Selling price = ${price} - ${change} = ${price - change}.`
               : `Selling price = ${price} + ${change} = ${price + change}.`,
           ],
-          'Profit or loss % is counted on cost price; SP = CP ± profit/loss.',
+          'Profit or loss % is counted on cost price. Profit: SP = CP + Profit; Loss: SP = CP − Loss.',
           'Take CP as 100 for quick profit sums.',
           'Add for profit, subtract for loss — do not mix them.',
         )
       }
       return result(
         ['Take the cost price as your starting 100.', 'Find the profit or loss percent on that cost price.', 'Add profit or subtract loss to get the selling price.'],
-        'Profit or loss % is counted on cost price; SP = CP ± profit/loss.',
+        'Profit or loss % is counted on cost price. Profit: SP = CP + Profit; Loss: SP = CP − Loss.',
         'Take CP as 100 for quick profit sums.',
         'Discount is taken on marked price, not on cost price.',
       )
@@ -272,7 +272,7 @@ const RULES = [
       const n = nums(question)
       return result(
         [
-          'Use speed = distance ÷ time.',
+          'Use speed = distance / time.',
           n.length >= 2 ? `Put the given values in: distance ${n[0]}, time ${n[1]}.` : 'Write the distance and time from the question.',
           has(question, /km\/h|km\/hr/i) && has(question, /m\/s/i)
             ? 'To change km/h to m/s, multiply by 5/18.'
@@ -298,7 +298,7 @@ const RULES = [
           'Add the one-day work, then divide the total by it.',
         ],
         'Total work = LCM of days; combined one-day work = sum of individual one-day work.',
-        'LCM of days = round total work units.',
+        'Set total work = LCM of days so daily work units stay whole numbers.',
         'Never add the days directly.',
       )
     },
@@ -310,7 +310,7 @@ const RULES = [
       const n = nums(question)
       return result(
         [
-          'Triangle area = base × height ÷ 2.',
+          'Triangle area = base × height / 2.',
           n.length >= 2 ? `Multiply the base and height: ${n[0]} × ${n[1]} = ${n[0] * n[1]}.` : 'Multiply the base by the height.',
           `Now halve it: ${n.length >= 2 ? n[0] * n[1] : 'that total'} ÷ 2.`,
         ],
@@ -328,12 +328,12 @@ const RULES = [
       return result(
         [
           'Write the shape formula before putting in numbers.',
-          has(question, /cylinder/i) ? 'Cylinder volume = π × radius² × height.' : has(question, /cone/i) ? 'Cone volume = π × radius² × height ÷ 3.' : 'Circle area = π × radius².',
+          has(question, /cylinder/i) ? 'Cylinder volume = π × radius² × height.' : has(question, /cone/i) ? 'Cone volume = π × radius² × height / 3.' : 'Circle area = π × radius².',
           n.length ? `Square the radius first, then multiply by π.` : 'Square the radius before multiplying.',
         ],
         'Circle area = πr²; cylinder volume = πr²h; cone volume = πr²h / 3.',
         'Square the radius before multiplying by π.',
-        has(question, /cone/i) ? 'A cone needs the extra ÷ 3.' : 'Do not double the radius before squaring.',
+        has(question, /cone/i) ? 'A cone needs the extra / 3.' : 'Do not double the radius before squaring.',
       )
     },
   },
