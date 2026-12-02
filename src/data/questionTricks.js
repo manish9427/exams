@@ -122,7 +122,7 @@ const RULES = [
           `If ${percent}% is ${part}, then 1% is ${part} ÷ ${percent} = ${onePercent}.`,
           `So 100% is ${onePercent} × 100 = ${onePercent * 100}.`,
         ],
-        'Whole = part / percent × 100.',
+        'Percentage Change = [(New − Old) / Old] × 100.',
         'Find 1% first, then jump straight to 100%.',
         'Do not subtract the percent from the number; divide instead.',
       )
@@ -165,9 +165,9 @@ const RULES = [
             `Cancel first: ${percent}/100 of ${price} = ${percent / 100} × ${price} = ${discount}.`,
             `Selling price = ${price} - ${discount} = ${price - discount}.`,
           ],
-          'Discount = marked price × discount% / 100; selling price = marked price − discount.',
-          'Take CP as 100 for quick profit sums.',
-          'Do not calculate discount on cost price.',
+          'Discount is always calculated on Marked Price (MP). SP = MP − Discount.',
+          'Profit % = (Profit / CP) × 100; Loss % = (Loss / CP) × 100.',
+          'Selling Price (SP) = CP × [(100 ± Profit/Loss %) / 100].',
         )
       }
       if (Number.isFinite(percent) && Number.isFinite(price)) {
@@ -187,9 +187,9 @@ const RULES = [
       }
       return result(
         ['Take the cost price as your starting 100.', 'Find the profit or loss percent on that cost price.', 'Add profit or subtract loss to get the selling price.'],
-        'Profit or loss % is counted on cost price. Profit: SP = CP + Profit; Loss: SP = CP − Loss.',
-        'Take CP as 100 for quick profit sums.',
-        'Discount is taken on marked price, not on cost price.',
+        'Profit % = (Profit / CP) × 100; Loss % = (Loss / CP) × 100.',
+        'Selling Price (SP) = CP × [(100 ± Profit/Loss %) / 100].',
+        'Discount is always calculated on Marked Price (MP). SP = MP − Discount.',
       )
     },
   },
@@ -278,11 +278,10 @@ const RULES = [
             ? 'To change km/h to m/s, multiply by 5/18.'
             : 'Keep the answer in the unit the question asks for.',
         ],
-        'Speed = distance / time; km/h × 5/18 = m/s.',
-        'km/h to m/s: ×5/18, then cancel.',
-        has(question, /minute/i)
-          ? 'Turn minutes into hours before using km/h.'
-          : 'Do not add speeds unless the objects move in opposite directions.',
+        'Speed = Distance / Time; km/h × 5/18 = m/s; m/s × 18/5 = km/h.',
+        'Average speed (equal distances at x and y) = (2xy) / (x + y).',
+        'Trains: Same direction relative speed = S1 − S2; Opposite direction = S1 + S2.',
+        'Time to cross a pole = Train Length / Speed; Time to cross a platform = (Train Length + Platform Length) / Speed.',
       )
     },
   },
@@ -297,7 +296,7 @@ const RULES = [
           n.length >= 2 ? `With ${n[0]} and ${n[1]} days, find one-day work for each.` : 'Find each person’s one-day work.',
           'Add the one-day work, then divide the total by it.',
         ],
-        'Total work = LCM of days; combined one-day work = sum of individual one-day work.',
+        '(M₁ × D₁ × H₁) / W₁ = (M₂ × D₂ × H₂) / W₂ (Chain Rule).',
         'Set total work = LCM of days so daily work units stay whole numbers.',
         'Never add the days directly.',
       )
@@ -314,7 +313,7 @@ const RULES = [
           n.length >= 2 ? `Multiply the base and height: ${n[0]} × ${n[1]} = ${n[0] * n[1]}.` : 'Multiply the base by the height.',
           `Now halve it: ${n.length >= 2 ? n[0] * n[1] : 'that total'} ÷ 2.`,
         ],
-        'Triangle area = (base × height) / 2.',
+        'Triangle Area = ½ × base × height.',
         'Halve at the end — no need to halve the base or height.',
         'Forgetting to divide by 2 is the classic triangle mistake.',
       )
@@ -331,9 +330,9 @@ const RULES = [
           has(question, /cylinder/i) ? 'Cylinder volume = π × radius² × height.' : has(question, /cone/i) ? 'Cone volume = π × radius² × height / 3.' : 'Circle area = π × radius².',
           n.length ? `Square the radius first, then multiply by π.` : 'Square the radius before multiplying.',
         ],
-        'Circle area = πr²; cylinder volume = πr²h; cone volume = πr²h / 3.',
+        'Circle Area = πr²; Circumference = 2πr; Cylinder Volume = πr²h; Cone Volume = ⅓πr²h; Sphere Volume = 4/3πr³.',
         'Square the radius before multiplying by π.',
-        has(question, /cone/i) ? 'A cone needs the extra / 3.' : 'Do not double the radius before squaring.',
+        'Sphere Surface Area = 4πr²; Curved Surface Area of Cylinder = 2πrh.',
       )
     },
   },
@@ -343,7 +342,7 @@ const RULES = [
     build() {
       return result(
         ['Learn the small table: sin 30 = 1/2, cos 60 = 1/2, tan 45 = 1.', 'Match the angle in the question to that table.', 'Add or subtract the values as asked.'],
-        'sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.',
+        'sin²θ + cos²θ = 1; Standard values: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1.',
         '30-60-90 table covers most exam questions.',
         'Do not mix up sin 30 and cos 30.',
       )
@@ -387,7 +386,8 @@ const RULES = [
       }
       return result(
         ['Break the numbers into prime factors.', 'Keep every prime that appears.', 'Take the biggest power of each prime.'],
-        'LCM = product of the biggest powers of all primes involved.',
+        'LCM × HCF = Product of two numbers (a × b).',
+        'HCF of fractions = HCF of Numerators / LCM of Denominators; LCM of fractions = LCM of Numerators / HCF of Denominators.',
         'Factorise first — never multiply the original numbers.',
         'Do not drop a prime just because it appears in only one number.',
       )
@@ -411,7 +411,7 @@ const RULES = [
     build() {
       return result(
         ['Draw two overlapping circles.', 'Put the "both" number in the middle first.', 'Fill the outer parts, then add or subtract what is asked.'],
-        'n(A∪B) = n(A) + n(B) − n(A∩B).',
+        'Total = n(A) + n(B) − n(Both) + n(Neither); if everyone is in at least one group, n(Neither) = 0.',
         'Middle overlap first, then the outer regions.',
         'Subtracting the overlap twice is the common mistake.',
       )
@@ -424,7 +424,7 @@ const RULES = [
       const n = nums(question)
       return result(
         ['A full circle is 360 degrees and also 100 percent.', n.length ? `The given angle is ${n[0]} degrees.` : 'Use the angle from the chart.', 'Divide the angle by 3.6 to get the percent.'],
-        'Angle = (value / total) × 360°; 1% = 3.6°.',
+        'Total Value = 100% = 360°; Percentage to Degrees: multiply by 3.6; Degrees to Percentage: divide by 3.6.',
         '90° = 25%, 180° = 50% — use these anchors.',
         'Do not convert to raw numbers before comparing slices.',
       )
@@ -449,8 +449,8 @@ const RULES = [
       return result(
         ['Test statement one by itself.', 'Forget it and test statement two by itself.', 'Use both only if neither worked alone.'],
         'A statement is sufficient only if it gives one unique answer by itself.',
-        'Never use statement II data while testing statement I.',
-        'Do not fully calculate — only decide if an answer is unique.',
+        'Check Statement I alone, then Statement II alone. If both fail, combine them.',
+        'For n variables, you generally need n distinct equations.',
       )
     },
   },
@@ -484,9 +484,9 @@ const RULES = [
     build() {
       return result(
         ['Draw the smallest possible circles for the statements.', 'A conclusion must be true in every drawing.', 'If it is only possible, do not mark it definite.'],
-        'Definite conclusion = true in every valid diagram; "All A are B" converts to "Some B are A".',
+        'Positive statements yield positive conclusions. "All A are B" does NOT mean "All B are A". It means "Some B are A".',
         'Minimum Venn first, then check "definitely".',
-        'Possibility is not the same as certainty.',
+        '"No A is B" implies "No B is A" and "Some A are not B".',
       )
     },
   },
@@ -496,7 +496,7 @@ const RULES = [
     build() {
       return result(
         ['Break the sentence into small pairs.', 'Write the relation and gender for each pair.', 'Join the pairs to reach the final person.'],
-        'Decode relationships pairwise and track gender at every step.',
+        'Draw a Family Tree: Square/Box for Males (+), Circle for Females (−). Horizontal lines for siblings (—), double lines for couples (=), vertical lines for generations (|).',
         'Draw arrows for each relation — no mental juggling.',
         'Track gender at every step; maternal is not paternal.',
       )
@@ -510,6 +510,7 @@ const RULES = [
       return result(
         ['Hour hand moves 30 degrees each hour.', 'Minute hand moves 5.5 degrees each minute.', n.length >= 2 ? `Use the given ${n[0]} and ${n[1]} and subtract the two angles.` : 'Subtract the two angles.'],
         'Angle = |30 × hour − 5.5 × minutes|.',
+        'Coincidence (0°): 22 times in 24 hours; Straight line (180°): 22 times in 24 hours; Right angle (90°): 44 times in 24 hours.',
         '5.5° per minute is the whole trick.',
         'Do not forget the half-degree for each minute.',
       )
@@ -521,7 +522,7 @@ const RULES = [
     build() {
       return result(
         ['A normal year adds 1 odd day, a leap year adds 2.', 'Add odd days for the years you cross.', 'Count that many days forward from the given day.'],
-        'Odd days: normal year = 1, leap year = 2; 100 yrs = 5, 400 yrs = 0.',
+        'Odd days: normal year = 1, leap year = 2; 100 yrs = 5, 200 yrs = 3, 300 yrs = 1, 400 yrs = 0.',
         'Odd days stack up — do not count actual dates.',
         'Do not count the starting day twice.',
       )
@@ -575,8 +576,8 @@ const RULES = [
         n.length >= 2
           ? [`Add the two positions: ${n[0]} + ${n[1]}.`, 'Take away 1 because the same person is counted twice.', `Total = ${n[0]} + ${n[1]} - 1 = ${n[0] + n[1] - 1}.`]
           : ['Add the two given positions.', 'Subtract one for the shared person.', 'That gives the total.'],
-        'Total = rank from left + rank from right − 1.',
-        'Add both ranks, subtract one.',
+        'Rank from Left = Total + 1 − Rank from Right.',
+        'When two people swap positions, the difference in their new and old ranks is the same.',
         'Forgetting the minus one is the usual error.',
       )
     },
@@ -635,11 +636,48 @@ const RULES = [
     build(question) {
       return result(
         ['Write the one law or formula the question needs.', 'Put the given numbers into it carefully.', 'Do the calculation in small steps.'],
-        'Laws used here: F = ma, p = mv, W = Fs cosθ, P = W/t, V = IR.',
+        'Laws: v = u + at; s = ut + ½at²; v² = u² + 2as; F = ma; W = F × d × cosθ; KE = ½mv²; PE = mgh; P = Work / Time.',
+        'Density (ρ) = Mass / Volume; Ohm\'s Law: V = I × R; Power P = V × I = I²R = V²/R.',
         'Write the law before touching the numbers.',
         has(question, /gram|\bm\b|cm/i)
           ? 'Change grams to kilograms before calculating.'
           : 'Do not mix up formula symbols.',
+      )
+    },
+  },
+  {
+    id: 'levers',
+    when: (q) => has(q, /lever|fulcrum|load|effort|mechanical advantage|class 1|class 2|class 3/i),
+    build() {
+      return result(
+        ['FLE = 123 trick: What is in the middle?', 'Class 1: Fulcrum in middle (Scissors, Seesaw, Crowbar).', 'Class 2: Load in middle (Wheelbarrow, Nutcracker). Class 3: Effort in middle (Tweezers, Fishing rod).'],
+        'Class 1: Fulcrum between Load & Effort. Class 2: Load between Fulcrum & Effort. Class 3: Effort between Fulcrum & Load.',
+        'Mechanical Advantage = Effort Arm / Load Arm.',
+        'Class 1 & 2 can have MA > 1; Class 3 always has MA < 1.',
+      )
+    },
+  },
+  {
+    id: 'algebra',
+    when: (q) => has(q, /a²|a3|a\^2|a\^3|algebraic identity|difference of squares|sum of cubes|difference of cubes/i),
+    build() {
+      return result(
+        ['a² − b² = (a − b)(a + b)', 'a³ + b³ = (a + b)(a² − ab + b²)', 'a³ − b³ = (a − b)(a² + ab + b²)'],
+        'Algebraic Identities: Difference of squares; Sum and difference of cubes.',
+        'If x + 1/x = k, then x² + 1/x² = k² − 2.',
+        'Memorise the three cube identities — they appear frequently.',
+      )
+    },
+  },
+  {
+    id: 'ap',
+    when: (q) => has(q, /arithmetic progression|AP|nth term|common difference|12th term|10th term|sum of n terms/i),
+    build() {
+      return result(
+        ['nth term Tn = a + (n − 1)d', 'Sum of n terms Sn = n/2 [2a + (n − 1)d] = n/2 [a + l] (where l = last term)'],
+        'AP: nth term = a + (n−1)d; Sum = n/2[2a + (n−1)d] = n/2[a + last term].',
+        'Identify first term (a) and common difference (d) first.',
+        'For sum, you need either n or the last term (l).',
       )
     },
   },

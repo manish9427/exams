@@ -318,6 +318,88 @@ export const VISUALS = {
     50: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
     // Q51–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
   },
+  'station-master:day-5': {
+    // Q31–35: Tabular data — steel production by factory/quarter
+    31: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
+      ['F1', '20', '25', '30', '35'],
+      ['F2', '40', '35', '45', '50'],
+      ['F3', '15', '20', '25', '30'],
+      ['F4', '30', '40', '35', '45'],
+    ]),
+    32: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
+      ['F1', '20', '25', '30', '35'],
+      ['F2', '40', '35', '45', '50'],
+      ['F3', '15', '20', '25', '30'],
+      ['F4', '30', '40', '35', '45'],
+    ]),
+    33: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
+      ['F1', '20', '25', '30', '35'],
+      ['F2', '40', '35', '45', '50'],
+      ['F3', '15', '20', '25', '30'],
+      ['F4', '30', '40', '35', '45'],
+    ]),
+    34: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
+      ['F1', '20', '25', '30', '35'],
+      ['F2', '40', '35', '45', '50'],
+      ['F3', '15', '20', '25', '30'],
+      ['F4', '30', '40', '35', '45'],
+    ]),
+    35: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
+      ['F1', '20', '25', '30', '35'],
+      ['F2', '40', '35', '45', '50'],
+      ['F3', '15', '20', '25', '30'],
+      ['F4', '30', '40', '35', '45'],
+    ]),
+    // Q36–40: Bar chart — Kavach accidents avoided per month
+    36: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
+    37: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
+    38: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
+    39: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
+    40: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
+    // Q41–45: Pie chart — passenger distribution by class
+    41: pie('Passenger distribution by class — total 20,000', [
+      { label: 'Sleeper', value: 45, color: blue },
+      { label: 'General', value: 35, color: green },
+      { label: 'AC 3-Tier', value: 12, color: amber },
+      { label: 'AC 2-Tier', value: 6, color: purple },
+      { label: '1st AC', value: 2, color: red },
+    ]),
+    42: pie('Passenger distribution by class — total 20,000', [
+      { label: 'Sleeper', value: 45, color: blue },
+      { label: 'General', value: 35, color: green },
+      { label: 'AC 3-Tier', value: 12, color: amber },
+      { label: 'AC 2-Tier', value: 6, color: purple },
+      { label: '1st AC', value: 2, color: red },
+    ]),
+    43: pie('Passenger distribution by class — total 20,000', [
+      { label: 'Sleeper', value: 45, color: blue },
+      { label: 'General', value: 35, color: green },
+      { label: 'AC 3-Tier', value: 12, color: amber },
+      { label: 'AC 2-Tier', value: 6, color: purple },
+      { label: '1st AC', value: 2, color: red },
+    ]),
+    44: pie('Passenger distribution by class — total 20,000', [
+      { label: 'Sleeper', value: 45, color: blue },
+      { label: 'General', value: 35, color: green },
+      { label: 'AC 3-Tier', value: 12, color: amber },
+      { label: 'AC 2-Tier', value: 6, color: purple },
+      { label: '1st AC', value: 2, color: red },
+    ]),
+    45: pie('Passenger distribution by class — total 20,000', [
+      { label: 'Sleeper', value: 45, color: blue },
+      { label: 'General', value: 35, color: green },
+      { label: 'AC 3-Tier', value: 12, color: amber },
+      { label: 'AC 2-Tier', value: 6, color: purple },
+      { label: '1st AC', value: 2, color: red },
+    ]),
+    // Q46–50: Venn diagram — Museum/Fort tourists (120 passengers)
+    46: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
+    47: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
+    48: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
+    49: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
+    50: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
+    // Q51–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+  },
 }
 
 export function getVisual(exam, questionId) {

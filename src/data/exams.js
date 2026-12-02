@@ -21,6 +21,10 @@ import {
   PASSAGES as day4PdfPassages,
   QUESTIONS as day4PdfQuestions,
 } from './day4Pdf.js'
+import {
+  PASSAGES as day5PdfPassages,
+  QUESTIONS as day5PdfQuestions,
+} from './day5Pdf.js'
 
 export const EXAMS = [
   {
@@ -67,6 +71,13 @@ export const EXAMS = [
         subtitle: 'PDF practice paper',
         questions: day4PdfQuestions,
         passages: day4PdfPassages,
+      },
+      {
+        id: 'day-5',
+        label: 'Day 5',
+        subtitle: 'PDF practice paper',
+        questions: day5PdfQuestions,
+        passages: day5PdfPassages,
       },
     ],
   },

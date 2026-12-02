@@ -355,31 +355,48 @@ export default function App() {
 function TricksModal({ exam, onClose }) {
   const [filter, setFilter] = useState('')
 
-  // Collect all tricks from the current day's paper, grouped by formula/rule.
-  // Topics that share the same formula are listed as topic badges on that card.
-  const formulaMap = useMemo(() => {
+  // Aggregate tricks from ALL days of the station-master exam,
+  // grouped by topic name. Shows the full topic-wise formula list
+  // regardless of which day is currently selected.
+  const topicMap = useMemo(() => {
+    const days = ['day-1', 'day-2', 'day-3', 'day-4', 'day-5']
     const map = new Map()
-    exam.sections.forEach((section) => {
-      const seenTopics = new Set()
-      exam.questions
-        .filter((q) => q.section === section.id)
-        .forEach((q) => {
-          const topic = getTopicOfQuestion(q, exam)
-          if (seenTopics.has(topic)) return
-          seenTopics.add(topic)
-          const trick = getSolveTrick(q)
-          const key = trick.formula || trick.quickTip || trick.watchOut || 'General rule'
-          if (!map.has(key)) {
-            map.set(key, { formula: trick.formula, quickTip: trick.quickTip, watchOut: trick.watchOut, topics: new Set() })
-          }
-          map.get(key).topics.add(topic)
-        })
-    })
-    return [...map.entries()]
-  }, [exam])
 
-  const filtered = formulaMap.filter(([key, data]) => {
-    const haystack = (key + ' ' + [...data.topics].join(' ')).toLowerCase()
+    days.forEach((dayId) => {
+      const dayExam = getExam('station-master', dayId)
+      dayExam.sections.forEach((section) => {
+        const seenTopics = new Set()
+        dayExam.questions
+          .filter((q) => q.section === section.id)
+          .forEach((q) => {
+            const topic = getTopicOfQuestion(q, dayExam)
+            if (seenTopics.has(topic)) return
+            seenTopics.add(topic)
+            const trick = getSolveTrick(q)
+            const existing = map.get(topic)
+            if (!existing) {
+              map.set(topic, {
+                topic,
+                formula: trick.formula,
+                quickTip: trick.quickTip,
+                watchOut: trick.watchOut,
+                days: new Set([dayId]),
+              })
+            } else {
+              // Merge: keep the first non-empty formula/tip/watchOut
+              if (!existing.formula && trick.formula) existing.formula = trick.formula
+              if (!existing.quickTip && trick.quickTip) existing.quickTip = trick.quickTip
+              if (!existing.watchOut && trick.watchOut) existing.watchOut = trick.watchOut
+              existing.days.add(dayId)
+            }
+          })
+      })
+    })
+    return [...map.values()].sort((a, b) => a.topic.localeCompare(b.topic))
+  }, [])
+
+  const filtered = topicMap.filter((t) => {
+    const haystack = (t.topic + ' ' + (t.formula || '') + ' ' + (t.quickTip || '')).toLowerCase()
     return haystack.includes(filter.toLowerCase())
   })
 
@@ -397,49 +414,54 @@ function TricksModal({ exam, onClose }) {
           <button type="button" className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <p className="modal-note">
-          Key formulas, shortcuts, and watch-outs across all topics in this paper.
-          Identical rules are grouped — topic badges below each card show where the rule applies.
+          Complete topic-wise formula reference across all Day 1–4 papers.
+          Use this to learn the rules and shortcuts before solving any paper.
         </p>
 
         <div className="trick-filter-wrap">
           <input
             className="trick-filter"
             type="text"
-            placeholder="Filter by formula or topic…"
+            placeholder="Filter by topic, formula, or tip…"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
           />
         </div>
 
+        <div className="topic-pills">
+          {['day-1', 'day-2', 'day-3', 'day-4', 'day-5'].map((d) => (
+            <span key={d} className="day-pill">{d.toUpperCase()}</span>
+          ))}
+        </div>
+
         <div className="tricks-grid">
           {filtered.length === 0 ? (
-            <p className="pattern-note">No matching formulas or topics.</p>
+            <p className="pattern-note">No matching topics found.</p>
           ) : (
-            filtered.map(([key, data], i) => (
+            filtered.map((t, i) => (
               <div key={i} className="trick-card">
-                {data.formula && (
+                <div className="trick-topic-header">
+                  <span className="trick-topic-name">{t.topic}</span>
+                  <span className="topic-day-tag">{[...t.days].sort().join(', ')}</span>
+                </div>
+                {t.formula && (
                   <div className="trick-formula">
                     <span className="trick-label">Formula / Rule</span>
-                    <p>{data.formula}</p>
+                    <p>{t.formula}</p>
                   </div>
                 )}
-                {data.quickTip && (
+                {t.quickTip && (
                   <div className="trick-field">
                     <span className="trick-label">Quick Tip</span>
-                    <p>{data.quickTip}</p>
+                    <p>{t.quickTip}</p>
                   </div>
                 )}
-                {data.watchOut && (
+                {t.watchOut && (
                   <div className="trick-field">
                     <span className="trick-label">Watch Out</span>
-                    <p>{data.watchOut}</p>
+                    <p>{t.watchOut}</p>
                   </div>
                 )}
-                <div className="trick-topic-badges">
-                  {[...data.topics].map((t, j) => (
-                    <span key={j} className="topic-badge">{t}</span>
-                  ))}
-                </div>
               </div>
             ))
           )}
