@@ -9,6 +9,7 @@ import {
 import { getSolveTrick } from './data/questionTricks.js'
 import { getVisual } from './data/visuals.js'
 import Visual from './components/Visual.jsx'
+import logo from './assets/logo.svg'
 import {
   exportProgress,
   importProgress,
@@ -231,7 +232,7 @@ export default function App() {
     <div className="app-shell">
       <nav className="exam-navbar">
         <div className="navbar-brand" onClick={goHome} style={{ cursor: 'pointer' }}>
-          <img src="/assets/logo.png" alt="Track Mock Logo" className="brand-logo" />
+          <img src={logo} alt="Track Mock Logo" className="brand-logo" />
           <span className="navbar-title">Track Mock</span>
         </div>
         <HeaderSelect
@@ -1057,7 +1058,7 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
     <div className="exam-screen">
       <header className="exam-header">
         <div className="exam-header-left">
-          <img src="/assets/logo.png" alt="Track Mock Logo" className="brand-logo small" />
+          <img src={logo} alt="Track Mock Logo" className="brand-logo small" />
           <div className="exam-title-block">
             <strong>
               {exam.isTopicQuiz
@@ -1439,7 +1440,7 @@ function ResultScreen({ exam, candidate, result, timeTaken, onRetake }) {
     <div className="result-screen">
       <header className="result-header">
         <div className="brand">
-          <img src="/assets/logo.png" alt="Track Mock Logo" className="brand-logo" />
+          <img src={logo} alt="Track Mock Logo" className="brand-logo" />
           <span className="brand-divider" />
           <span className="brand-text">Result</span>
         </div>
