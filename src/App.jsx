@@ -4,7 +4,6 @@ import {
   formatQuestionRanges,
   getQuestionsForTopic,
   getTopicGroups,
-  getTopicOfQuestion,
 } from './data/topics.js'
 import { getSolveTrick } from './data/questionTricks.js'
 import { getVisual } from './data/visuals.js'
@@ -354,53 +353,6 @@ export default function App() {
 /* ------------------------------------------------------------------ */
 
 function TricksModal({ exam, onClose }) {
-  const [filter, setFilter] = useState('')
-
-  // Aggregate tricks from ALL days of the station-master exam,
-  // grouped by topic name. Shows the full topic-wise formula list
-  // regardless of which day is currently selected.
-  const topicMap = useMemo(() => {
-    const days = ['day-1', 'day-2', 'day-3', 'day-4', 'day-5']
-    const map = new Map()
-
-    days.forEach((dayId) => {
-      const dayExam = getExam('station-master', dayId)
-      dayExam.sections.forEach((section) => {
-        const seenTopics = new Set()
-        dayExam.questions
-          .filter((q) => q.section === section.id)
-          .forEach((q) => {
-            const topic = getTopicOfQuestion(q, dayExam)
-            if (seenTopics.has(topic)) return
-            seenTopics.add(topic)
-            const trick = getSolveTrick(q)
-            const existing = map.get(topic)
-            if (!existing) {
-              map.set(topic, {
-                topic,
-                formula: trick.formula,
-                quickTip: trick.quickTip,
-                watchOut: trick.watchOut,
-                days: new Set([dayId]),
-              })
-            } else {
-              // Merge: keep the first non-empty formula/tip/watchOut
-              if (!existing.formula && trick.formula) existing.formula = trick.formula
-              if (!existing.quickTip && trick.quickTip) existing.quickTip = trick.quickTip
-              if (!existing.watchOut && trick.watchOut) existing.watchOut = trick.watchOut
-              existing.days.add(dayId)
-            }
-          })
-      })
-    })
-    return [...map.values()].sort((a, b) => a.topic.localeCompare(b.topic))
-  }, [])
-
-  const filtered = topicMap.filter((t) => {
-    const haystack = (t.topic + ' ' + (t.formula || '') + ' ' + (t.quickTip || '')).toLowerCase()
-    return haystack.includes(filter.toLowerCase())
-  })
-
   useEffect(() => {
     const onEsc = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onEsc)
@@ -410,62 +362,82 @@ function TricksModal({ exam, onClose }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-card tricks-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h2>📐 Tricks & Formulas</h2>
-          <button type="button" className="modal-close" onClick={onClose} aria-label="Close">✕</button>
-        </div>
-        <p className="modal-note">
-          Complete topic-wise formula reference across all Day 1–4 papers.
-          Use this to learn the rules and shortcuts before solving any paper.
-        </p>
+        <button type="button" className="modal-close guide-close" onClick={onClose} aria-label="Close">✕</button>
+        <div className="tricks-guide">
+          <div>
+            <h1>TRICKS &amp; FORMULAS GUIDE</h1>
+            <p className="guide-subtitle">Complete Topic-Wise Reference for RRB Station Master (CEN No. 08/2026)</p>
+            <h2>1. MATHEMATICS: FORMULAS &amp; SHORTCUTS</h2>
+            <h3>Number System &amp; Arithmetic</h3>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>LCM &amp; HCF</strong><div><p>LCM × HCF = Product of two numbers (a × b)</p><p>HCF of fractions = (HCF of Numerators) / (LCM of Denominators)</p><p>LCM of fractions = (LCM of Numerators) / (HCF of Denominators)</p></div></div>
+              <div className="guide-table-row"><strong>Percentages &amp; Successive Changes</strong><div><p>Percentage Change = [(New - Old) / Old] × 100</p><p>Successive Percentage (x% and y%): Net % = x + y + (xy / 100)</p><p>If price increases by R%, reduction in consumption to keep expenditure same = [R / (100 + R)] × 100%</p></div></div>
+              <div className="guide-table-row"><strong>Profit, Loss &amp; Discount</strong><div><p>Profit % = (Profit / CP) × 100</p><p>Loss % = (Loss / CP) × 100</p><p>Selling Price (SP) = CP × [(100 ± Profit/Loss %) / 100]</p><p>Discount is always calculated on Marked Price (MP). SP = MP - Discount</p></div></div>
+              <div className="guide-table-row"><strong>Simple &amp; Compound Interest</strong><div><p>SI = (P × R × T) / 100</p><p>Amount in CI = P[1 + (R/100)]<sup>T</sup></p><p>Diff between CI and SI for 2 years = P(R/100)<sup>2</sup></p></div></div>
+            </div>
+            <h3>Time, Speed, Distance &amp; Work</h3>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Speed &amp; Distance Conversions</strong><div><p>Speed = Distance / Time</p><p>km/h to m/s: Multiply by 5/18</p><p>m/s to km/h: Multiply by 18/5</p></div></div>
+              <div className="guide-table-row"><strong>Average Speed</strong><div><p>If equal distances are covered at speeds x and y, Average Speed = (2xy) / (x + y)</p></div></div>
+            </div>
+          </div>
 
-        <div className="trick-filter-wrap">
-          <input
-            className="trick-filter"
-            type="text"
-            placeholder="Filter by topic, formula, or tip…"
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-          />
-        </div>
+          <div>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Trains &amp; Relative Speed</strong><div><p>Same direction relative speed: S1 − S2</p><p>Opposite direction relative speed: S1 + S2</p><p>Time to cross a stationary pole = (Length of Train) / Speed</p><p>Time to cross a platform = (Length of Train + Length of Platform) / Speed</p></div></div>
+              <div className="guide-table-row"><strong>Time &amp; Work</strong><div><p>If A does a work in x days and B in y days, together they take: (xy) / (x + y) days</p><p>Chain Rule: (M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2</p></div></div>
+            </div>
+            <h3>Algebra, Progression &amp; Geometry</h3>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Algebraic Identities</strong><div><p>a<sup>2</sup> − b<sup>2</sup> = (a − b)(a + b)</p><p>a<sup>3</sup> ± b<sup>3</sup> = (a ± b)(a<sup>2</sup> ∓ ab + b<sup>2</sup>)</p><p>If x + (1/x) = k, then x<sup>2</sup> + (1/x<sup>2</sup>) = k<sup>2</sup> − 2</p></div></div>
+              <div className="guide-table-row"><strong>Arithmetic Progression (AP)</strong><div><p>nth term (Tn) = a + (n − 1)d</p><p>Sum of n terms (Sn) = (n/2)[2a + (n − 1)d] = (n/2)[a + l] (where l is last term)</p></div></div>
+              <div className="guide-table-row"><strong>Geometry &amp; Mensuration (2D/3D)</strong><div><p>Circle: Area = πr<sup>2</sup>, Circumference = 2πr</p><p>Triangle Area = ½ × base × height</p><p>Cylinder: Volume = πr<sup>2</sup>h, Curved Surface Area = 2πrh</p><p>Cone: Volume = ⅓πr<sup>2</sup>h</p><p>Sphere: Volume = 4/3πr<sup>3</sup>, Surface Area = 4πr<sup>2</sup></p></div></div>
+              <div className="guide-table-row"><strong>Trigonometry Basics</strong><div><p>sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1</p><p>Standard values: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1</p></div></div>
+            </div>
+            <h2>2. BASIC SCIENCE: LAWS &amp; FORMULAS</h2>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Kinematics &amp; Motion</strong><div><p>v = u + at (Velocity-Time relation)</p><p>s = ut + ½at<sup>2</sup> (Position-Time relation)</p><p>v<sup>2</sup> = u<sup>2</sup> + 2as (Position-Velocity relation)</p></div></div>
+            </div>
+          </div>
 
-        <div className="topic-pills">
-          {['day-1', 'day-2', 'day-3', 'day-4', 'day-5'].map((d) => (
-            <span key={d} className="day-pill">{d.toUpperCase()}</span>
-          ))}
-        </div>
+          <div>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Force, Work &amp; Energy</strong><div><p>Force (F) = m × a (Newton's Second Law)</p><p>Work (W) = F × d × cos(θ)</p><p>Kinetic Energy (KE) = ½mv<sup>2</sup></p><p>Potential Energy (PE) = mgh</p><p>Power (P) = Work / Time = Energy / Time</p></div></div>
+              <div className="guide-table-row"><strong>Properties of Matter</strong><div><p>Density (ρ) = Mass / Volume</p><p>Weight (W) = m × g (Gravity on earth ≈ 9.8 m/s<sup>2</sup>. Moon's gravity is 1/6 of Earth's)</p></div></div>
+              <div className="guide-table-row"><strong>Heat &amp; Temperature</strong><div><p>Conversion: C / 5 = (F − 32) / 9 = (K − 273.15) / 5</p><p>Specific Heat: Q = mcΔT</p></div></div>
+              <div className="guide-table-row"><strong>Basic Electricity</strong><div><p>Ohm's Law: V = I × R</p><p>Electric Power: P = V × I = I<sup>2</sup>R = V<sup>2</sup>/R</p><p>Resistors in Series: Req = R1 + R2 + ...</p><p>Resistors in Parallel: 1/Req = 1/R1 + 1/R2 + ...</p></div></div>
+            </div>
+            <div className="guide-callout">
+              <strong>Trick to Remember Levers (FLE = 123):</strong>
+              <p>What is in the middle?</p>
+              <p><b>Class 1:</b> Fulcrum is in the middle (e.g., Scissors, Seesaw).</p>
+              <p><b>Class 2:</b> Load is in the middle (e.g., Wheelbarrow, Nutcracker).</p>
+              <p><b>Class 3:</b> Effort is in the middle (e.g., Tweezers, Fishing rod).</p>
+            </div>
+            <h2>3. LOGICAL &amp; MENTAL REASONING SHORTCUTS</h2>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Clocks</strong><div><p>Angle Formula: Angle between hands = |30H − 5.5M| (where H is hours, M is minutes).</p><p>Coincidence (0°): 22 times in 24 hours.</p><p>Straight line (180°): 22 times in 24 hours.</p><p>Right angle (90°): 44 times in 24 hours.</p></div></div>
+              <div className="guide-table-row"><strong>Calendars (Odd Days)</strong><div><p>Non-leap year = 365 days = 52 weeks + 1 odd day.</p><p>Leap year = 366 days = 52 weeks + 2 odd days.</p><p>100 years = 5 odd days; 200 years = 3 odd days; 300 years = 1 odd day; 400 years = 0 odd days.</p></div></div>
+            </div>
+          </div>
 
-        <div className="tricks-grid">
-          {filtered.length === 0 ? (
-            <p className="pattern-note">No matching topics found.</p>
-          ) : (
-            filtered.map((t, i) => (
-              <div key={i} className="trick-card">
-                <div className="trick-topic-header">
-                  <span className="trick-topic-name">{t.topic}</span>
-                  <span className="topic-day-tag">{[...t.days].sort().join(', ')}</span>
-                </div>
-                {t.formula && (
-                  <div className="trick-formula">
-                    <span className="trick-label">Formula / Rule</span>
-                    <p>{t.formula}</p>
-                  </div>
-                )}
-                {t.quickTip && (
-                  <div className="trick-field">
-                    <span className="trick-label">Quick Tip</span>
-                    <p>{t.quickTip}</p>
-                  </div>
-                )}
-                {t.watchOut && (
-                  <div className="trick-field">
-                    <span className="trick-label">Watch Out</span>
-                    <p>{t.watchOut}</p>
-                  </div>
-                )}
-              </div>
-            ))
-          )}
+          <div>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Ranking &amp; Arrangements</strong><div><p>Total Persons in a Row = (Rank from Left/Top) + (Rank from Right/Bottom) − 1</p><p>Rank from Left = Total + 1 − Rank from Right</p><p>When two people swap positions, the difference in their new and old ranks is the same.</p></div></div>
+              <div className="guide-table-row"><strong>Syllogism Rules</strong><div><p>Positive statements yield positive conclusions.</p><p>"All A are B" does NOT mean "All B are A". It means "Some B are A".</p><p>"No A is B" implies "No B is A" and "Some A are not B".</p></div></div>
+              <div className="guide-table-row"><strong>Blood Relations</strong><div><p>Draw a Family Tree: Use a Square/Box for Males (+), Circle for Females (-).</p><p>Use horizontal lines for siblings (—), double lines for couples (=), and vertical lines for generations (|).</p></div></div>
+            </div>
+            <h2>4. DATA ANALYSIS &amp; INTERPRETATION QUICK TIPS</h2>
+            <div className="guide-callout">
+              <strong>Venn Diagram Formula (2 Sets):</strong>
+              <p>Total = n(A) + n(B) − n(Both) + n(Neither)</p>
+              <p>If the population consists only of people who belong to at least one group, then n(Neither) = 0.</p>
+            </div>
+            <div className="guide-table">
+              <div className="guide-table-row"><strong>Pie Charts</strong><div><p>Total Value = 100% = 360°</p><p>To convert Percentage to Degrees: multiply by 3.6 (e.g., 20% = 20 × 3.6 = 72°).</p><p>To convert Degrees to Percentage: divide by 3.6.</p></div></div>
+              <div className="guide-table-row"><strong>Data Sufficiency</strong><div><p>Do not solve the problem completely. Stop as soon as you establish whether the data provides a unique answer.</p><p>Check Statement I alone, then Statement II alone. If both fail, combine them.</p><p>For equations: To find the value of n variables, you generally need n distinct equations.</p></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -870,7 +842,6 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
 
   const currentQuestion = questionById(currentId, exam.questions)
   const visual = getVisual(exam, currentId)
-  const solveTrick = getSolveTrick(currentQuestion)
 
   const sectionList = questionsInSection(section, exam.questions)
   const currentNumberInSection = sectionList.findIndex((q) => q.id === currentId) + 1
@@ -1167,7 +1138,7 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
             <div className={`solution-card ${solutionOpen ? 'open' : ''}`}>
               <div className="solution-head">
                 <span className="solution-bolt" aria-hidden="true">⚡</span>
-                <span className="solution-title">Step-by-Step Solution</span>
+                <span className="solution-title">Explanation</span>
                 <button
                   type="button"
                   className="solution-toggle"
@@ -1179,13 +1150,10 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
                   <span className="solution-chevron" aria-hidden="true">▾</span>
                 </button>
               </div>
-              <div className="solution-body" id="solution-body" role="region" aria-label="Step-by-Step Solution">
+              <div className="solution-body" id="solution-body" role="region" aria-label="Explanation">
                 <div className="solution-inner">
                   <div className="solution-content">
-                    <div className="solution-box formula-box">
-                      <strong>Formula / Rule Used</strong>
-                      <p>{solveTrick.formula}</p>
-                    </div>
+                    <p className="solution-explanation">{currentQuestion.explanation || 'No explanation available.'}</p>
                   </div>
                 </div>
               </div>
