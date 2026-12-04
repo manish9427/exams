@@ -668,14 +668,49 @@ function InstructionsScreen({
                       <span>{shown} questions shown</span>
                     </div>
                     <div className="coverage-grid">
-                      {sectionGroups.map((group) => <TopicCard key={group.name} group={group} />)}
+                      {sectionGroups.map((group) => (
+                        <TopicCard key={`${group.section}-${group.name}`} group={group} />
+                      ))}
                     </div>
                   </div>
                 )
               })
             : (
-              <div className="coverage-grid">
-                {visibleGroups.map((group) => <TopicCard key={group.name} group={group} />)}
+              <div className="coverage-flat-list">
+                <div className="coverage-flat-head">
+                  <span>Topic</span>
+                  <span>Section</span>
+                  <span>Count</span>
+                  <span>Question numbers</span>
+                </div>
+                {visibleGroups.map((group) => {
+                  const sectionIndex = exam.sections.findIndex((s) => s.id === group.section)
+                  return (
+                    <div className="coverage-flat-row" key={`${group.section}-${group.name}`}>
+                      <button
+                        type="button"
+                        className="coverage-flat-topic"
+                        onClick={() => handleTopicStart(group.name, group.section)}
+                      >
+                        {group.name}
+                      </button>
+                      <span className="coverage-flat-section">Sec {sectionIndex + 1}</span>
+                      <span className="coverage-flat-count">{group.count}</span>
+                      <div className="coverage-flat-pills">
+                        {formatQuestionRanges(group.numbers).map((range) => (
+                          <button
+                            type="button"
+                            key={range}
+                            className="coverage-pill"
+                            onClick={() => handleJump(group.ids[group.numbers.indexOf(Number(range.match(/\d+/)[0]))])}
+                          >
+                            {range}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
             )}
         </section>

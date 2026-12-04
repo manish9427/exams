@@ -889,6 +889,32 @@ kbd {
 .coverage-pill { border: 1px solid #dbe4ef; background: #f8fafc; color: #475569; border-radius: 6px; padding: 5px 9px; font-size: 11px; font-weight: 600; }
 .coverage-pill:hover { border-color: var(--blue); color: var(--blue-dark); background: #eff6ff; }
 
+.coverage-flat-list { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.coverage-flat-head,
+.coverage-flat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 90px 70px minmax(0, 2.6fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.coverage-flat-head {
+  background: #f1f5f9;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--grey);
+}
+.coverage-flat-row + .coverage-flat-row { border-top: 1px solid #edf1f6; }
+.coverage-flat-row:nth-child(odd) { background: #fafbfd; }
+.coverage-flat-topic { border: 0; background: none; padding: 0; text-align: left; font-size: 12.5px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.coverage-flat-topic:hover { color: var(--blue); }
+.coverage-flat-section { font-size: 10px; font-weight: 700; color: var(--blue-dark); background: #eff6ff; border-radius: 999px; padding: 3px 8px; justify-self: start; white-space: nowrap; }
+.coverage-flat-count { font-size: 12px; font-weight: 700; color: var(--navy); }
+.coverage-flat-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.coverage-flat-pills .coverage-pill { padding: 3px 7px; font-size: 10px; }
+
 .mini-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 14px; }
 .mini-stats > div {
   background: #f8fafc; border: 1px solid var(--border); border-radius: 9px;
@@ -1072,6 +1098,9 @@ kbd {
   .syllabus-grid { grid-template-columns: 1fr; }
   .topic-quiz-grid { grid-template-columns: repeat(2, 1fr); }
   .coverage-grid { grid-template-columns: 1fr; }
+  .coverage-flat-head { display: none; }
+  .coverage-flat-row { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 6px; }
+  .coverage-flat-pills { grid-column: 1 / -1; }
   .coverage-search { margin-left: 0; width: 100%; }
   .passage-tag { margin-left: 0; width: 100%; }
 }
