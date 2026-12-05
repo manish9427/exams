@@ -9,13 +9,7 @@ import { getSolveTrick } from './data/questionTricks.js'
 import { getVisual } from './data/visuals.js'
 import Visual from './components/Visual.jsx'
 import logo from './assets/logo.svg'
-import {
-  exportProgress,
-  importProgress,
-  loadProgress,
-  saveProgress,
-  summarizeProgress,
-} from './lib/progress.js'
+import { loadProgress, saveProgress, summarizeProgress } from './lib/progress.js'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D']
 
@@ -99,6 +93,54 @@ function buildQuizExam(exam, topic, sectionId = null) {
   }
 }
 
+function buildAttemptExam(attempt, fallbackDayId) {
+  const dayId = attempt.dayId || fallbackDayId
+  const baseExam = getExam(attempt.examId, dayId)
+  if (attempt.kind !== 'topic') return baseExam
+  const ids = new Set(attempt.questionIds || [])
+  const questions = baseExam.questions.filter((q) => ids.has(q.id))
+  if (!questions.length) {
+    return attempt.topic ? buildQuizExam(baseExam, attempt.topic) : baseExam
+  }
+  const sections = baseExam.sections.filter((s) => questions.some((q) => q.section === s.id))
+  return {
+    ...baseExam,
+    questions,
+    sections,
+    sectionTimeLimit: null,
+    durationSeconds: Math.max(600, questions.length * 90),
+    isTopicQuiz: true,
+    topicName: attempt.topic || '',
+  }
+}
+
+function buildSummaryResult(attempt, exam) {
+  const total = exam.questions.length
+  const correct = Math.min(attempt.correct || 0, total)
+  const attempted = Math.min(attempt.attempted ?? correct, total)
+  const sections = exam.sections.map((s) => ({
+    ...s,
+    total: 0,
+    correct: 0,
+    incorrect: 0,
+    skipped: 0,
+    score: 0,
+    max: 0,
+  }))
+  return {
+    details: [],
+    correct,
+    incorrect: Math.max(0, attempted - correct),
+    skipped: Math.max(0, total - attempted),
+    attempted,
+    score: attempt.score || 0,
+    maxScore: attempt.maxScore || total,
+    accuracy: attempt.accuracy || 0,
+    sections,
+    summaryOnly: true,
+  }
+}
+
 export default function App() {
   const initialProgress = useMemo(() => loadProgress(), [])
   const savedSession = initialProgress.session
@@ -124,6 +166,7 @@ export default function App() {
   )
   const [resumeSession, setResumeSession] = useState(savedSession || null)
   const [showProgress, setShowProgress] = useState(false)
+  const [replay, setReplay] = useState(null)
   const [showTricksModal, setShowTricksModal] = useState(false)
   const [liveStats, setLiveStats] = useState({
     answered: savedSession?.answered || 0,
@@ -149,6 +192,7 @@ export default function App() {
 
   const startExam = (name, questionId = 1) => {
     setQuizExam(null)
+    setReplay(null)
     setResumeSession(null)
     setProgress((prev) => ({ ...prev, session: null }))
     setLiveStats({ answered: 0, total: exam.questions.length, elapsed: 0 })
@@ -165,6 +209,7 @@ export default function App() {
   const startTopicQuiz = (topic, section, name) => {
     const nextQuiz = buildQuizExam(exam, topic, section)
     if (!nextQuiz) return
+    setReplay(null)
     setResumeSession(null)
     setProgress((prev) => ({ ...prev, session: null }))
     setStartAtId(nextQuiz.questions[0].id)
@@ -191,17 +236,43 @@ export default function App() {
       accuracy: computed.accuracy,
       correct: computed.correct,
       attempted: computed.attempted,
+      answers: data.answers,
+      marked: data.marked,
+      candidateName: candidate,
+      timeTaken: data.timeTaken,
+      questionIds: activeExam.questions.map((q) => q.id),
       date: new Date().toISOString(),
     }
     setProgress((prev) => ({ ...prev, attempts: [...prev.attempts, attempt], session: null }))
     setResumeSession(null)
+    setReplay(null)
     setExamData(data)
+    setScreen('result')
+  }
+
+  const openAttempt = (attempt) => {
+    const attemptExam = buildAttemptExam(attempt, dayId)
+    if (!attemptExam) return
+    setReplay({
+      exam: attemptExam,
+      result: attempt.answers
+        ? evaluate(attempt.answers, attempt.marked || [], attemptExam)
+        : buildSummaryResult(attempt, attemptExam),
+      timeTaken: attempt.timeTaken || 0,
+      candidate: attempt.candidateName || candidate,
+      date: attempt.date,
+    })
+    setQuizExam(null)
+    setExamId(attempt.examId)
+    setDayId(attempt.dayId || dayId)
+    setShowProgress(false)
     setScreen('result')
   }
 
   const retake = () => {
     setProgress((prev) => ({ ...prev, session: null }))
     setResumeSession(null)
+    setReplay(null)
     setExamData(null)
     setScreen('instructions')
   }
@@ -211,6 +282,7 @@ export default function App() {
     setResumeSession(null)
     setStartAtId(1)
     setQuizExam(null)
+    setReplay(null)
     setExamData(null)
     setScreen('instructions')
   }
@@ -223,6 +295,7 @@ export default function App() {
     setDayId(next.days ? next.days[next.days.length - 1].id : DEFAULT_DAY_ID)
     setStartAtId(1)
     setQuizExam(null)
+    setReplay(null)
     setExamData(null)
     setScreen('instructions')
   }
@@ -310,12 +383,13 @@ export default function App() {
           onFinish={finishExam}
         />
       )}
-      {screen === 'result' && result && (
+      {screen === 'result' && (replay || result) && (
         <ResultScreen
-          exam={activeExam}
-          candidate={candidate}
-          result={result}
-          timeTaken={examData.timeTaken}
+          exam={replay ? replay.exam : activeExam}
+          candidate={replay ? replay.candidate : candidate}
+          result={replay ? replay.result : result}
+          timeTaken={replay ? replay.timeTaken : examData.timeTaken}
+          viewedDate={replay ? replay.date : null}
           onRetake={retake}
         />
       )}
@@ -323,22 +397,8 @@ export default function App() {
         <ProgressDrawer
           progress={progress}
           exam={exam}
+          onOpenAttempt={openAttempt}
           onClose={() => setShowProgress(false)}
-          onExport={() => exportProgress(progress)}
-          onImport={async (file) => {
-            try {
-              const imported = await importProgress(file)
-              setProgress(imported)
-              setExamId(
-                EXAMS.some((item) => item.id === imported.examId)
-                  ? imported.examId
-                  : DEFAULT_EXAM_ID,
-              )
-              setDayId(imported.dayId || DEFAULT_DAY_ID)
-            } catch {
-              window.alert('That file does not contain valid progress data.')
-            }
-          }}
         />
       )}
       {showTricksModal && (
@@ -718,16 +778,13 @@ function InstructionsScreen({
         <section className="section-card">
           <h2>Save My Progress</h2>
           <div className="mini-stats">
-            <div><strong>{summary.totalTests}</strong><span>Tests taken</span></div>
+            <div><strong>{summary.examTests}</strong><span>Tests taken</span></div>
             <div><strong>{formatScore(summary.best)}</strong><span>Best score</span></div>
             <div><strong>{summary.accuracy}%</strong><span>Average accuracy</span></div>
           </div>
-          <p className="pattern-note">
-            Saved automatically in this browser. Download a JSON backup to keep it safe
-            or move to another device.
-          </p>
+          <p className="pattern-note">Saved automatically in this browser on this device.</p>
           <button className="action-btn outline" onClick={onOpenProgress}>
-            View progress &amp; backup
+            View progress
           </button>
         </section>
 
@@ -1413,9 +1470,10 @@ function SubmitModal({ exam, stats, onCancel, onConfirm }) {
 /* Result screen                                                       */
 /* ------------------------------------------------------------------ */
 
-function ResultScreen({ exam, candidate, result, timeTaken, onRetake }) {
+function ResultScreen({ exam, candidate, result, timeTaken, viewedDate, onRetake }) {
   const [filter, setFilter] = useState('all')
   const [expanded, setExpanded] = useState(null)
+  const summaryOnly = !!result.summaryOnly
 
   const filters = [
     { id: 'all', label: 'All Questions' },
@@ -1465,6 +1523,7 @@ function ResultScreen({ exam, candidate, result, timeTaken, onRetake }) {
                 {!exam.isTopicQuiz && exam.activeDay ? ` · ${exam.activeDay.label}` : ''}
               </span>
               <span>Medium: English only</span>
+              {viewedDate && <span>Saved attempt: {new Date(viewedDate).toLocaleString()}</span>}
               <span>
                 {exam.showSelectionProcess
                   ? 'Score shown is raw; actual scores are normalised across shifts.'
@@ -1500,32 +1559,47 @@ function ResultScreen({ exam, candidate, result, timeTaken, onRetake }) {
 
         <section className="section-card">
           <h2>Section-wise Performance</h2>
-          <div className="performance-table">
-            <div className="perf-head">
-              <span>Section</span>
-              <span>Correct</span>
-              <span>Incorrect</span>
-              <span>Skipped</span>
-              <span>Score</span>
-            </div>
-            {result.sections.map((s) => (
-              <div className="perf-row" key={s.id}>
-                <span className="perf-name">{s.name}</span>
-                <span className="text-green">{s.correct}</span>
-                <span className="text-red">{s.incorrect}</span>
-                <span className="text-grey">{s.skipped}</span>
-                <span className="perf-score">
-                  {formatScore(s.score)}/{s.max}
-                  <span className="perf-bar">
-                    <span style={{ width: `${Math.max(0, (s.score / s.max) * 100)}%` }} />
-                  </span>
-                </span>
+          {summaryOnly ? (
+            <p className="pattern-note">Section-wise details were not saved for this attempt.</p>
+          ) : (
+            <div className="performance-table">
+              <div className="perf-head">
+                <span>Section</span>
+                <span>Correct</span>
+                <span>Incorrect</span>
+                <span>Skipped</span>
+                <span>Score</span>
               </div>
-            ))}
-          </div>
+              {result.sections.map((s) => (
+                <div className="perf-row" key={s.id}>
+                  <span className="perf-name">{s.name}</span>
+                  <span className="text-green">{s.correct}</span>
+                  <span className="text-red">{s.incorrect}</span>
+                  <span className="text-grey">{s.skipped}</span>
+                  <span className="perf-score">
+                    {formatScore(s.score)}/{s.max}
+                    <span className="perf-bar">
+                      <span style={{ width: `${Math.max(0, (s.score / s.max) * 100)}%` }} />
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="section-card">
+          {summaryOnly && (
+            <>
+              <h2>Answer Review</h2>
+              <p className="pattern-note">
+                Question-by-question answers were not saved for this older attempt. Retake the
+                paper to get a full review with explanations.
+              </p>
+            </>
+          )}
+          {!summaryOnly && (
+          <>
           <div className="review-header">
             <h2>Answer Review</h2>
             <div className="filter-tabs">
@@ -1617,6 +1691,8 @@ function ResultScreen({ exam, candidate, result, timeTaken, onRetake }) {
               )
             })}
           </div>
+          </>
+          )}
         </section>
 
         <div className="result-footer">
@@ -1629,10 +1705,15 @@ function ResultScreen({ exam, candidate, result, timeTaken, onRetake }) {
   )
 }
 
-function ProgressDrawer({ progress, exam, onClose, onExport, onImport }) {
-  const fileRef = useRef(null)
+function ProgressDrawer({ progress, exam, onOpenAttempt, onClose }) {
   const summary = summarizeProgress(progress, exam.id, exam.activeDay?.id || null)
-  const attempts = [...progress.attempts].reverse().slice(0, 10)
+  const attemptKey = (a) => a.kind === 'topic'
+    ? `${a.examId}|topic|${a.topic || a.label || ''}`
+    : `${a.examId}|${a.dayId || a.label || 'full'}`
+  const attempts = [...progress.attempts]
+    .reverse()
+    .filter((a, index, list) => list.findIndex((b) => attemptKey(b) === attemptKey(a)) === index)
+    .slice(0, 10)
 
   return (
     <div className="drawer-overlay" onClick={onClose}>
@@ -1641,18 +1722,24 @@ function ProgressDrawer({ progress, exam, onClose, onExport, onImport }) {
           <h3>Saved Progress</h3>
           <button className="icon-btn" onClick={onClose}>✕</button>
         </div>
-        <p className="pattern-note">Progress is stored in this browser on this device.</p>
+        <p className="pattern-note">Your {exam.activeDay?.label || exam.name} results, saved on this device.</p>
         <div className="progress-summary">
-          <div><strong>{summary.totalTests}</strong><span>Total tests</span></div>
-          <div><strong>{summary.examTests}</strong><span>This paper</span></div>
+          <div><strong>{summary.examTests}</strong><span>Tests taken</span></div>
           <div><strong>{formatScore(summary.best)}</strong><span>Best score</span></div>
           <div><strong>{summary.accuracy}%</strong><span>Avg accuracy</span></div>
         </div>
-        <h4 className="drawer-subhead">Recent attempts</h4>
+        <h4 className="drawer-subhead">Your Latest Attempts</h4>
+        <p className="pattern-note">One result per paper — tap to reopen its full report.</p>
         {attempts.length === 0 && <p className="pattern-note">No tests taken yet.</p>}
         <div className="attempt-list">
           {attempts.map((a) => (
-            <div className="attempt-row" key={a.id}>
+            <button
+              type="button"
+              className="attempt-row"
+              key={a.id}
+              onClick={() => onOpenAttempt(a)}
+              title={a.answers ? 'View this attempt result' : 'View saved result summary'}
+            >
               <div>
                 <strong>{a.label || a.topic || 'Practice test'}</strong>
                 <span>{new Date(a.date).toLocaleString()}</span>
@@ -1661,26 +1748,8 @@ function ProgressDrawer({ progress, exam, onClose, onExport, onImport }) {
                 <strong>{formatScore(a.score)}/{a.maxScore}</strong>
                 <span>{a.accuracy}% accuracy · {a.kind === 'topic' ? 'Topic quiz' : 'Full paper'}</span>
               </div>
-            </div>
+            </button>
           ))}
-        </div>
-        <h4 className="drawer-subhead">Backup</h4>
-        <div className="backup-actions">
-          <button className="action-btn primary" onClick={onExport}>Download backup</button>
-          <button className="action-btn outline" onClick={() => fileRef.current?.click()}>
-            Import backup
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json"
-            hidden
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file) onImport(file)
-              e.target.value = ''
-            }}
-          />
         </div>
       </div>
     </div>

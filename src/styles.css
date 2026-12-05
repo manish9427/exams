@@ -992,7 +992,7 @@ kbd {
 .formula-box strong { color: #1e40af; }
 .formula-box p { color: #1e3a8a; }
 
-.progress-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+.progress-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
 .progress-summary > div {
   background: #f8fafc; border: 1px solid var(--border); border-radius: 9px;
   padding: 12px; display: flex; flex-direction: column; text-align: center;
@@ -1003,12 +1003,15 @@ kbd {
 .attempt-row {
   display: flex; justify-content: space-between; gap: 12px;
   background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+  width: 100%; text-align: left; font: inherit; cursor: pointer;
+  transition: border-color .18s, background .18s, transform .18s;
 }
+button.attempt-row:hover:not(:disabled) { border-color: #93c5fd; background: #eff6ff; transform: translateY(-1px); }
+button.attempt-row:disabled { cursor: default; opacity: .6; }
 .attempt-row > div { display: flex; flex-direction: column; gap: 3px; }
 .attempt-row > div:last-child { text-align: right; }
 .attempt-row strong { font-size: 12px; color: var(--navy); }
 .attempt-row span { font-size: 11px; color: var(--grey); }
-.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ---------------- Charts, graphs & tables ---------------- */
 
