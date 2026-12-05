@@ -113,6 +113,22 @@ test('unknown question type gets a generic step-by-step breakdown', () => {
   assert.ok(!trick.watchOut.toLowerCase().includes('unit'))
 })
 
+test('paper answer-key corrections are applied', async () => {
+  const { QUESTIONS: day1Questions } = await import('./day1Pdf.js')
+  const { QUESTIONS: day3Questions } = await import('./day3Pdf.js')
+  const { QUESTIONS: day5Questions } = await import('./day5Pdf.js')
+
+  const day1Q29 = day1Questions.find((question) => question.id === 29)
+  const day1Q59 = day1Questions.find((question) => question.id === 59)
+  const day3Q56 = day3Questions.find((question) => question.id === 56)
+  const day5Q60 = day5Questions.find((question) => question.id === 60)
+
+  assert.equal(day1Q29.answer, 0)
+  assert.equal(day1Q59.answer, 3)
+  assert.equal(day3Q56.answer, 0)
+  assert.equal(day5Q60.answer, 1)
+})
+
 test('every question in the live banks produces a clean card with no topic leakage', async () => {
   const { EXAMS, getExam } = await import('./exams.js')
   for (const exam of EXAMS) {

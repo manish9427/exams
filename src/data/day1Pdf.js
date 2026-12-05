@@ -44,7 +44,7 @@ export const QUESTIONS = [
   Q(26, SM, 'A circuit has a voltage of 10 V and a current of 2 A. What is its resistance?', ['5 Ω', '10 Ω', '12 Ω', '20 Ω'], 0, 'Ohm’s law: R = V/I = 10/2 = 5 Ω.'),
   Q(27, SM, 'Which equation correctly states Newton’s Second Law of Motion?', ['v = u + at', 'F = ma', 'E = mc²', 'W = Fd'], 1, 'Newton’s second law states that force equals mass times acceleration: F = ma.'),
   Q(28, SM, 'The energy possessed by an object due to its position or configuration is called:', ['Potential Energy', 'Kinetic Energy', 'Thermal Energy', 'Chemical Energy'], 0, 'Stored energy due to position or configuration is potential energy.'),
-  Q(29, SM, 'One metric horsepower is approximately equal to how many Watts?', ['736 W', '746 W', '756 W', '1000 W'], 1, 'One metric horsepower is approximately 746 W.'),
+  Q(29, SM, 'One metric horsepower is approximately equal to how many Watts?', ['736 W', '746 W', '756 W', '1000 W'], 0, 'One metric horsepower is approximately 735.5 W, conventionally rounded to 736 W.'),
   Q(30, SM, 'Sound waves traveling through air are an example of:', ['Transverse waves', 'Longitudinal waves', 'Electromagnetic waves', 'Radio waves'], 1, 'Sound in air consists of compressions and rarefactions along the direction of travel, so it is longitudinal.'),
 
   // --- Section 2: Data Analysis & Interpretation (Q31–Q60) ---
