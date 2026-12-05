@@ -719,7 +719,7 @@ function InstructionsScreen({
           <h2>Save My Progress</h2>
           <div className="mini-stats">
             <div><strong>{summary.totalTests}</strong><span>Tests taken</span></div>
-            <div><strong>{summary.best}</strong><span>Best score</span></div>
+            <div><strong>{formatScore(summary.best)}</strong><span>Best score</span></div>
             <div><strong>{summary.accuracy}%</strong><span>Average accuracy</span></div>
           </div>
           <p className="pattern-note">
@@ -1645,7 +1645,7 @@ function ProgressDrawer({ progress, exam, onClose, onExport, onImport }) {
         <div className="progress-summary">
           <div><strong>{summary.totalTests}</strong><span>Total tests</span></div>
           <div><strong>{summary.examTests}</strong><span>This paper</span></div>
-          <div><strong>{summary.best}</strong><span>Best score</span></div>
+          <div><strong>{formatScore(summary.best)}</strong><span>Best score</span></div>
           <div><strong>{summary.accuracy}%</strong><span>Avg accuracy</span></div>
         </div>
         <h4 className="drawer-subhead">Recent attempts</h4>
