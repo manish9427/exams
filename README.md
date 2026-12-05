@@ -16,9 +16,9 @@ Production build: `npm run build`. Unit tests: `npm test`.
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
 - **Day 1** — questions from `RRB Station Master - Day 1 Practice Paper (Revised).pdf` (`src/data/day1Pdf.js`), revised 30/30/20/20 split
-- **Day 2** — questions from `RRB Station Master - Day 2 Practice Paper.pdf` (`src/data/day2Pdf.js`)
-- **Day 3** — questions from `RRB Station Master - Day 3 Practice Paper.pdf` (`src/data/day3Pdf.js`), revised 30/30/20/20 split
-- **Day 4** — questions from `RRB Station Master - Day 4 Practice (Revised).pdf` (`src/data/day4Pdf.js`), revised 30/30/20/20 split
+- **Day 2** — questions from `RRB Station Master - Day 2 Practice (Revised) (1).pdf` (`src/data/day2Pdf.js`), revised 30/30/20/20 split
+- **Day 3** — questions from `RRB Station Master - Day 3 Practice (Revised) (1).pdf` (`src/data/day3Pdf.js`), revised 30/30/20/20 split
+- **Day 4** — questions from `RRB Station Master - Day 4 Practice (Revised) (1).pdf` (`src/data/day4Pdf.js`), revised 30/30/20/20 split
 - **Day 5** — questions from `RRB Station Master - Day 5 Practice (Revised).pdf` (`src/data/day5Pdf.js`), revised 30/30/20/20 split
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with answer keys from the PDFs, their charts/tables/RC passages, and short explanations.
@@ -34,7 +34,7 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 ## Data files
 
 - `src/data/stationMaster.js` — sections and exam constants
-- `src/data/day1Pdf.js`, `src/data/day2Pdf.js`, `src/data/day3Pdf.js` — question banks
+- `src/data/day1Pdf.js` through `src/data/day5Pdf.js` — question banks
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals
 - `src/data/questionTopics.js`, `src/data/topics.js` — paper-specific topic tags and quizzes
