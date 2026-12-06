@@ -11,13 +11,15 @@ const red = '#dc2626'
 const table = (title, columns, rows) => ({ type: 'table', title, columns, rows })
 const bar = (title, labels, values, unit = '') => ({ type: 'bar', title, labels, values, unit })
 const line = (title, labels, values, unit = '') => ({ type: 'line', title, labels, values, unit })
-const pie = (title, slices) => ({ type: 'pie', title, slices })
-const scatter = (title, points, trend = null) => ({ type: 'scatter', title, points, trend })
+const multiLine = (title, labels, series, unit = '', options = {}) => ({ type: 'line', title, labels, series, unit, ...options })
+const groupedBar = (title, labels, series, unit = '', options = {}) => ({ type: 'groupedBar', title, labels, series, unit, ...options })
+const pie = (title, slices, options = {}) => ({ type: 'pie', title, slices, ...options })
+const scatter = (title, points, trend = null, options = {}) => ({ type: 'scatter', title, points, trend, ...options })
 const curve = () => ({ type: 'curve', title: 'Normal (bell-shaped) distribution' })
 const venn2 = (title, left, both, right, outside = null, leftLabel = 'Set 1', rightLabel = 'Set 2', total = undefined) => ({
   type: 'venn2', title, left, both, right, outside, leftLabel, rightLabel, total,
 })
-const venn3 = (title, values) => ({ type: 'venn3', title, values })
+const venn3 = (title, data) => ({ type: 'venn3', title, labels: data.labels, values: data.values || data })
 const stacked = (title, segments) => ({ type: 'stackedBar', title, segments })
 
 const salesTable = table('Sales of three days', ['Day', 'Sales (units)'], [
@@ -399,6 +401,137 @@ export const VISUALS = {
     49: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
     50: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
     // Q51–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+  },
+  'station-master:day-6': {
+    // Q31–35: Freight tonnage table (thousand tonnes), 2022–2025
+    31: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
+      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
+      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
+      ['G5', '110', '130', '150', '180'],
+    ]),
+    32: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
+      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
+      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
+      ['G5', '110', '130', '150', '180'],
+    ]),
+    33: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
+      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
+      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
+      ['G5', '110', '130', '150', '180'],
+    ]),
+    34: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
+      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
+      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
+      ['G5', '110', '130', '150', '180'],
+    ]),
+    35: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
+      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
+      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
+      ['G5', '110', '130', '150', '180'],
+    ]),
+    // Q36–40: Express and Local trains at Junction Y
+    36: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
+      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
+      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
+    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
+    37: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
+      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
+      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
+    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
+    38: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
+      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
+      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
+    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
+    39: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
+      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
+      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
+    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
+    40: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
+      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
+      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
+    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
+    // Q41–44: Capital outlay pie chart (total ₹3,600 crore)
+    41: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
+      { label: 'Electrification', value: 35, color: '#1f3b66' },
+      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
+      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
+      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
+      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
+    ], { showSliceLabels: true }),
+    42: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
+      { label: 'Electrification', value: 35, color: '#1f3b66' },
+      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
+      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
+      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
+      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
+    ], { showSliceLabels: true }),
+    43: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
+      { label: 'Electrification', value: 35, color: '#1f3b66' },
+      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
+      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
+      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
+      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
+    ], { showSliceLabels: true }),
+    44: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
+      { label: 'Electrification', value: 35, color: '#1f3b66' },
+      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
+      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
+      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
+      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
+    ], { showSliceLabels: true }),
+    // Q45–48: Freight loading efficiency line graph (two divisions)
+    45: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
+      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
+      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
+    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
+    46: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
+      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
+      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
+    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
+    47: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
+      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
+      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
+    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
+    48: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
+      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
+      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
+    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
+    // Q49–51: Scatter plot of distance (km) vs travel time (h), A–H
+    49: scatter('Distance and Travel Time to Eight Terminals (A to H)', [[80 / 640, 1 / 10], [160 / 640, 2 / 10], [240 / 640, 4 / 10], [320 / 640, 4 / 10], [400 / 640, 5 / 10], [480 / 640, 8 / 10], [560 / 640, 7 / 10], [640 / 640, 8 / 10]], null, {
+      pointLabels: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+      xTicks: ['0', '80', '160', '240', '320', '400', '480', '560', '640'],
+      yTicks: ['0', '2', '4', '6', '8', '10'],
+      xLabel: 'Distance from origin station (km)',
+      yLabel: 'Travel time (hours)',
+    }),
+    50: scatter('Distance and Travel Time to Eight Terminals (A to H)', [[80 / 640, 1 / 10], [160 / 640, 2 / 10], [240 / 640, 4 / 10], [320 / 640, 4 / 10], [400 / 640, 5 / 10], [480 / 640, 8 / 10], [560 / 640, 7 / 10], [640 / 640, 8 / 10]], null, {
+      pointLabels: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+      xTicks: ['0', '80', '160', '240', '320', '400', '480', '560', '640'],
+      yTicks: ['0', '2', '4', '6', '8', '10'],
+      xLabel: 'Distance from origin station (km)',
+      yLabel: 'Travel time (hours)',
+    }),
+    51: scatter('Distance and Travel Time to Eight Terminals (A to H)', [[80 / 640, 1 / 10], [160 / 640, 2 / 10], [240 / 640, 4 / 10], [320 / 640, 4 / 10], [400 / 640, 5 / 10], [480 / 640, 8 / 10], [560 / 640, 7 / 10], [640 / 640, 8 / 10]], null, {
+      pointLabels: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+      xTicks: ['0', '80', '160', '240', '320', '400', '480', '560', '640'],
+      yTicks: ['0', '2', '4', '6', '8', '10'],
+      xLabel: 'Distance from origin station (km)',
+      yLabel: 'Travel time (hours)',
+    }),
+    // Q52–54: Three-set Venn diagram — commute modes (150 staff)
+    52: venn3('Commute Modes of 150 Railway Staff', {
+      labels: { a: 'Bus (B)', b: 'Metro (M)', c: 'Bicycle (C)' },
+      values: { aOnly: 28, bOnly: 22, cOnly: 18, abOnly: 14, acOnly: 10, bcOnly: 12, all: 8, none: 38 },
+    }),
+    53: venn3('Commute Modes of 150 Railway Staff', {
+      labels: { a: 'Bus (B)', b: 'Metro (M)', c: 'Bicycle (C)' },
+      values: { aOnly: 28, bOnly: 22, cOnly: 18, abOnly: 14, acOnly: 10, bcOnly: 12, all: 8, none: 38 },
+    }),
+    54: venn3('Commute Modes of 150 Railway Staff', {
+      labels: { a: 'Bus (B)', b: 'Metro (M)', c: 'Bicycle (C)' },
+      values: { aOnly: 28, bOnly: 22, cOnly: 18, abOnly: 14, acOnly: 10, bcOnly: 12, all: 8, none: 38 },
+    }),
+    // Q55–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
   },
 }
 

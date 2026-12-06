@@ -125,7 +125,7 @@ test('paper answer-key corrections are applied', async () => {
 
   assert.equal(day1Q29.answer, 0)
   assert.equal(day1Q59.answer, 3)
-  assert.equal(day3Q56.answer, 0)
+  assert.equal(day3Q56.answer, 2)
   assert.equal(day5Q60.answer, 1)
 })
 

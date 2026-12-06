@@ -20,6 +20,7 @@ The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a 
 - **Day 3** — questions from `RRB Station Master - Day 3 Practice (Revised) (1).pdf` (`src/data/day3Pdf.js`), revised 30/30/20/20 split
 - **Day 4** — questions from `RRB Station Master - Day 4 Practice (Revised) (1).pdf` (`src/data/day4Pdf.js`), revised 30/30/20/20 split
 - **Day 5** — questions from `RRB Station Master - Day 5 Practice (Revised).pdf` (`src/data/day5Pdf.js`), revised 30/30/20/20 split
+- **Day 6** — questions from `RRB Station Master - Day 6 Practice Paper.pdf` (`src/data/day6Pdf.js`), 30/30/20/20 split with verified key and solutions
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with answer keys from the PDFs, their charts/tables/RC passages, and short explanations.
 
@@ -34,7 +35,8 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 ## Data files
 
 - `src/data/stationMaster.js` — sections and exam constants
-- `src/data/day1Pdf.js` through `src/data/day5Pdf.js` — question banks
+- `src/data/day1Pdf.js` through `src/data/day6Pdf.js` — question banks
+- `src/data/day6Topics.js` — per-question topic tags for Day 6
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals
 - `src/data/questionTopics.js`, `src/data/topics.js` — paper-specific topic tags and quizzes

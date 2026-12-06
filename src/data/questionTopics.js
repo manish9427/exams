@@ -1,4 +1,6 @@
 // Topics actually covered in each Station Master practice paper.
+import { DAY6_TOPICS } from './day6Topics.js'
+
 export const TOPIC_BY_ID = {
   "station-master:day-1": {
     "1": "Number System",
@@ -509,5 +511,6 @@ export const TOPIC_BY_ID = {
     "98": "Ranking & Arrangements",
     "99": "Odd One Out",
     "100": "Odd One Out"
-  }
+  },
+  ...DAY6_TOPICS,
 }

@@ -20,6 +20,31 @@ function formatScore(value) {
   return Number.isInteger(value) ? String(value) : value.toFixed(2)
 }
 
+const DI_DIRECTIONS = {
+  'station-master:day-6': [
+    { from: 31, to: 35, text: 'Directions for Q31–Q35: The table shows the freight tonnage handled (in thousand tonnes) at five railway goods sheds (G1, G2, G3, G4, G5) from 2022 to 2025.' },
+    { from: 36, to: 40, text: 'Directions for Q36–Q40: The bar chart shows the number of Express and Local trains passing through Junction Y from Monday to Friday.' },
+    { from: 41, to: 44, text: 'Directions for Q41–Q44: The pie chart shows the annual capital outlay of ₹3,600 crore across five railway modernization heads.' },
+    { from: 45, to: 48, text: 'Directions for Q45–Q48: The line graph shows the freight loading efficiency (%) of two Divisions, North and South, from 2021 to 2025.' },
+    { from: 49, to: 51, text: 'Directions for Q49–Q51: The scatter plot shows the distance (km) and travel time (hours) of a special parcel train from its origin to eight terminals, A to H. (Average speed = Distance ÷ Time).' },
+    { from: 52, to: 54, text: 'Directions for Q52–Q54: Among 150 railway staff surveyed, some use Bus (B), some use Metro (M), and some use Bicycle (C) for commuting. The Venn diagram shows the exact count in each region.' },
+    { from: 55, to: 57, text: 'Directions for Q55–Q57 (Data Sufficiency): Each question is followed by two statements. Decide whether the data given in the statements is sufficient to answer the question.' },
+    { from: 58, to: 60, text: 'Directions for Q58–Q60 (Data Arrangement): Six station masters P, Q, R, S, T and U sit in a row facing north. R sits at the extreme left end. P sits immediately to the right of R. U sits at the extreme right end. T sits immediately to the left of U. S sits between P and Q. Q sits immediately to the left of T.' },
+  ],
+}
+
+function getDirections(exam, question) {
+  const key = `${exam.id}:${exam.activeDay?.id || 'main'}`
+  const entry = (DI_DIRECTIONS[key] || []).find((d) => question.id >= d.from && question.id <= d.to)
+  return entry ? entry.text.replace(/^Directions for Q[^:]+:\s*/, '') : null
+}
+
+function questionTextWithoutDirections(text) {
+  return text
+    .replace(/^Directions:.*?\.\s+(?=[A-Z])/s, '')
+    .replace(/^(Data Sufficiency|Data Arrangement):\s*/, '')
+}
+
 function formatTime(totalSeconds) {
   const pad = (n) => String(n).padStart(2, '0')
   const h = Math.floor(totalSeconds / 3600)
@@ -934,6 +959,8 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
 
   const currentQuestion = questionById(currentId, exam.questions)
   const visual = getVisual(exam, currentId)
+  const directions = getDirections(exam, currentQuestion)
+  const questionText = directions ? questionTextWithoutDirections(currentQuestion.text) : currentQuestion.text
 
   const sectionList = questionsInSection(section, exam.questions)
   const currentNumberInSection = sectionList.findIndex((q) => q.id === currentId) + 1
@@ -1223,9 +1250,11 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
               </div>
             )}
 
+            {directions && <div className="directions-box">{directions}</div>}
+
             {visual && <Visual spec={visual} />}
 
-            <p className="question-text">{currentQuestion.text}</p>
+            <p className="question-text">{questionText}</p>
 
             <div className={`solution-card ${solutionOpen ? 'open' : ''}`}>
               <div className="solution-head">
