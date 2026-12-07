@@ -30,76 +30,70 @@ const tempsLine = line('Temperature over four days', ['Day 1', 'Day 2', 'Day 3',
 
 export const VISUALS = {
   'station-master:day-1': {
-    // Q31–36: Tabular data — monthly passenger traffic table (rendered as a data table)
-    31: table('Monthly passenger traffic (thousands)', ['Station','January','February','March'], [
-      ['Station A','120','135','150'],['Station B','90','110','120'],['Station C','200','190','210'],['Station D','150','160','170'],
+    // Q31–35: quarterly revenue and punctuality table
+    31: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
+      ['Northern', '420', '450', '510', '480', '88%'],
+      ['Southern', '380', '400', '440', '420', '92%'],
+      ['Eastern', '310', '330', '390', '370', '84%'],
+      ['Western', '460', '490', '540', '510', '90%'],
+      ['Central', '430', '430', '520', '470', '86%'],
     ]),
-    32: table('Monthly passenger traffic (thousands)', ['Station','January','February','March'], [
-      ['Station A','120','135','150'],['Station B','90','110','120'],['Station C','200','190','210'],['Station D','150','160','170'],
+    32: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
+      ['Northern', '420', '450', '510', '480', '88%'],
+      ['Southern', '380', '400', '440', '420', '92%'],
+      ['Eastern', '310', '330', '390', '370', '84%'],
+      ['Western', '460', '490', '540', '510', '90%'],
+      ['Central', '430', '430', '520', '470', '86%'],
     ]),
-    33: table('Monthly passenger traffic (thousands)', ['Station','January','February','March'], [
-      ['Station A','120','135','150'],['Station B','90','110','120'],['Station C','200','190','210'],['Station D','150','160','170'],
+    33: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
+      ['Northern', '420', '450', '510', '480', '88%'],
+      ['Southern', '380', '400', '440', '420', '92%'],
+      ['Eastern', '310', '330', '390', '370', '84%'],
+      ['Western', '460', '490', '540', '510', '90%'],
+      ['Central', '430', '430', '520', '470', '86%'],
     ]),
-    34: table('Monthly passenger traffic (thousands)', ['Station','January','February','March'], [
-      ['Station A','120','135','150'],['Station B','90','110','120'],['Station C','200','190','210'],['Station D','150','160','170'],
+    34: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
+      ['Northern', '420', '450', '510', '480', '88%'],
+      ['Southern', '380', '400', '440', '420', '92%'],
+      ['Eastern', '310', '330', '390', '370', '84%'],
+      ['Western', '460', '490', '540', '510', '90%'],
+      ['Central', '430', '430', '520', '470', '86%'],
     ]),
-    35: table('Monthly passenger traffic (thousands)', ['Station','January','February','March'], [
-      ['Station A','120','135','150'],['Station B','90','110','120'],['Station C','200','190','210'],['Station D','150','160','170'],
+    35: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
+      ['Northern', '420', '450', '510', '480', '88%'],
+      ['Southern', '380', '400', '440', '420', '92%'],
+      ['Eastern', '310', '330', '390', '370', '84%'],
+      ['Western', '460', '490', '540', '510', '90%'],
+      ['Central', '430', '430', '520', '470', '86%'],
     ]),
-    36: table('Monthly passenger traffic (thousands)', ['Station','January','February','March'], [
-      ['Station A','120','135','150'],['Station B','90','110','120'],['Station C','200','190','210'],['Station D','150','160','170'],
+    // Q36–38: wagon dispatch pie chart (central angles)
+    36: pie('Monthly wagon dispatches — 2,400 wagons', [
+      { label: 'Coal', value: 30, color: blue },
+      { label: 'Iron Ore', value: 20, color: amber },
+      { label: 'Food Grains', value: 17.5, color: green },
+      { label: 'Cement', value: 15, color: purple },
+      { label: 'Fertilizers', value: 17.5, color: red },
     ]),
-    // Q37–42: Bar chart — trains delayed by zone (hours)
-    37: bar('Trains delayed by zone (hours)', ['Z1','Z2','Z3','Z4','Z5'], [40, 55, 30, 65, 50], 'hours'),
-    38: bar('Trains delayed by zone (hours)', ['Z1','Z2','Z3','Z4','Z5'], [40, 55, 30, 65, 50], 'hours'),
-    39: bar('Trains delayed by zone (hours)', ['Z1','Z2','Z3','Z4','Z5'], [40, 55, 30, 65, 50], 'hours'),
-    40: bar('Trains delayed by zone (hours)', ['Z1','Z2','Z3','Z4','Z5'], [40, 55, 30, 65, 50], 'hours'),
-    41: bar('Trains delayed by zone (hours)', ['Z1','Z2','Z3','Z4','Z5'], [40, 55, 30, 65, 50], 'hours'),
-    42: bar('Trains delayed by zone (hours)', ['Z1','Z2','Z3','Z4','Z5'], [40, 55, 30, 65, 50], 'hours'),
-    // Q43–48: Pie chart — railway division budget, total ₹500 Crores
-    43: pie('Railway division budget — total ₹500 Crores', [
-      { label: 'Maintenance', value: 30, color: amber },
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Salaries', value: 20, color: green },
-      { label: 'Miscellaneous', value: 10, color: purple },
+    37: pie('Monthly wagon dispatches — 2,400 wagons', [
+      { label: 'Coal', value: 30, color: blue },
+      { label: 'Iron Ore', value: 20, color: amber },
+      { label: 'Food Grains', value: 17.5, color: green },
+      { label: 'Cement', value: 15, color: purple },
+      { label: 'Fertilizers', value: 17.5, color: red },
     ]),
-    44: pie('Railway division budget — total ₹500 Crores', [
-      { label: 'Maintenance', value: 30, color: amber },
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Salaries', value: 20, color: green },
-      { label: 'Miscellaneous', value: 10, color: purple },
+    38: pie('Monthly wagon dispatches — 2,400 wagons', [
+      { label: 'Coal', value: 30, color: blue },
+      { label: 'Iron Ore', value: 20, color: amber },
+      { label: 'Food Grains', value: 17.5, color: green },
+      { label: 'Cement', value: 15, color: purple },
+      { label: 'Fertilizers', value: 17.5, color: red },
     ]),
-    45: pie('Railway division budget — total ₹500 Crores', [
-      { label: 'Maintenance', value: 30, color: amber },
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Salaries', value: 20, color: green },
-      { label: 'Miscellaneous', value: 10, color: purple },
-    ]),
-    46: pie('Railway division budget — total ₹500 Crores', [
-      { label: 'Maintenance', value: 30, color: amber },
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Salaries', value: 20, color: green },
-      { label: 'Miscellaneous', value: 10, color: purple },
-    ]),
-    47: pie('Railway division budget — total ₹500 Crores', [
-      { label: 'Maintenance', value: 30, color: amber },
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Salaries', value: 20, color: green },
-      { label: 'Miscellaneous', value: 10, color: purple },
-    ]),
-    48: pie('Railway division budget — total ₹500 Crores', [
-      { label: 'Maintenance', value: 30, color: amber },
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Salaries', value: 20, color: green },
-      { label: 'Miscellaneous', value: 10, color: purple },
-    ]),
-    // Q49–53: Venn diagram — beverage preference survey (100 passengers)
-    49: venn2('Beverage preference survey — 100 passengers', 40, 20, 30, 10, 'Tea', 'Coffee', 100),
-    50: venn2('Beverage preference survey — 100 passengers', 40, 20, 30, 10, 'Tea', 'Coffee', 100),
-    51: venn2('Beverage preference survey — 100 passengers', 40, 20, 30, 10, 'Tea', 'Coffee', 100),
-    52: venn2('Beverage preference survey — 100 passengers', 40, 20, 30, 10, 'Tea', 'Coffee', 100),
-    53: venn2('Beverage preference survey — 100 passengers', 40, 20, 30, 10, 'Tea', 'Coffee', 100),
-    // Q54–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+    39: curve(),
+    40: venn3('Commute modes of 250 railway commuters', {
+      labels: { a: 'Suburban', b: 'Metro', c: 'Feeder Bus' },
+      values: { aOnly: 80, bOnly: 45, cOnly: 20, abOnly: 30, acOnly: 15, bcOnly: 20, all: 15, none: 25 },
+    }),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
   },
   'station-master:day-2': {
     // Q31–36: Tabular data — tickets sold at four stations across four weeks

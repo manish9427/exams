@@ -123,8 +123,8 @@ test('paper answer-key corrections are applied', async () => {
   const day3Q56 = day3Questions.find((question) => question.id === 56)
   const day5Q60 = day5Questions.find((question) => question.id === 60)
 
-  assert.equal(day1Q29.answer, 0)
-  assert.equal(day1Q59.answer, 3)
+  assert.equal(day1Q29.answer, 1)
+  assert.equal(day1Q59.answer, 2)
   assert.equal(day3Q56.answer, 2)
   assert.equal(day5Q60.answer, 1)
 })

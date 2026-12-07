@@ -21,6 +21,10 @@ function formatScore(value) {
 }
 
 const DI_DIRECTIONS = {
+  'station-master:day-1': [
+    { from: 31, to: 35, text: 'The table shows quarterly passenger ticket revenue (in ₹ Crore) and operational punctuality (%) across five Railway Zones during FY 2025–26.' },
+    { from: 36, to: 40, text: 'A freight terminal dispatches 2,400 container wagons per month across five commodity categories; the pie chart shows their central angles.' },
+  ],
   'station-master:day-6': [
     { from: 31, to: 35, text: 'Directions for Q31–Q35: The table shows the freight tonnage handled (in thousand tonnes) at five railway goods sheds (G1, G2, G3, G4, G5) from 2022 to 2025.' },
     { from: 36, to: 40, text: 'Directions for Q36–Q40: The bar chart shows the number of Express and Local trains passing through Junction Y from Monday to Friday.' },

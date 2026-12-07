@@ -15,7 +15,7 @@ Production build: `npm run build`. Unit tests: `npm test`.
 
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
-- **Day 1** — questions from `RRB Station Master - Day 1 Practice Paper (Revised).pdf` (`src/data/day1Pdf.js`), revised 30/30/20/20 split
+- **Day 1** — questions from `RRB Station Master CEN 08_2026 — Day 1 Practice Paper.pdf` (`src/data/day1Pdf.js`), 30/30/20/20 split with derived answers
 - **Day 2** — questions from `RRB Station Master - Day 2 Practice (Revised) (1).pdf` (`src/data/day2Pdf.js`), revised 30/30/20/20 split
 - **Day 3** — questions from `RRB Station Master - Day 3 Practice (Revised) (1).pdf` (`src/data/day3Pdf.js`), revised 30/30/20/20 split
 - **Day 4** — questions from `RRB Station Master - Day 4 Practice (Revised) (1).pdf` (`src/data/day4Pdf.js`), revised 30/30/20/20 split
