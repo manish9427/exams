@@ -126,7 +126,7 @@ test('paper answer-key corrections are applied', async () => {
   assert.equal(day1Q29.answer, 1)
   assert.equal(day1Q59.answer, 2)
   assert.equal(day3Q56.answer, 2)
-  assert.equal(day5Q60.answer, 1)
+  assert.equal(day5Q60.answer, 2)
 })
 
 test('every question in the live banks produces a clean card with no topic leakage', async () => {

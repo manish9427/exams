@@ -21,19 +21,42 @@ function formatScore(value) {
 }
 
 const DI_DIRECTIONS = {
+  'station-master:day-9': [
+    { from: 31, to: 35, text: 'The table shows monthly freight wagon loading (in Thousands), average wagon load (in Tonnes) and yard detention time (in Hours) across five Railway Divisions during November 2025.' },
+    { from: 36, to: 40, text: 'A metropolitan rail authority records 6,00,000 daily passenger trips across five fare slabs; the pie chart shows their central angles.' },
+  ],
+  'station-master:day-8': [
+    { from: 31, to: 35, text: 'The table shows monthly originating passenger bookings (in Lakhs), reserved ticket revenue (in ₹ Crore) and unreserved ticket revenue (in ₹ Crore) across five Railway Zones during December 2025.' },
+    { from: 36, to: 40, text: 'A railway signalling project allocates a ₹900 Crore budget across five subsystems; the pie chart shows their percentage shares.' },
+    { from: 41, to: 45, text: 'A Coaching Maintenance Depot overhauled 400 passenger coaches across LHB AC, LHB Non-AC and ICF Conventional categories; a caselet and table summarise counts and turnaround times.' },
+  ],
+  'station-master:day-7': [
+    { from: 31, to: 35, text: 'The table shows monthly freight tonnage (in Lakh Tonnes) and freight revenue (in ₹ Crore) across five major Commodity Groups handled by Indian Railways during October 2025.' },
+    { from: 36, to: 40, text: 'A zonal railway accounts office tracks a ₹2,400 Crore pension and staff welfare fund across five heads; the pie chart shows their central angles.' },
+  ],
+  'station-master:day-6': [
+    { from: 31, to: 35, text: 'The table shows monthly traction electricity consumption (in Million kWh), solar power generation (in Million kWh) and electric train-kilometres operated (in Lakhs) across five Railway Zones during Q2.' },
+    { from: 36, to: 40, text: 'A coaching maintenance depot inspects 1,200 passenger coaches monthly across five coach classes; the pie chart shows their percentage shares.' },
+  ],
+  'station-master:day-5': [
+    { from: 31, to: 35, text: 'The table shows monthly coaching earnings (in ₹ Crore), parcel earnings (in ₹ Crore) and passenger footfall (in Lakhs) across five major Railway Terminals during January 2026.' },
+    { from: 36, to: 40, text: 'A railway recruitment board processes 1,50,000 valid applications across five zones; the pie chart shows their central angles.' },
+  ],
+  'station-master:day-4': [
+    { from: 31, to: 35, text: 'The table shows the number of locomotives overhauled, spare-parts expenditure (in ₹ Crore) and average turnaround time (in Days) across five Railway Loco Sheds during FY 2025–26.' },
+    { from: 36, to: 40, text: 'A suburban rail network carries 3,60,000 daily commuters across five trunk corridors; the pie chart shows their percentage shares.' },
+  ],
+  'station-master:day-3': [
+    { from: 31, to: 35, text: 'The table shows the number of suburban and express trains handled daily and the average platform occupancy rate (%) across five major Railway Junctions during Q3.' },
+    { from: 36, to: 40, text: 'A zonal railway workshop records an annual expenditure of ₹720 Crore across five heads; the pie chart shows their central angles.' },
+  ],
+  'station-master:day-2': [
+    { from: 31, to: 35, text: 'The table shows monthly freight loading (in Million Tonnes) and average wagon turnaround time (in Days) across five Railway Divisions during Q1 (April–June).' },
+    { from: 36, to: 40, text: 'A railway division allocates an annual capital expenditure budget of ₹1,800 Crore across five heads; the pie chart shows their percentage shares.' },
+  ],
   'station-master:day-1': [
     { from: 31, to: 35, text: 'The table shows quarterly passenger ticket revenue (in ₹ Crore) and operational punctuality (%) across five Railway Zones during FY 2025–26.' },
     { from: 36, to: 40, text: 'A freight terminal dispatches 2,400 container wagons per month across five commodity categories; the pie chart shows their central angles.' },
-  ],
-  'station-master:day-6': [
-    { from: 31, to: 35, text: 'Directions for Q31–Q35: The table shows the freight tonnage handled (in thousand tonnes) at five railway goods sheds (G1, G2, G3, G4, G5) from 2022 to 2025.' },
-    { from: 36, to: 40, text: 'Directions for Q36–Q40: The bar chart shows the number of Express and Local trains passing through Junction Y from Monday to Friday.' },
-    { from: 41, to: 44, text: 'Directions for Q41–Q44: The pie chart shows the annual capital outlay of ₹3,600 crore across five railway modernization heads.' },
-    { from: 45, to: 48, text: 'Directions for Q45–Q48: The line graph shows the freight loading efficiency (%) of two Divisions, North and South, from 2021 to 2025.' },
-    { from: 49, to: 51, text: 'Directions for Q49–Q51: The scatter plot shows the distance (km) and travel time (hours) of a special parcel train from its origin to eight terminals, A to H. (Average speed = Distance ÷ Time).' },
-    { from: 52, to: 54, text: 'Directions for Q52–Q54: Among 150 railway staff surveyed, some use Bus (B), some use Metro (M), and some use Bicycle (C) for commuting. The Venn diagram shows the exact count in each region.' },
-    { from: 55, to: 57, text: 'Directions for Q55–Q57 (Data Sufficiency): Each question is followed by two statements. Decide whether the data given in the statements is sufficient to answer the question.' },
-    { from: 58, to: 60, text: 'Directions for Q58–Q60 (Data Arrangement): Six station masters P, Q, R, S, T and U sit in a row facing north. R sits at the extreme left end. P sits immediately to the right of R. U sits at the extreme right end. T sits immediately to the left of U. S sits between P and Q. Q sits immediately to the left of T.' },
   ],
 }
 

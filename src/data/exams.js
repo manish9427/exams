@@ -29,6 +29,18 @@ import {
   PASSAGES as day6PdfPassages,
   QUESTIONS as day6PdfQuestions,
 } from './day6Pdf.js'
+import {
+  PASSAGES as day7PdfPassages,
+  QUESTIONS as day7PdfQuestions,
+} from './day7Pdf.js'
+import {
+  PASSAGES as day8PdfPassages,
+  QUESTIONS as day8PdfQuestions,
+} from './day8Pdf.js'
+import {
+  PASSAGES as day9PdfPassages,
+  QUESTIONS as day9PdfQuestions,
+} from './day9Pdf.js'
 
 export const EXAMS = [
   {
@@ -89,6 +101,27 @@ export const EXAMS = [
         subtitle: 'Mock test paper',
         questions: day6PdfQuestions,
         passages: day6PdfPassages,
+      },
+      {
+        id: 'day-7',
+        label: 'Day 7',
+        subtitle: 'Mock test paper',
+        questions: day7PdfQuestions,
+        passages: day7PdfPassages,
+      },
+      {
+        id: 'day-8',
+        label: 'Day 8',
+        subtitle: 'Mock test paper',
+        questions: day8PdfQuestions,
+        passages: day8PdfPassages,
+      },
+      {
+        id: 'day-9',
+        label: 'Day 9',
+        subtitle: 'Mock test paper',
+        questions: day9PdfQuestions,
+        passages: day9PdfPassages,
       },
     ],
   },

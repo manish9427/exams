@@ -16,11 +16,14 @@ Production build: `npm run build`. Unit tests: `npm test`.
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
 - **Day 1** — questions from `RRB Station Master CEN 08_2026 — Day 1 Practice Paper.pdf` (`src/data/day1Pdf.js`), 30/30/20/20 split with derived answers
-- **Day 2** — questions from `RRB Station Master - Day 2 Practice (Revised) (1).pdf` (`src/data/day2Pdf.js`), revised 30/30/20/20 split
-- **Day 3** — questions from `RRB Station Master - Day 3 Practice (Revised) (1).pdf` (`src/data/day3Pdf.js`), revised 30/30/20/20 split
-- **Day 4** — questions from `RRB Station Master - Day 4 Practice (Revised) (1).pdf` (`src/data/day4Pdf.js`), revised 30/30/20/20 split
-- **Day 5** — questions from `RRB Station Master - Day 5 Practice (Revised).pdf` (`src/data/day5Pdf.js`), revised 30/30/20/20 split
-- **Day 6** — questions from `RRB Station Master - Day 6 Practice Paper.pdf` (`src/data/day6Pdf.js`), 30/30/20/20 split with verified key and solutions
+- **Day 2** — questions from `RRB Station Master CEN 08_2026 — Day 2 Practice Paper.pdf` (`src/data/day2Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 3** — questions from `RRB Station Master CEN 08_2026 — Day 3 Practice Paper.pdf` (`src/data/day3Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 4** — questions from `RRB Station Master CEN 08_2026 — Day 4 Practice Paper.pdf` (`src/data/day4Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 5** — questions from `RRB Station Master CEN 08_2026 — Day 5 Practice Paper.pdf` (`src/data/day5Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 6** — questions from `RRB Station Master CEN 08_2026 — Day 6 Practice Paper.pdf` (`src/data/day6Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 7** — questions from `RRB Station Master CEN 08_2026 — Day 7 Practice Paper.pdf` (`src/data/day7Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 8** — questions from `RRB Station Master CEN 08_2026 — Day 8 Practice Paper (Syllabus-Corrected).pdf` (`src/data/day8Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 9** — questions from `RRB Station Master CEN 08_2026 — Day 9 Practice Paper.pdf` (`src/data/day9Pdf.js`), 30/30/20/20 split with derived answers
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with answer keys from the PDFs, their charts/tables/RC passages, and short explanations.
 
@@ -35,7 +38,7 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 ## Data files
 
 - `src/data/stationMaster.js` — sections and exam constants
-- `src/data/day1Pdf.js` through `src/data/day6Pdf.js` — question banks
+- `src/data/day1Pdf.js` through `src/data/day9Pdf.js` — question banks
 - `src/data/day6Topics.js` — per-question topic tags for Day 6
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals

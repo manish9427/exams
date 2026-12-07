@@ -96,436 +96,524 @@ export const VISUALS = {
     // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
   },
   'station-master:day-2': {
-    // Q31–36: Tabular data — tickets sold at four stations across four weeks
-    31: table('Tickets sold at four stations (weekly)', ['Station', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], [
-      ['Station P', '420', '450', '480', '500'],
-      ['Station Q', '310', '330', '320', '350'],
-      ['Station R', '550', '520', '500', '560'],
-      ['Station S', '290', '310', '300', '330'],
+    // Q31–35: freight loading by division table
+    31: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
+      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
+      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
+      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
+      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
+      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
     ]),
-    32: table('Tickets sold at four stations (weekly)', ['Station', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], [
-      ['Station P', '420', '450', '480', '500'],
-      ['Station Q', '310', '330', '320', '350'],
-      ['Station R', '550', '520', '500', '560'],
-      ['Station S', '290', '310', '300', '330'],
+    32: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
+      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
+      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
+      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
+      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
+      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
     ]),
-    33: table('Tickets sold at four stations (weekly)', ['Station', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], [
-      ['Station P', '420', '450', '480', '500'],
-      ['Station Q', '310', '330', '320', '350'],
-      ['Station R', '550', '520', '500', '560'],
-      ['Station S', '290', '310', '300', '330'],
+    33: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
+      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
+      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
+      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
+      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
+      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
     ]),
-    34: table('Tickets sold at four stations (weekly)', ['Station', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], [
-      ['Station P', '420', '450', '480', '500'],
-      ['Station Q', '310', '330', '320', '350'],
-      ['Station R', '550', '520', '500', '560'],
-      ['Station S', '290', '310', '300', '330'],
+    34: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
+      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
+      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
+      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
+      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
+      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
     ]),
-    35: table('Tickets sold at four stations (weekly)', ['Station', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], [
-      ['Station P', '420', '450', '480', '500'],
-      ['Station Q', '310', '330', '320', '350'],
-      ['Station R', '550', '520', '500', '560'],
-      ['Station S', '290', '310', '300', '330'],
+    35: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
+      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
+      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
+      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
+      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
+      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
     ]),
-    36: table('Tickets sold at four stations (weekly)', ['Station', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], [
-      ['Station P', '420', '450', '480', '500'],
-      ['Station Q', '310', '330', '320', '350'],
-      ['Station R', '550', '520', '500', '560'],
-      ['Station S', '290', '310', '300', '330'],
+    // Q36–38: capital outlay pie chart
+    36: pie('Annual capital outlay — ₹1,800 Crore', [
+      { label: 'Track Doubling', value: 32, color: blue },
+      { label: 'Electrification', value: 24, color: amber },
+      { label: 'Signalling & Telecom', value: 18, color: green },
+      { label: 'Station Redevelopment', value: 16, color: purple },
+      { label: 'Rolling Stock', value: 10, color: red },
     ]),
-    // Q37–42: Bar chart — cargo train revenue (lakhs)
-    37: bar('Cargo train revenue (lakhs)', ['T1', 'T2', 'T3', 'T4', 'T5'], [25, 40, 35, 50, 45], 'lakhs'),
-    38: bar('Cargo train revenue (lakhs)', ['T1', 'T2', 'T3', 'T4', 'T5'], [25, 40, 35, 50, 45], 'lakhs'),
-    39: bar('Cargo train revenue (lakhs)', ['T1', 'T2', 'T3', 'T4', 'T5'], [25, 40, 35, 50, 45], 'lakhs'),
-    40: bar('Cargo train revenue (lakhs)', ['T1', 'T2', 'T3', 'T4', 'T5'], [25, 40, 35, 50, 45], 'lakhs'),
-    41: bar('Cargo train revenue (lakhs)', ['T1', 'T2', 'T3', 'T4', 'T5'], [25, 40, 35, 50, 45], 'lakhs'),
-    42: bar('Cargo train revenue (lakhs)', ['T1', 'T2', 'T3', 'T4', 'T5'], [25, 40, 35, 50, 45], 'lakhs'),
-    // Q43–48: Pie chart — railway division expenses, total ₹800 Crores
-    43: pie('Railway division expenses — total ₹800 Crores', [
-      { label: 'Operations', value: 35, color: blue },
-      { label: 'Infrastructure', value: 30, color: green },
-      { label: 'Safety', value: 20, color: amber },
-      { label: 'Administration', value: 15, color: purple },
+    37: pie('Annual capital outlay — ₹1,800 Crore', [
+      { label: 'Track Doubling', value: 32, color: blue },
+      { label: 'Electrification', value: 24, color: amber },
+      { label: 'Signalling & Telecom', value: 18, color: green },
+      { label: 'Station Redevelopment', value: 16, color: purple },
+      { label: 'Rolling Stock', value: 10, color: red },
     ]),
-    44: pie('Railway division expenses — total ₹800 Crores', [
-      { label: 'Operations', value: 35, color: blue },
-      { label: 'Infrastructure', value: 30, color: green },
-      { label: 'Safety', value: 20, color: amber },
-      { label: 'Administration', value: 15, color: purple },
+    38: pie('Annual capital outlay — ₹1,800 Crore', [
+      { label: 'Track Doubling', value: 32, color: blue },
+      { label: 'Electrification', value: 24, color: amber },
+      { label: 'Signalling & Telecom', value: 18, color: green },
+      { label: 'Station Redevelopment', value: 16, color: purple },
+      { label: 'Rolling Stock', value: 10, color: red },
     ]),
-    45: pie('Railway division expenses — total ₹800 Crores', [
-      { label: 'Operations', value: 35, color: blue },
-      { label: 'Infrastructure', value: 30, color: green },
-      { label: 'Safety', value: 20, color: amber },
-      { label: 'Administration', value: 15, color: purple },
-    ]),
-    46: pie('Railway division expenses — total ₹800 Crores', [
-      { label: 'Operations', value: 35, color: blue },
-      { label: 'Infrastructure', value: 30, color: green },
-      { label: 'Safety', value: 20, color: amber },
-      { label: 'Administration', value: 15, color: purple },
-    ]),
-    47: pie('Railway division expenses — total ₹800 Crores', [
-      { label: 'Operations', value: 35, color: blue },
-      { label: 'Infrastructure', value: 30, color: green },
-      { label: 'Safety', value: 20, color: amber },
-      { label: 'Administration', value: 15, color: purple },
-    ]),
-    48: pie('Railway division expenses — total ₹800 Crores', [
-      { label: 'Operations', value: 35, color: blue },
-      { label: 'Infrastructure', value: 30, color: green },
-      { label: 'Safety', value: 20, color: amber },
-      { label: 'Administration', value: 15, color: purple },
-    ]),
-    // Q49–53: Venn diagram — sports preference (150 students)
-    49: venn2('Sports preference — 150 students', 50, 30, 30, 40, 'Cricket', 'Football', 150),
-    50: venn2('Sports preference — 150 students', 50, 30, 30, 40, 'Cricket', 'Football', 150),
-    51: venn2('Sports preference — 150 students', 50, 30, 30, 40, 'Cricket', 'Football', 150),
-    52: venn2('Sports preference — 150 students', 50, 30, 30, 40, 'Cricket', 'Football', 150),
-    53: venn2('Sports preference — 150 students', 50, 30, 30, 40, 'Cricket', 'Football', 150),
-    // Q54–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+    39: curve(),
+    40: venn2('Technical test results — 180 apprentices', 55, 50, 45, 30, 'Signal Engineering', 'Track Maintenance', 180),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
   },
   'station-master:day-3': {
-    31: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
-    32: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
-    33: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
-    34: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
-    35: {"type":"table","title":"Passengers boarding (thousands)","columns":["Station","Day 1","Day 2","Day 3","Day 4"],"rows":[["A","12","15","14","16"],["B","20","22","25","23"],["C","10","12","11","15"],["D","30","28","32","35"],["E","18","20","19","21"]]},
-    36: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
-    37: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
-    38: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
-    39: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
-    40: bar('Annual revenue of a railway zone', ['2018', '2019', '2020', '2021', '2022'], [400, 550, 450, 600, 750], '₹ Crores'),
-    41: pie('Budget allocation — total ₹10,000 Crores', [
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Rolling Stock', value: 25, color: green },
-      { label: 'Maintenance', value: 20, color: amber },
-      { label: 'Employee Salaries', value: 15, color: purple },
+    // Q31–35: junction trains and platform occupancy table
+    31: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
+      ['Howrah', '480', '120', '23', '88%'],
+      ['New Delhi', '210', '190', '16', '94%'],
+      ['CSMT', '640', '80', '18', '90%'],
+      ['Chennai Central', '320', '130', '17', '82%'],
+      ['Secunderabad', '250', '150', '10', '86%'],
     ]),
-    42: pie('Budget allocation — total ₹10,000 Crores', [
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Rolling Stock', value: 25, color: green },
-      { label: 'Maintenance', value: 20, color: amber },
-      { label: 'Employee Salaries', value: 15, color: purple },
+    32: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
+      ['Howrah', '480', '120', '23', '88%'],
+      ['New Delhi', '210', '190', '16', '94%'],
+      ['CSMT', '640', '80', '18', '90%'],
+      ['Chennai Central', '320', '130', '17', '82%'],
+      ['Secunderabad', '250', '150', '10', '86%'],
     ]),
-    43: pie('Budget allocation — total ₹10,000 Crores', [
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Rolling Stock', value: 25, color: green },
-      { label: 'Maintenance', value: 20, color: amber },
-      { label: 'Employee Salaries', value: 15, color: purple },
+    33: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
+      ['Howrah', '480', '120', '23', '88%'],
+      ['New Delhi', '210', '190', '16', '94%'],
+      ['CSMT', '640', '80', '18', '90%'],
+      ['Chennai Central', '320', '130', '17', '82%'],
+      ['Secunderabad', '250', '150', '10', '86%'],
     ]),
-    44: pie('Budget allocation — total ₹12,000 Crores', [
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Rolling Stock', value: 25, color: green },
-      { label: 'Maintenance', value: 20, color: amber },
-      { label: 'Employee Salaries', value: 15, color: purple },
+    34: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
+      ['Howrah', '480', '120', '23', '88%'],
+      ['New Delhi', '210', '190', '16', '94%'],
+      ['CSMT', '640', '80', '18', '90%'],
+      ['Chennai Central', '320', '130', '17', '82%'],
+      ['Secunderabad', '250', '150', '10', '86%'],
     ]),
-    45: pie('Budget allocation — total ₹10,000 Crores', [
-      { label: 'Infrastructure', value: 40, color: blue },
-      { label: 'Rolling Stock', value: 25, color: green },
-      { label: 'Maintenance', value: 20, color: amber },
-      { label: 'Employee Salaries', value: 15, color: purple },
+    35: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
+      ['Howrah', '480', '120', '23', '88%'],
+      ['New Delhi', '210', '190', '16', '94%'],
+      ['CSMT', '640', '80', '18', '90%'],
+      ['Chennai Central', '320', '130', '17', '82%'],
+      ['Secunderabad', '250', '150', '10', '86%'],
     ]),
-    46: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
-    47: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
-    48: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
-    49: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
-    50: venn2('Beverage survey — 200 passengers', 80, 40, 50, 30, 'Tea', 'Coffee', 200),
+    // Q36–38: workshop expenditure pie chart (angles 126°, 90°, 72°, 45°, 27°)
+    36: pie('Workshop expenditure — ₹720 Crore', [
+      { label: 'Traction Power', value: 35, color: blue },
+      { label: 'Rolling Stock Spares', value: 25, color: amber },
+      { label: 'Staff Allowances', value: 20, color: green },
+      { label: 'Track Tools & Testing', value: 12.5, color: purple },
+      { label: 'Safety Gear', value: 7.5, color: red },
+    ]),
+    37: pie('Workshop expenditure — ₹720 Crore', [
+      { label: 'Traction Power', value: 35, color: blue },
+      { label: 'Rolling Stock Spares', value: 25, color: amber },
+      { label: 'Staff Allowances', value: 20, color: green },
+      { label: 'Track Tools & Testing', value: 12.5, color: purple },
+      { label: 'Safety Gear', value: 7.5, color: red },
+    ]),
+    38: pie('Workshop expenditure — ₹720 Crore', [
+      { label: 'Traction Power', value: 35, color: blue },
+      { label: 'Rolling Stock Spares', value: 25, color: amber },
+      { label: 'Staff Allowances', value: 20, color: green },
+      { label: 'Track Tools & Testing', value: 12.5, color: purple },
+      { label: 'Safety Gear', value: 7.5, color: red },
+    ]),
+    39: curve(),
+    40: venn2('Medium preferences — 300 candidates', 120, 55, 90, 35, 'English', 'Hindi', 300),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
   },
   'station-master:day-4': {
-    // Q31–35: Tabular data — mobile phones sold by 4 companies over 4 years
-    31: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
-      ['Company P', '1500', '1800', '1600', '2100'],
-      ['Company Q', '1200', '1400', '1700', '1900'],
-      ['Company R', '2000', '1900', '2200', '2400'],
-      ['Company S', '1800', '2100', '2000', '2300'],
+    // Q31–35: loco shed overhauls table
+    31: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
+      ['Ghaziabad', '140', '20', '48', '12 days'],
+      ['Bhusawal', '115', '35', '45', '14 days'],
+      ['Itarsi', '90', '60', '51', '15 days'],
+      ['Tughlakabad', '125', '25', '42', '11 days'],
+      ['Lallaguda', '130', '10', '39', '10 days'],
     ]),
-    32: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
-      ['Company P', '1500', '1800', '1600', '2100'],
-      ['Company Q', '1200', '1400', '1700', '1900'],
-      ['Company R', '2000', '1900', '2200', '2400'],
-      ['Company S', '1800', '2100', '2000', '2300'],
+    32: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
+      ['Ghaziabad', '140', '20', '48', '12 days'],
+      ['Bhusawal', '115', '35', '45', '14 days'],
+      ['Itarsi', '90', '60', '51', '15 days'],
+      ['Tughlakabad', '125', '25', '42', '11 days'],
+      ['Lallaguda', '130', '10', '39', '10 days'],
     ]),
-    33: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
-      ['Company P', '1500', '1800', '1600', '2100'],
-      ['Company Q', '1200', '1400', '1700', '1900'],
-      ['Company R', '2000', '1900', '2200', '2400'],
-      ['Company S', '1800', '2100', '2000', '2300'],
+    33: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
+      ['Ghaziabad', '140', '20', '48', '12 days'],
+      ['Bhusawal', '115', '35', '45', '14 days'],
+      ['Itarsi', '90', '60', '51', '15 days'],
+      ['Tughlakabad', '125', '25', '42', '11 days'],
+      ['Lallaguda', '130', '10', '39', '10 days'],
     ]),
-    34: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
-      ['Company P', '1500', '1800', '1600', '2100'],
-      ['Company Q', '1200', '1400', '1700', '1900'],
-      ['Company R', '2000', '1900', '2200', '2400'],
-      ['Company S', '1800', '2100', '2000', '2300'],
+    34: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
+      ['Ghaziabad', '140', '20', '48', '12 days'],
+      ['Bhusawal', '115', '35', '45', '14 days'],
+      ['Itarsi', '90', '60', '51', '15 days'],
+      ['Tughlakabad', '125', '25', '42', '11 days'],
+      ['Lallaguda', '130', '10', '39', '10 days'],
     ]),
-    35: table('Mobile phones sold by company (units)', ['Company', '2019', '2020', '2021', '2022'], [
-      ['Company P', '1500', '1800', '1600', '2100'],
-      ['Company Q', '1200', '1400', '1700', '1900'],
-      ['Company R', '2000', '1900', '2200', '2400'],
-      ['Company S', '1800', '2100', '2000', '2300'],
+    35: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
+      ['Ghaziabad', '140', '20', '48', '12 days'],
+      ['Bhusawal', '115', '35', '45', '14 days'],
+      ['Itarsi', '90', '60', '51', '15 days'],
+      ['Tughlakabad', '125', '25', '42', '11 days'],
+      ['Lallaguda', '130', '10', '39', '10 days'],
     ]),
-    // Q36–40: Bar chart — annual profit (lakhs)
-    36: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
-    37: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
-    38: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
-    39: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
-    40: bar('Annual profit of a firm (lakhs)', ['2015', '2016', '2017', '2018', '2019'], [30, 45, 40, 55, 70], 'lakhs'),
-    // Q41–45: Pie chart — family expenditure, total ₹50,000
-    41: pie('Family monthly expenditure — total ₹50,000', [
-      { label: 'Rent', value: 25, color: blue },
-      { label: 'Food', value: 30, color: green },
-      { label: 'Education', value: 15, color: amber },
-      { label: 'Savings', value: 20, color: purple },
-      { label: 'Others', value: 10, color: red },
+    // Q36–38: commuter corridor pie chart
+    36: pie('Daily commuters — 3,60,000 across five corridors', [
+      { label: 'Corridor A', value: 28, color: blue },
+      { label: 'Corridor B', value: 22, color: amber },
+      { label: 'Corridor C', value: 20, color: green },
+      { label: 'Corridor D', value: 18, color: purple },
+      { label: 'Corridor E', value: 12, color: red },
     ]),
-    42: pie('Family monthly expenditure — total ₹50,000', [
-      { label: 'Rent', value: 25, color: blue },
-      { label: 'Food', value: 30, color: green },
-      { label: 'Education', value: 15, color: amber },
-      { label: 'Savings', value: 20, color: purple },
-      { label: 'Others', value: 10, color: red },
+    37: pie('Daily commuters — 3,60,000 across five corridors', [
+      { label: 'Corridor A', value: 28, color: blue },
+      { label: 'Corridor B', value: 22, color: amber },
+      { label: 'Corridor C', value: 20, color: green },
+      { label: 'Corridor D', value: 18, color: purple },
+      { label: 'Corridor E', value: 12, color: red },
     ]),
-    43: pie('Family monthly expenditure — total ₹50,000', [
-      { label: 'Rent', value: 25, color: blue },
-      { label: 'Food', value: 30, color: green },
-      { label: 'Education', value: 15, color: amber },
-      { label: 'Savings', value: 20, color: purple },
-      { label: 'Others', value: 10, color: red },
+    38: pie('Daily commuters — 3,60,000 across five corridors', [
+      { label: 'Corridor A', value: 28, color: blue },
+      { label: 'Corridor B', value: 22, color: amber },
+      { label: 'Corridor C', value: 20, color: green },
+      { label: 'Corridor D', value: 18, color: purple },
+      { label: 'Corridor E', value: 12, color: red },
     ]),
-    44: pie('Family monthly expenditure — total ₹50,000', [
-      { label: 'Rent', value: 25, color: blue },
-      { label: 'Food', value: 30, color: green },
-      { label: 'Education', value: 15, color: amber },
-      { label: 'Savings', value: 20, color: purple },
-      { label: 'Others', value: 10, color: red },
-    ]),
-    45: pie('Family monthly expenditure — total ₹50,000', [
-      { label: 'Rent', value: 25, color: blue },
-      { label: 'Food', value: 30, color: green },
-      { label: 'Education', value: 15, color: amber },
-      { label: 'Savings', value: 20, color: purple },
-      { label: 'Others', value: 10, color: red },
-    ]),
-    // Q46–50: Venn diagram — sports preference (80 students)
-    46: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
-    47: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
-    48: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
-    49: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
-    50: venn2('Sports preference — 80 students', 30, 20, 20, 10, 'Basketball', 'Tennis', 80),
-    // Q51–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+    39: curve(),
+    40: venn2('Certifications — 160 technicians', 52, 40, 44, 24, 'Air-Brake', 'Traction Bogies', 160),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
   },
   'station-master:day-5': {
-    // Q31–35: Tabular data — steel production by factory/quarter
-    31: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
-      ['F1', '20', '25', '30', '35'],
-      ['F2', '40', '35', '45', '50'],
-      ['F3', '15', '20', '25', '30'],
-      ['F4', '30', '40', '35', '45'],
+    // Q31–35: terminal earnings and footfall table
+    31: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
+      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
+      ['New Delhi', '160', '32', '38.0', '96%'],
+      ['Howrah', '130', '28', '40.0', '91%'],
+      ['Bengaluru', '110', '18', '24.0', '88%'],
+      ['Ahmedabad', '95', '22', '20.5', '85%'],
     ]),
-    32: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
-      ['F1', '20', '25', '30', '35'],
-      ['F2', '40', '35', '45', '50'],
-      ['F3', '15', '20', '25', '30'],
-      ['F4', '30', '40', '35', '45'],
+    32: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
+      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
+      ['New Delhi', '160', '32', '38.0', '96%'],
+      ['Howrah', '130', '28', '40.0', '91%'],
+      ['Bengaluru', '110', '18', '24.0', '88%'],
+      ['Ahmedabad', '95', '22', '20.5', '85%'],
     ]),
-    33: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
-      ['F1', '20', '25', '30', '35'],
-      ['F2', '40', '35', '45', '50'],
-      ['F3', '15', '20', '25', '30'],
-      ['F4', '30', '40', '35', '45'],
+    33: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
+      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
+      ['New Delhi', '160', '32', '38.0', '96%'],
+      ['Howrah', '130', '28', '40.0', '91%'],
+      ['Bengaluru', '110', '18', '24.0', '88%'],
+      ['Ahmedabad', '95', '22', '20.5', '85%'],
     ]),
-    34: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
-      ['F1', '20', '25', '30', '35'],
-      ['F2', '40', '35', '45', '50'],
-      ['F3', '15', '20', '25', '30'],
-      ['F4', '30', '40', '35', '45'],
+    34: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
+      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
+      ['New Delhi', '160', '32', '38.0', '96%'],
+      ['Howrah', '130', '28', '40.0', '91%'],
+      ['Bengaluru', '110', '18', '24.0', '88%'],
+      ['Ahmedabad', '95', '22', '20.5', '85%'],
     ]),
-    35: table('Steel production by factory (thousand tons)', ['Factory', 'Q1', 'Q2', 'Q3', 'Q4'], [
-      ['F1', '20', '25', '30', '35'],
-      ['F2', '40', '35', '45', '50'],
-      ['F3', '15', '20', '25', '30'],
-      ['F4', '30', '40', '35', '45'],
+    35: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
+      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
+      ['New Delhi', '160', '32', '38.0', '96%'],
+      ['Howrah', '130', '28', '40.0', '91%'],
+      ['Bengaluru', '110', '18', '24.0', '88%'],
+      ['Ahmedabad', '95', '22', '20.5', '85%'],
     ]),
-    // Q36–40: Bar chart — Kavach accidents avoided per month
-    36: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
-    37: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
-    38: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
-    39: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
-    40: bar('Accidents avoided by Kavach (per month)', ['Jan', 'Feb', 'Mar', 'Apr', 'May'], [12, 15, 10, 18, 25], 'accidents'),
-    // Q41–45: Pie chart — passenger distribution by class
-    41: pie('Passenger distribution by class — total 20,000', [
-      { label: 'Sleeper', value: 45, color: blue },
-      { label: 'General', value: 35, color: green },
-      { label: 'AC 3-Tier', value: 12, color: amber },
-      { label: 'AC 2-Tier', value: 6, color: purple },
-      { label: '1st AC', value: 2, color: red },
+    // Q36–38: recruitment zone pie chart (angles 108°, 81°, 72°, 54°, 45°)
+    36: pie('Applications by zone — total 1,50,000', [
+      { label: 'North', value: 30, color: blue },
+      { label: 'South', value: 22.5, color: amber },
+      { label: 'East', value: 20, color: green },
+      { label: 'West', value: 15, color: purple },
+      { label: 'Central', value: 12.5, color: red },
     ]),
-    42: pie('Passenger distribution by class — total 20,000', [
-      { label: 'Sleeper', value: 45, color: blue },
-      { label: 'General', value: 35, color: green },
-      { label: 'AC 3-Tier', value: 12, color: amber },
-      { label: 'AC 2-Tier', value: 6, color: purple },
-      { label: '1st AC', value: 2, color: red },
+    37: pie('Applications by zone — total 1,50,000', [
+      { label: 'North', value: 30, color: blue },
+      { label: 'South', value: 22.5, color: amber },
+      { label: 'East', value: 20, color: green },
+      { label: 'West', value: 15, color: purple },
+      { label: 'Central', value: 12.5, color: red },
     ]),
-    43: pie('Passenger distribution by class — total 20,000', [
-      { label: 'Sleeper', value: 45, color: blue },
-      { label: 'General', value: 35, color: green },
-      { label: 'AC 3-Tier', value: 12, color: amber },
-      { label: 'AC 2-Tier', value: 6, color: purple },
-      { label: '1st AC', value: 2, color: red },
+    38: pie('Applications by zone — total 1,50,000', [
+      { label: 'North', value: 30, color: blue },
+      { label: 'South', value: 22.5, color: amber },
+      { label: 'East', value: 20, color: green },
+      { label: 'West', value: 15, color: purple },
+      { label: 'Central', value: 12.5, color: red },
     ]),
-    44: pie('Passenger distribution by class — total 20,000', [
-      { label: 'Sleeper', value: 45, color: blue },
-      { label: 'General', value: 35, color: green },
-      { label: 'AC 3-Tier', value: 12, color: amber },
-      { label: 'AC 2-Tier', value: 6, color: purple },
-      { label: '1st AC', value: 2, color: red },
-    ]),
-    45: pie('Passenger distribution by class — total 20,000', [
-      { label: 'Sleeper', value: 45, color: blue },
-      { label: 'General', value: 35, color: green },
-      { label: 'AC 3-Tier', value: 12, color: amber },
-      { label: 'AC 2-Tier', value: 6, color: purple },
-      { label: '1st AC', value: 2, color: red },
-    ]),
-    // Q46–50: Venn diagram — Museum/Fort tourists (120 passengers)
-    46: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
-    47: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
-    48: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
-    49: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
-    50: venn2('Tourist places visited — 120 passengers', 40, 30, 20, 30, 'Museum', 'Fort', 120),
-    // Q51–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+    39: curve(),
+    40: venn2('Services used by 220 passengers', 80, 50, 55, 35, 'e-Catering', 'Station Wi-Fi', 220),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / geometry — pure text.
   },
   'station-master:day-6': {
-    // Q31–35: Freight tonnage table (thousand tonnes), 2022–2025
-    31: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
-      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
-      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
-      ['G5', '110', '130', '150', '180'],
+    // Q31–35: zone traction/solar data table
+    31: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
+      ['South Central', '240', '36', '60', '15%'],
+      ['East Coast', '210', '28', '50', '14%'],
+      ['North Central', '275', '44', '65', '16%'],
+      ['South Eastern', '225', '27', '55', '12%'],
+      ['North Western', '150', '45', '40', '18%'],
     ]),
-    32: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
-      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
-      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
-      ['G5', '110', '130', '150', '180'],
+    32: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
+      ['South Central', '240', '36', '60', '15%'],
+      ['East Coast', '210', '28', '50', '14%'],
+      ['North Central', '275', '44', '65', '16%'],
+      ['South Eastern', '225', '27', '55', '12%'],
+      ['North Western', '150', '45', '40', '18%'],
     ]),
-    33: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
-      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
-      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
-      ['G5', '110', '130', '150', '180'],
+    33: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
+      ['South Central', '240', '36', '60', '15%'],
+      ['East Coast', '210', '28', '50', '14%'],
+      ['North Central', '275', '44', '65', '16%'],
+      ['South Eastern', '225', '27', '55', '12%'],
+      ['North Western', '150', '45', '40', '18%'],
     ]),
-    34: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
-      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
-      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
-      ['G5', '110', '130', '150', '180'],
+    34: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
+      ['South Central', '240', '36', '60', '15%'],
+      ['East Coast', '210', '28', '50', '14%'],
+      ['North Central', '275', '44', '65', '16%'],
+      ['South Eastern', '225', '27', '55', '12%'],
+      ['North Western', '150', '45', '40', '18%'],
     ]),
-    35: table('Freight tonnage at goods sheds (thousand tonnes)', ['Shed', '2022', '2023', '2024', '2025'], [
-      ['G1', '150', '180', '210', '240'], ['G2', '220', '200', '240', '260'],
-      ['G3', '100', '140', '160', '144'], ['G4', '180', '210', '240', '270'],
-      ['G5', '110', '130', '150', '180'],
+    35: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
+      ['South Central', '240', '36', '60', '15%'],
+      ['East Coast', '210', '28', '50', '14%'],
+      ['North Central', '275', '44', '65', '16%'],
+      ['South Eastern', '225', '27', '55', '12%'],
+      ['North Western', '150', '45', '40', '18%'],
     ]),
-    // Q36–40: Express and Local trains at Junction Y
-    36: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
-      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
-      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
-    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
-    37: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
-      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
-      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
-    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
-    38: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
-      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
-      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
-    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
-    39: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
-      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
-      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
-    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
-    40: groupedBar('Trains Passing Through Junction Y (Monday to Friday)', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], [
-      { label: 'Express trains', values: [45, 50, 40, 60, 55], color: '#1f3b66' },
-      { label: 'Local trains', values: [30, 35, 50, 40, 35], color: '#d97706' },
-    ], 'trains', { yTicks: [0, 10, 20, 30, 40, 50, 60, 70], yLabel: 'Number of trains' }),
-    // Q41–44: Capital outlay pie chart (total ₹3,600 crore)
-    41: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
-      { label: 'Electrification', value: 35, color: '#1f3b66' },
-      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
-      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
-      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
-      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
-    ], { showSliceLabels: true }),
-    42: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
-      { label: 'Electrification', value: 35, color: '#1f3b66' },
-      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
-      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
-      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
-      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
-    ], { showSliceLabels: true }),
-    43: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
-      { label: 'Electrification', value: 35, color: '#1f3b66' },
-      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
-      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
-      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
-      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
-    ], { showSliceLabels: true }),
-    44: pie('Annual Capital Outlay of a Railway Zone (Total = ₹3,600 crore)', [
-      { label: 'Electrification', value: 35, color: '#1f3b66' },
-      { label: 'Station Redevelopment', value: 25, color: '#d97706' },
-      { label: 'Safety & Kavach', value: 20, color: '#15803d' },
-      { label: 'Bridge Repairs', value: 12, color: '#b91c1c' },
-      { label: 'Passenger Amenities', value: 8, color: '#64748b' },
-    ], { showSliceLabels: true }),
-    // Q45–48: Freight loading efficiency line graph (two divisions)
-    45: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
-      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
-      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
-    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
-    46: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
-      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
-      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
-    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
-    47: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
-      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
-      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
-    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
-    48: multiLine('Freight Loading Efficiency (%) in Two Divisions (2021–2025)', ['2021', '2022', '2023', '2024', '2025'], [
-      { label: 'North', values: [72, 78, 82, 80, 88], color: '#1f3b66' },
-      { label: 'South', values: [68, 75, 79, 85, 81], color: '#f59e0b' },
-    ], '%', { min: 65, max: 95, yTicks: [95, 90, 85, 80, 75, 70, 65], xLabel: 'Year', yLabel: 'Efficiency (%)' }),
-    // Q49–51: Scatter plot of distance (km) vs travel time (h), A–H
-    49: scatter('Distance and Travel Time to Eight Terminals (A to H)', [[80 / 640, 1 / 10], [160 / 640, 2 / 10], [240 / 640, 4 / 10], [320 / 640, 4 / 10], [400 / 640, 5 / 10], [480 / 640, 8 / 10], [560 / 640, 7 / 10], [640 / 640, 8 / 10]], null, {
-      pointLabels: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-      xTicks: ['0', '80', '160', '240', '320', '400', '480', '560', '640'],
-      yTicks: ['0', '2', '4', '6', '8', '10'],
-      xLabel: 'Distance from origin station (km)',
-      yLabel: 'Travel time (hours)',
-    }),
-    50: scatter('Distance and Travel Time to Eight Terminals (A to H)', [[80 / 640, 1 / 10], [160 / 640, 2 / 10], [240 / 640, 4 / 10], [320 / 640, 4 / 10], [400 / 640, 5 / 10], [480 / 640, 8 / 10], [560 / 640, 7 / 10], [640 / 640, 8 / 10]], null, {
-      pointLabels: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-      xTicks: ['0', '80', '160', '240', '320', '400', '480', '560', '640'],
-      yTicks: ['0', '2', '4', '6', '8', '10'],
-      xLabel: 'Distance from origin station (km)',
-      yLabel: 'Travel time (hours)',
-    }),
-    51: scatter('Distance and Travel Time to Eight Terminals (A to H)', [[80 / 640, 1 / 10], [160 / 640, 2 / 10], [240 / 640, 4 / 10], [320 / 640, 4 / 10], [400 / 640, 5 / 10], [480 / 640, 8 / 10], [560 / 640, 7 / 10], [640 / 640, 8 / 10]], null, {
-      pointLabels: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-      xTicks: ['0', '80', '160', '240', '320', '400', '480', '560', '640'],
-      yTicks: ['0', '2', '4', '6', '8', '10'],
-      xLabel: 'Distance from origin station (km)',
-      yLabel: 'Travel time (hours)',
-    }),
-    // Q52–54: Three-set Venn diagram — commute modes (150 staff)
-    52: venn3('Commute Modes of 150 Railway Staff', {
-      labels: { a: 'Bus (B)', b: 'Metro (M)', c: 'Bicycle (C)' },
-      values: { aOnly: 28, bOnly: 22, cOnly: 18, abOnly: 14, acOnly: 10, bcOnly: 12, all: 8, none: 38 },
-    }),
-    53: venn3('Commute Modes of 150 Railway Staff', {
-      labels: { a: 'Bus (B)', b: 'Metro (M)', c: 'Bicycle (C)' },
-      values: { aOnly: 28, bOnly: 22, cOnly: 18, abOnly: 14, acOnly: 10, bcOnly: 12, all: 8, none: 38 },
-    }),
-    54: venn3('Commute Modes of 150 Railway Staff', {
-      labels: { a: 'Bus (B)', b: 'Metro (M)', c: 'Bicycle (C)' },
-      values: { aOnly: 28, bOnly: 22, cOnly: 18, abOnly: 14, acOnly: 10, bcOnly: 12, all: 8, none: 38 },
-    }),
-    // Q55–60: Data Sufficiency & Data Arrangement — pure text, no diagram.
+    // Q36–38: coach class pie chart
+    36: pie('Coaches inspected — 1,200 monthly', [
+      { label: 'Sleeper (SL)', value: 35, color: blue },
+      { label: 'General (GS)', value: 25, color: amber },
+      { label: 'AC 3-Tier', value: 20, color: green },
+      { label: 'AC 2-Tier', value: 12, color: purple },
+      { label: 'Executive Chair Car', value: 8, color: red },
+    ]),
+    37: pie('Coaches inspected — 1,200 monthly', [
+      { label: 'Sleeper (SL)', value: 35, color: blue },
+      { label: 'General (GS)', value: 25, color: amber },
+      { label: 'AC 3-Tier', value: 20, color: green },
+      { label: 'AC 2-Tier', value: 12, color: purple },
+      { label: 'Executive Chair Car', value: 8, color: red },
+    ]),
+    38: pie('Coaches inspected — 1,200 monthly', [
+      { label: 'Sleeper (SL)', value: 35, color: blue },
+      { label: 'General (GS)', value: 25, color: amber },
+      { label: 'AC 3-Tier', value: 20, color: green },
+      { label: 'AC 2-Tier', value: 12, color: purple },
+      { label: 'Executive Chair Car', value: 8, color: red },
+    ]),
+    39: curve(),
+    40: venn2('Station facilities — 200 stations', 68, 60, 52, 20, 'Tactile paving', 'Wheelchair ramps', 200),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / geometry — pure text.
+  },
+  'station-master:day-7': {
+    // Q31–35: commodity freight table
+    31: table('Freight by commodity group — October 2025', ['Commodity', 'Tonnage (Lakh T)', 'Revenue (₹ Cr)', 'Lead (km)', 'Wagons (k)'], [
+      ['Coal & Coke', '640', '6,720', '520', '98'],
+      ['Iron Ore', '160', '1,440', '410', '24.5'],
+      ['Cement & Clinker', '125', '1,375', '580', '19'],
+      ['Food Grains', '75', '975', '1,150', '12.5'],
+      ['Containerized', '100', '1,190', '890', '16'],
+    ]),
+    32: table('Freight by commodity group — October 2025', ['Commodity', 'Tonnage (Lakh T)', 'Revenue (₹ Cr)', 'Lead (km)', 'Wagons (k)'], [
+      ['Coal & Coke', '640', '6,720', '520', '98'],
+      ['Iron Ore', '160', '1,440', '410', '24.5'],
+      ['Cement & Clinker', '125', '1,375', '580', '19'],
+      ['Food Grains', '75', '975', '1,150', '12.5'],
+      ['Containerized', '100', '1,190', '890', '16'],
+    ]),
+    33: table('Freight by commodity group — October 2025', ['Commodity', 'Tonnage (Lakh T)', 'Revenue (₹ Cr)', 'Lead (km)', 'Wagons (k)'], [
+      ['Coal & Coke', '640', '6,720', '520', '98'],
+      ['Iron Ore', '160', '1,440', '410', '24.5'],
+      ['Cement & Clinker', '125', '1,375', '580', '19'],
+      ['Food Grains', '75', '975', '1,150', '12.5'],
+      ['Containerized', '100', '1,190', '890', '16'],
+    ]),
+    34: table('Freight by commodity group — October 2025', ['Commodity', 'Tonnage (Lakh T)', 'Revenue (₹ Cr)', 'Lead (km)', 'Wagons (k)'], [
+      ['Coal & Coke', '640', '6,720', '520', '98'],
+      ['Iron Ore', '160', '1,440', '410', '24.5'],
+      ['Cement & Clinker', '125', '1,375', '580', '19'],
+      ['Food Grains', '75', '975', '1,150', '12.5'],
+      ['Containerized', '100', '1,190', '890', '16'],
+    ]),
+    35: table('Freight by commodity group — October 2025', ['Commodity', 'Tonnage (Lakh T)', 'Revenue (₹ Cr)', 'Lead (km)', 'Wagons (k)'], [
+      ['Coal & Coke', '640', '6,720', '520', '98'],
+      ['Iron Ore', '160', '1,440', '410', '24.5'],
+      ['Cement & Clinker', '125', '1,375', '580', '19'],
+      ['Food Grains', '75', '975', '1,150', '12.5'],
+      ['Containerized', '100', '1,190', '890', '16'],
+    ]),
+    // Q36–38: pension/welfare pie chart (144°, 72°, 63°, 45°, 36°)
+    36: pie('Pension and welfare fund — ₹2,400 Crore', [
+      { label: 'Superannuation Pension', value: 40, color: blue },
+      { label: 'Family Pension', value: 20, color: amber },
+      { label: 'Medical & Hospital', value: 17.5, color: green },
+      { label: 'Staff Quarters', value: 12.5, color: purple },
+      { label: 'Education & Welfare', value: 10, color: red },
+    ]),
+    37: pie('Pension and welfare fund — ₹2,400 Crore', [
+      { label: 'Superannuation Pension', value: 40, color: blue },
+      { label: 'Family Pension', value: 20, color: amber },
+      { label: 'Medical & Hospital', value: 17.5, color: green },
+      { label: 'Staff Quarters', value: 12.5, color: purple },
+      { label: 'Education & Welfare', value: 10, color: red },
+    ]),
+    38: pie('Pension and welfare fund — ₹2,400 Crore', [
+      { label: 'Superannuation Pension', value: 40, color: blue },
+      { label: 'Family Pension', value: 20, color: amber },
+      { label: 'Medical & Hospital', value: 17.5, color: green },
+      { label: 'Staff Quarters', value: 12.5, color: purple },
+      { label: 'Education & Welfare', value: 10, color: red },
+    ]),
+    39: curve(),
+    40: venn2('Training modules — 150 probationers', 60, 45, 40, 15, 'Operating Rules', 'Commercial & Coaching', 150),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / geometry — pure text.
+  },
+  'station-master:day-8': {
+    // Q31–35: zone revenue table
+    31: table('Passenger bookings and revenue by zone', ['Zone', 'Passengers (Lakh)', 'Reserved (₹ Cr)', 'Unreserved (₹ Cr)', 'Online %'], [
+      ['Central', '145', '340', '110', '82%'],
+      ['Western', '160', '380', '120', '85%'],
+      ['Northern', '110', '420', '90', '78%'],
+      ['Southern', '95', '310', '75', '88%'],
+      ['Eastern', '130', '250', '105', '74%'],
+    ]),
+    32: table('Passenger bookings and revenue by zone', ['Zone', 'Passengers (Lakh)', 'Reserved (₹ Cr)', 'Unreserved (₹ Cr)', 'Online %'], [
+      ['Central', '145', '340', '110', '82%'],
+      ['Western', '160', '380', '120', '85%'],
+      ['Northern', '110', '420', '90', '78%'],
+      ['Southern', '95', '310', '75', '88%'],
+      ['Eastern', '130', '250', '105', '74%'],
+    ]),
+    33: table('Passenger bookings and revenue by zone', ['Zone', 'Passengers (Lakh)', 'Reserved (₹ Cr)', 'Unreserved (₹ Cr)', 'Online %'], [
+      ['Central', '145', '340', '110', '82%'],
+      ['Western', '160', '380', '120', '85%'],
+      ['Northern', '110', '420', '90', '78%'],
+      ['Southern', '95', '310', '75', '88%'],
+      ['Eastern', '130', '250', '105', '74%'],
+    ]),
+    34: table('Passenger bookings and revenue by zone', ['Zone', 'Passengers (Lakh)', 'Reserved (₹ Cr)', 'Unreserved (₹ Cr)', 'Online %'], [
+      ['Central', '145', '340', '110', '82%'],
+      ['Western', '160', '380', '120', '85%'],
+      ['Northern', '110', '420', '90', '78%'],
+      ['Southern', '95', '310', '75', '88%'],
+      ['Eastern', '130', '250', '105', '74%'],
+    ]),
+    35: table('Passenger bookings and revenue by zone', ['Zone', 'Passengers (Lakh)', 'Reserved (₹ Cr)', 'Unreserved (₹ Cr)', 'Online %'], [
+      ['Central', '145', '340', '110', '82%'],
+      ['Western', '160', '380', '120', '85%'],
+      ['Northern', '110', '420', '90', '78%'],
+      ['Southern', '95', '310', '75', '88%'],
+      ['Eastern', '130', '250', '105', '74%'],
+    ]),
+    // Q36–38: signalling budget pie chart
+    36: pie('Signalling project budget — ₹900 Crore', [
+      { label: 'Electronic Interlocking', value: 34, color: blue },
+      { label: 'Automatic Block', value: 26, color: amber },
+      { label: 'Optical Fibre', value: 18, color: green },
+      { label: 'Kavach ATP', value: 14, color: purple },
+      { label: 'Power Supply', value: 8, color: red },
+    ]),
+    37: pie('Signalling project budget — ₹900 Crore', [
+      { label: 'Electronic Interlocking', value: 34, color: blue },
+      { label: 'Automatic Block', value: 26, color: amber },
+      { label: 'Optical Fibre', value: 18, color: green },
+      { label: 'Kavach ATP', value: 14, color: purple },
+      { label: 'Power Supply', value: 8, color: red },
+    ]),
+    38: pie('Signalling project budget — ₹900 Crore', [
+      { label: 'Electronic Interlocking', value: 34, color: blue },
+      { label: 'Automatic Block', value: 26, color: amber },
+      { label: 'Optical Fibre', value: 18, color: green },
+      { label: 'Kavach ATP', value: 14, color: purple },
+      { label: 'Power Supply', value: 8, color: red },
+    ]),
+    39: curve(),
+    40: venn2('Safety tests — 240 loco pilots', 85, 65, 70, 20, 'Simulator Emergency', 'Signal Sighting', 240),
+    // Q41–45: coach overhaul caselet
+    41: table('Coach overhaul caselet — 400 coaches', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    42: table('Coach overhaul caselet — 400 coaches', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    43: table('Coach overhaul caselet — 400 coaches', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    44: table('Coach overhaul caselet — 400 coaches', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    45: table('Coach overhaul caselet — 400 coaches', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    // Q46–Q60: Data Sufficiency / Data Arrangement — pure text.
+  },
+  'station-master:day-9': {
+    // Q31–35: division freight table
+    31: table('Freight wagon loading by division', ['Division', 'Wagons (k)', 'Load/wagon (t)', 'Detention (h)', 'Empty return'], [
+      ['Asansol', '45', '64', '6.5', '38%'],
+      ['Nagpur', '50', '62', '7.2', '32%'],
+      ['Raipur', '60', '65', '5.8', '40%'],
+      ['Waltair', '55', '60', '6.0', '42%'],
+      ['Jhansi', '40', '58', '8.0', '28%'],
+    ]),
+    32: table('Freight wagon loading by division', ['Division', 'Wagons (k)', 'Load/wagon (t)', 'Detention (h)', 'Empty return'], [
+      ['Asansol', '45', '64', '6.5', '38%'],
+      ['Nagpur', '50', '62', '7.2', '32%'],
+      ['Raipur', '60', '65', '5.8', '40%'],
+      ['Waltair', '55', '60', '6.0', '42%'],
+      ['Jhansi', '40', '58', '8.0', '28%'],
+    ]),
+    33: table('Freight wagon loading by division', ['Division', 'Wagons (k)', 'Load/wagon (t)', 'Detention (h)', 'Empty return'], [
+      ['Asansol', '45', '64', '6.5', '38%'],
+      ['Nagpur', '50', '62', '7.2', '32%'],
+      ['Raipur', '60', '65', '5.8', '40%'],
+      ['Waltair', '55', '60', '6.0', '42%'],
+      ['Jhansi', '40', '58', '8.0', '28%'],
+    ]),
+    34: table('Freight wagon loading by division', ['Division', 'Wagons (k)', 'Load/wagon (t)', 'Detention (h)', 'Empty return'], [
+      ['Asansol', '45', '64', '6.5', '38%'],
+      ['Nagpur', '50', '62', '7.2', '32%'],
+      ['Raipur', '60', '65', '5.8', '40%'],
+      ['Waltair', '55', '60', '6.0', '42%'],
+      ['Jhansi', '40', '58', '8.0', '28%'],
+    ]),
+    35: table('Freight wagon loading by division', ['Division', 'Wagons (k)', 'Load/wagon (t)', 'Detention (h)', 'Empty return'], [
+      ['Asansol', '45', '64', '6.5', '38%'],
+      ['Nagpur', '50', '62', '7.2', '32%'],
+      ['Raipur', '60', '65', '5.8', '40%'],
+      ['Waltair', '55', '60', '6.0', '42%'],
+      ['Jhansi', '40', '58', '8.0', '28%'],
+    ]),
+    // Q36–38: fare-slab pie chart
+    36: pie('Daily passenger trips — 6,00,000', [
+      { label: 'Slab I (₹10)', value: 30, color: blue },
+      { label: 'Slab II (₹20)', value: 25, color: amber },
+      { label: 'Slab III (₹30)', value: 20, color: green },
+      { label: 'Slab IV (₹40)', value: 15, color: purple },
+      { label: 'Slab V (₹50)', value: 10, color: red },
+    ]),
+    37: pie('Daily passenger trips — 6,00,000', [
+      { label: 'Slab I (₹10)', value: 30, color: blue },
+      { label: 'Slab II (₹20)', value: 25, color: amber },
+      { label: 'Slab III (₹30)', value: 20, color: green },
+      { label: 'Slab IV (₹40)', value: 15, color: purple },
+      { label: 'Slab V (₹50)', value: 10, color: red },
+    ]),
+    38: pie('Daily passenger trips — 6,00,000', [
+      { label: 'Slab I (₹10)', value: 30, color: blue },
+      { label: 'Slab II (₹20)', value: 25, color: amber },
+      { label: 'Slab III (₹30)', value: 20, color: green },
+      { label: 'Slab IV (₹40)', value: 15, color: purple },
+      { label: 'Slab V (₹50)', value: 10, color: red },
+    ]),
+    39: curve(),
+    40: venn2('Sports meet participation — 180 athletes', 66, 42, 50, 22, 'Track events', 'Field events', 180),
+    // Q41–Q60: Data Sufficiency / Data Arrangement / geometry — pure text.
   },
 }
 
