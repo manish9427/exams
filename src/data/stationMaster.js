@@ -5,6 +5,57 @@
 // Medium: English, Hindi and 13 regional languages (always paired with English);
 // English Reading Comprehension passages and questions are in English only.
 
+// Official CEN 08/2026 section-wise pattern (three broad sections, 60/20/20).
+// SECTIONS below is the internal four-part practice navigation (30/30/20/20).
+export const OFFICIAL_SYLLABUS_SECTIONS = [
+  {
+    id: 'official-section-1',
+    name: 'Basic Science, Mathematical and Analytical Capability',
+    short: 'Section 1',
+    count: 60,
+    topics: [
+      'Basic Science & Mathematics (30 marks)',
+      'Data Analysis & Interpretation (30 marks)',
+      'Number System, Ratio & Proportion, Averages, Percentages',
+      'Profit, Loss & Discounts; Time, Speed, Distance, Power & Work',
+      'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF',
+      'Geometry, Trigonometry, Area & Volumes',
+      'Probability & Statistics (basic level)',
+      'Units, Measurements, Mass, Weight & Density',
+      'Work, Power, Energy, Kinetic Energy, Friction',
+      'Speed, Velocity, Relative Velocity, Heat & Temperature',
+      'Basic Electricity, Levers & Simple Machines',
+      'Multi-source data: text, tables, charts, graphs, scatter plots & pie charts',
+      'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
+    ],
+  },
+  {
+    id: 'official-section-2',
+    name: 'Logical Capability',
+    short: 'Section 2',
+    count: 20,
+    topics: [
+      'Logical Reasoning: Binary Logic, Syllogism, Clocks & Calendars',
+      'Assumptions, Blood Relations, Family Tree',
+      'Solving logic-based puzzles',
+      'Reading Comprehension (English only): History, Society, Literature, Science, Environment, Abstract, Mythology, Technology & Culture',
+      'Main idea, Supporting idea, Application, Logical Structure & Style',
+    ],
+  },
+  {
+    id: 'official-section-3',
+    name: 'Mental Reasoning',
+    short: 'Section 3',
+    count: 20,
+    topics: [
+      'Analogy',
+      'Series Completion',
+      'Coding-Decoding',
+      'Ranking & Arrangements',
+    ],
+  },
+]
+
 export const SECTIONS = [
   {
     id: 'scienceMath',

@@ -93,7 +93,17 @@ export const VISUALS = {
       labels: { a: 'Suburban', b: 'Metro', c: 'Feeder Bus' },
       values: { aOnly: 80, bOnly: 45, cOnly: 20, abOnly: 30, acOnly: 15, bcOnly: 20, all: 15, none: 25 },
     }),
-    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
+    // Q41–43: recruitment stream caselet
+    41: table('Technical stream screening — 600 candidates', ['Stream', 'Candidates', 'Above 75 marks'], [
+      ['Electrical', '270', '40%'], ['Mechanical', '180', '50%'], ['Civil', '150', '20%'],
+    ]),
+    42: table('Technical stream screening — 600 candidates', ['Stream', 'Candidates', 'Above 75 marks'], [
+      ['Electrical', '270', '40%'], ['Mechanical', '180', '50%'], ['Civil', '150', '20%'],
+    ]),
+    43: table('Technical stream screening — 600 candidates', ['Stream', 'Candidates', 'Above 75 marks'], [
+      ['Electrical', '270', '40%'], ['Mechanical', '180', '50%'], ['Civil', '150', '20%'],
+    ]),
+    // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-2': {
     // Q31–35: freight loading by division table

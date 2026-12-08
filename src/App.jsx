@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EXAMS, DEFAULT_EXAM_ID, DEFAULT_DAY_ID, getExam } from './data/exams.js'
+import { OFFICIAL_SYLLABUS_SECTIONS } from './data/stationMaster.js'
 import {
   formatQuestionRanges,
   getQuestionsForTopic,
@@ -57,6 +58,7 @@ const DI_DIRECTIONS = {
   'station-master:day-1': [
     { from: 31, to: 35, text: 'The table shows quarterly passenger ticket revenue (in ₹ Crore) and operational punctuality (%) across five Railway Zones during FY 2025–26.' },
     { from: 36, to: 40, text: 'A freight terminal dispatches 2,400 container wagons per month across five commodity categories; the pie chart shows their central angles.' },
+    { from: 41, to: 43, text: 'A recruitment division screened 600 candidates across Electrical, Mechanical and Civil streams; a caselet and table summarise counts and benchmark scores.' },
   ],
 }
 
@@ -219,7 +221,6 @@ export default function App() {
   const [resumeSession, setResumeSession] = useState(savedSession || null)
   const [showProgress, setShowProgress] = useState(false)
   const [replay, setReplay] = useState(null)
-  const [showTricksModal, setShowTricksModal] = useState(false)
   const [liveStats, setLiveStats] = useState({
     answered: savedSession?.answered || 0,
     total: exam.questions.length,
@@ -395,14 +396,6 @@ export default function App() {
             }))}
           />
         )}
-        <button
-          type="button"
-          className="navbar-tricks-btn"
-          onClick={() => setShowTricksModal(true)}
-          title="Tricks & Formulas"
-        >
-          📐 Tricks
-        </button>
         <div className="navbar-right">
           <span className="navbar-count" title="Questions answered in this test">
             <b>{liveStats.answered}</b> / {liveStats.total} answered
@@ -452,9 +445,6 @@ export default function App() {
           onOpenAttempt={openAttempt}
           onClose={() => setShowProgress(false)}
         />
-      )}
-      {showTricksModal && (
-        <TricksModal exam={exam} onClose={() => setShowTricksModal(false)} />
       )}
     </div>
   )
@@ -687,14 +677,12 @@ function InstructionsScreen({
           </h2>
           <p className="pattern-note">{exam.patternNote}</p>
           <div className="syllabus-grid">
-            {exam.sections.map((s, i) => (
+            {OFFICIAL_SYLLABUS_SECTIONS.map((s, i) => (
               <div className="syllabus-card" key={s.id}>
                 <div className="syllabus-card-head">
                   <span className="pattern-index">{i + 1}</span>
                   <strong>{s.name}</strong>
-                  <span className="pattern-count">
-                    {questionsInSection(s.id, exam.questions).length} Q
-                  </span>
+                  <span className="pattern-count">{s.count} Q</span>
                 </div>
                 <div className="topic-chips">
                   {s.topics.map((topic) => (
@@ -704,127 +692,6 @@ function InstructionsScreen({
               </div>
             ))}
           </div>
-        </section>
-
-        <section className="section-card coverage-card">
-          <h2>
-            Questions Covered in This Paper
-            <span className="target-tag">{exam.questions.length} Questions Mapped</span>
-          </h2>
-          <p className="pattern-note">
-            Exact question numbers from the RRB Station Master {exam.activeDay?.label} paper
-            mapped to their actual count. Click any topic or question pill to inspect or
-            jump to practice.
-          </p>
-
-          <div className="coverage-view-tabs">
-            <button
-              type="button"
-              className={coverageView === 'grouped' ? 'active' : ''}
-              onClick={() => setCoverageView('grouped')}
-            >
-              Grouped by CBT Section
-            </button>
-            <button
-              type="button"
-              className={coverageView === 'flat' ? 'active' : ''}
-              onClick={() => setCoverageView('flat')}
-            >
-              Flat Topic Grid
-            </button>
-          </div>
-
-          <div className="coverage-filters">
-            <button
-              type="button"
-              className={`coverage-filter ${sectionFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setSectionFilter('all')}
-            >
-              All Sections ({exam.questions.length})
-            </button>
-            {sectionCounts.map((section, index) => (
-              <button
-                type="button"
-                key={section.id}
-                className={`coverage-filter ${sectionFilter === section.id ? 'active' : ''}`}
-                onClick={() => setSectionFilter(section.id)}
-              >
-                Sec {index + 1}: {index === 0 ? 'Math, Science & Data' : section.name} ({section.count})
-              </button>
-            ))}
-            <input
-              className="coverage-search"
-              type="search"
-              placeholder="Search topic or Q# (e.g. Q54)"
-              value={coverageSearch}
-              onChange={(e) => setCoverageSearch(e.target.value)}
-              aria-label="Search topic or question number"
-            />
-          </div>
-
-          {visibleGroups.length === 0 && (
-            <p className="pattern-note">No topics match this filter.</p>
-          )}
-
-          {coverageView === 'grouped'
-            ? exam.sections.map((section, index) => {
-                const sectionGroups = visibleGroups.filter((g) => g.section === section.id)
-                if (!sectionGroups.length) return null
-                const shown = sectionGroups.reduce((sum, g) => sum + g.count, 0)
-                return (
-                  <div className="coverage-section" key={section.id}>
-                    <div className="coverage-section-head">
-                      <h3>
-                        <span className="section-dot" /> Sec {index + 1}: {section.name}
-                      </h3>
-                      <span>{shown} questions shown</span>
-                    </div>
-                    <div className="coverage-grid">
-                      {sectionGroups.map((group) => (
-                        <TopicCard key={`${group.section}-${group.name}`} group={group} />
-                      ))}
-                    </div>
-                  </div>
-                )
-              })
-            : (
-              <div className="coverage-flat-list">
-                <div className="coverage-flat-head">
-                  <span>Topic</span>
-                  <span>Section</span>
-                  <span>Count</span>
-                  <span>Question numbers</span>
-                </div>
-                {visibleGroups.map((group) => {
-                  const sectionIndex = exam.sections.findIndex((s) => s.id === group.section)
-                  return (
-                    <div className="coverage-flat-row" key={`${group.section}-${group.name}`}>
-                      <button
-                        type="button"
-                        className="coverage-flat-topic"
-                        onClick={() => handleTopicStart(group.name, group.section)}
-                      >
-                        {group.name}
-                      </button>
-                      <span className="coverage-flat-section">Sec {sectionIndex + 1}</span>
-                      <span className="coverage-flat-count">{group.count}</span>
-                      <div className="coverage-flat-pills">
-                        {formatQuestionRanges(group.numbers).map((range) => (
-                          <button
-                            type="button"
-                            key={range}
-                            className="coverage-pill"
-                            onClick={() => handleJump(group.ids[group.numbers.indexOf(Number(range.match(/\d+/)[0]))])}
-                          >
-                            {range}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
         </section>
 
         <section className="section-card">
