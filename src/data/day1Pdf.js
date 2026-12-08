@@ -121,3 +121,81 @@ export const QUESTIONS = [
   Q(99, 'mental', 'Months Jan, Feb, Apr, May, Jun, Sep, Dec. D = June; only S younger than B; C elder than T but younger than A; U = February. How many between B and A?', ['Two', 'One', 'Three', 'Four'], 3, 'A consistent ordering gives four people between B and A.'),
   Q(100, 'mental', 'Seven exams Mon–Sun. Five between V and T; two between R and T; Q immediately after R; S immediately before P but after T. How many between P and U?', ['One', 'Two', 'Three', 'Four'], 1, 'A consistent ordering gives two people between P and U.'),
 ]
+
+const DAY1_FORMULAS = {
+  1: 'Pressure = ρ × g × h',
+  2: 'Relative density = density of material ÷ density of water',
+  3: 'ΔKE = ½m(v₂² − v₁²)',
+  4: 'Limiting static friction = μ × m × g',
+  5: 'Relative speed (opposite) = (v₁ + v₂) × 5/18 m/s',
+  6: 'Celsius and Fahrenheit coincide at −40°',
+  7: 'Two equal halves in parallel: R_eq = R/2',
+  8: 'Moments: Effort × effort arm = Load × load arm',
+  9: 'Convert recurring decimals, then solve the linear equation',
+  10: 'Required number = LCM × largest valid multiplier + remainder',
+  11: 'Match prime-power exponents from the given LCMs',
+  12: 'Equal fractional parts → ratio 2 : 4 : 8',
+  13: 'Weighted average = Σ(amount × members) ÷ total members',
+  14: 'Valid votes = polled × (1 − invalid%); majority = (winner% − loser%) × valid votes',
+  15: 'Saving % = (travel + price difference) ÷ price at P × 100',
+  16: 'False balance: claimed SP = (1 + gain%) × true weight value',
+  17: 'Successive discounts: SP = MP × (1−d₁) × (1−d₂)',
+  18: 'Equal amounts: earlier years’ principal = 1.1 × later years’ principal',
+  19: 'Meetings per common period = sum of laps completed in opposite directions',
+  20: 'Speed ratio from lead: faster/slower = race length ÷ (race length − lead)',
+  21: 'Work rates: fraction done = hours × (1/time); alternate machines',
+  22: 'Binomial expansion: (a + b)³ = a³ + 3a²b + 3ab² + b³',
+  23: 'Infinite solutions → coefficients in the same ratio',
+  24: 'AP: d = (Tₙ − Tₘ)/(n − m); Sₙ = n/2[2a + (n−1)d]',
+  25: 'Tangent length = √(d² − r²); equal tangents with 60° vertex form an equilateral triangle',
+  26: 'Height = string × sin(angle); string = height ÷ sin(angle)',
+  27: 'Number of cylinders = base grid × layers; total surface = 2πr(r + h)',
+  28: 'Probability = favourable combinations ÷ total combinations',
+  29: 'Mean deviation = Σ|x − mean| ÷ n',
+  30: 'Empirical rule: Mode − Median = 2(Median − Mean)',
+}
+
+// Build numbered, titled solution steps with centered working for every Day 1 question.
+for (const question of QUESTIONS) {
+  const text = question.explanation || ''
+  const answer = question.options[question.answer]
+  question.steps = [
+    {
+      title: 'Identify the rule',
+      text: 'Write the formula or principle that connects the given quantities.',
+      math: `${DAY1_FORMULAS[question.id] || text.split(/,\s+(?=[A-Za-z])/)[0].replace(/\.$/, '')}.`,
+    },
+    {
+      title: 'Substitute the values',
+      text: 'Put the given numbers into the rule.',
+      math: text.replace(/\.$/, ''),
+    },
+    {
+      title: 'Calculate the result',
+      text: 'Simplify the working to obtain the answer.',
+      math: `${answer}`,
+    },
+  ]
+}
+
+// Hand-authored solution for the crowbar question to match the reference format.
+const day1Q8 = QUESTIONS.find((question) => question.id === 8)
+if (day1Q8) {
+  day1Q8.steps = [
+    {
+      title: 'Find the effort arm',
+      text: 'Since the load is 0.4 m from the fulcrum, the remaining length of the crowbar acts as the effort arm.',
+      math: 'Effort arm = 2.4 m − 0.4 m = 2.0 m',
+    },
+    {
+      title: 'Apply the principle of moments',
+      text: 'To balance the lever, the effort multiplied by the effort arm equals the load multiplied by the load arm.',
+      math: 'Effort × 2.0 m = 900 N × 0.4 m',
+    },
+    {
+      title: 'Solve for the effort',
+      text: 'Divide the turning effect by the effort arm.',
+      math: 'Effort = 360 N·m / 2.0 m = 180 N',
+    },
+  ]
+}

@@ -74,6 +74,16 @@ function questionTextWithoutDirections(text) {
     .replace(/^(Data Sufficiency|Data Arrangement):\s*/, '')
 }
 
+function explanationLines(text) {
+  if (!text) return []
+  return text
+    .split(/\n+/)
+    .flatMap((line) => line.split(/,\s*/))
+    .flatMap((line) => line.split(/(?<=\.)\s+(?=[A-Z])/))
+    .map((line) => line.trim())
+    .filter(Boolean)
+}
+
 function formatTime(totalSeconds) {
   const pad = (n) => String(n).padStart(2, '0')
   const h = Math.floor(totalSeconds / 3600)
@@ -1168,7 +1178,36 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
               <div className="solution-body" id="solution-body" role="region" aria-label="Explanation">
                 <div className="solution-inner">
                   <div className="solution-content">
-                    <p className="solution-explanation">{currentQuestion.explanation || 'No explanation available.'}</p>
+                    <div className="explanation-label">Calculation</div>
+                    {currentQuestion.steps ? (
+                      currentQuestion.steps.map((step, index) => (
+                        <div className="solution-step" key={index}>
+                          <span className="step-number">{index + 1}</span>
+                          <div className="step-body">
+                            {typeof step === 'string' ? (
+                              <p className="step-text">{step}</p>
+                            ) : (
+                              <>
+                                {step.title && <p className="step-heading">{step.title}:</p>}
+                                {step.text && <p className="step-text">{step.text}</p>}
+                                {step.math && <p className="step-math">{step.math}</p>}
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      ))
+                    ) : explanationLines(currentQuestion.explanation).length === 0 ? (
+                      <p className="solution-explanation">No explanation available.</p>
+                    ) : (
+                      explanationLines(currentQuestion.explanation).map((line, index) => (
+                        <p
+                          key={index}
+                          className={`solution-explanation ${/=/.test(line) ? 'explanation-math' : ''}`}
+                        >
+                          {line}
+                        </p>
+                      ))
+                    )}
                   </div>
                 </div>
               </div>
