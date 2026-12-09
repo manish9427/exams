@@ -54,6 +54,7 @@ const DI_DIRECTIONS = {
   'station-master:day-2': [
     { from: 31, to: 35, text: 'The table shows monthly freight loading (in Million Tonnes) and average wagon turnaround time (in Days) across five Railway Divisions during Q1 (April–June).' },
     { from: 36, to: 40, text: 'A railway division allocates an annual capital expenditure budget of ₹1,800 Crore across five heads; the pie chart shows their percentage shares.' },
+    { from: 41, to: 43, text: 'A zonal workshop audited 500 locomotives across three maintenance sheds; a caselet and table summarise counts and line-failure rates.' },
   ],
   'station-master:day-1': [
     { from: 31, to: 35, text: 'The table shows quarterly passenger ticket revenue (in ₹ Crore) and operational punctuality (%) across five Railway Zones during FY 2025–26.' },

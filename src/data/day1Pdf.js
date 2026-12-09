@@ -1,3 +1,5 @@
+import { DAY1_SOLUTIONS } from './day1Solutions.js'
+
 // RRB Station Master — Day 1 Practice Paper (SM-CBT-DAY-01).
 // 100 questions, 30/30/20/20 internal split. Answers derived from the paper (no key supplied).
 
@@ -116,7 +118,7 @@ export const QUESTIONS = [
   Q(94, 'mental', 'Numbers: 715, 438, 961, 127, 821. Add the third digit of the highest to the second digit of the lowest.', ['10', '9', '6', '3'], 3, 'Highest 961 → 1; lowest 127 → 2; sum = 3.'),
   Q(95, 'mental', 'Birth months Jan, Mar, May, Jun, Jul, Sep, Dec. Two elder than M; two between L and M; only U elder than O; V elder than N but younger than T. How many between T and U?', ['One', 'Three', 'Four', 'Two'], 1, 'A consistent ordering gives three people between T and U.'),
   Q(96, 'mental', 'A row facing north: E at extreme left; seven between E and F; A third right of F; four between C and B; C midway between E and F; four between B and D; D at an extreme end. Total people?', ['8', '12', '15', '10'], 2, 'The arrangement requires 15 people.'),
-  Q(97, 'mental', 'Six candidates. Only two scored more than Y; only S scored less than P; T > Q but T < Z. How many scored more than T?', ['Two', 'Three', 'One', 'Four'], 1, 'Two candidates (Z and one other) scored more than T.'),
+  Q(97, 'mental', 'Six candidates. Only two scored more than Y; only S scored less than P; T > Q but T < Z. How many scored more than T?', ['Two', 'Three', 'One', 'Four'], 2, 'Only Z scored more than T, so exactly one candidate is above T.'),
   Q(98, 'mental', 'Six candidates. Only two less than B; C immediately more than M; two between M and O; A > N; no one less than O. How many more than N?', ['Three', 'Two', 'One', 'Four'], 3, 'Order A > C > M > B > N > O, so four scored more than N.'),
   Q(99, 'mental', 'Months Jan, Feb, Apr, May, Jun, Sep, Dec. D = June; only S younger than B; C elder than T but younger than A; U = February. How many between B and A?', ['Two', 'One', 'Three', 'Four'], 3, 'A consistent ordering gives four people between B and A.'),
   Q(100, 'mental', 'Seven exams Mon–Sun. Five between V and T; two between R and T; Q immediately after R; S immediately before P but after T. How many between P and U?', ['One', 'Two', 'Three', 'Four'], 1, 'A consistent ordering gives two people between P and U.'),
@@ -157,6 +159,7 @@ const DAY1_FORMULAS = {
 
 // Build numbered, titled solution steps with centered working for every Day 1 question.
 for (const question of QUESTIONS) {
+  if (DAY1_SOLUTIONS[question.id]) { question.steps = DAY1_SOLUTIONS[question.id]; continue }
   const text = question.explanation || ''
   const answer = question.options[question.answer]
   question.steps = [

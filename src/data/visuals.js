@@ -166,7 +166,17 @@ export const VISUALS = {
     ]),
     39: curve(),
     40: venn2('Technical test results — 180 apprentices', 55, 50, 45, 30, 'Signal Engineering', 'Track Maintenance', 180),
-    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
+    // Q41–43: locomotive shed caselet
+    41: table('Locomotive audit by shed — 500 locos', ['Shed', 'Locomotives', 'With failures'], [
+      ['Shed X', '180', '25%'], ['Shed Y', '180', '20%'], ['Shed Z', '140', '30%'],
+    ]),
+    42: table('Locomotive audit by shed — 500 locos', ['Shed', 'Locomotives', 'With failures'], [
+      ['Shed X', '180', '25%'], ['Shed Y', '180', '20%'], ['Shed Z', '140', '30%'],
+    ]),
+    43: table('Locomotive audit by shed — 500 locos', ['Shed', 'Locomotives', 'With failures'], [
+      ['Shed X', '180', '25%'], ['Shed Y', '180', '20%'], ['Shed Z', '140', '30%'],
+    ]),
+    // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-3': {
     // Q31–35: junction trains and platform occupancy table
