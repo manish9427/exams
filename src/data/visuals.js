@@ -239,7 +239,17 @@ export const VISUALS = {
     ]),
     39: curve(),
     40: venn2('Medium preferences — 300 candidates', 120, 55, 90, 35, 'English', 'Hindi', 300),
-    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
+    // Q41–43: coaching depot overhaul caselet (400 coaches)
+    41: table('Coaches overhauled by category — 400 total', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    42: table('Coaches overhauled by category — 400 total', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    43: table('Coaches overhauled by category — 400 total', ['Category', 'Coaches', 'Over 12 days'], [
+      ['LHB AC', '180', '20%'], ['LHB Non-AC', '120', '25%'], ['ICF Conventional', '100', '60%'],
+    ]),
+    // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-4': {
     // Q31–35: loco shed overhauls table

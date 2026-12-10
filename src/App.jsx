@@ -50,6 +50,7 @@ const DI_DIRECTIONS = {
   'station-master:day-3': [
     { from: 31, to: 35, text: 'The table shows the number of suburban and express trains handled daily and the average platform occupancy rate (%) across five major Railway Junctions during Q3.' },
     { from: 36, to: 40, text: 'A zonal railway workshop records an annual expenditure of ₹720 Crore across five heads; the pie chart shows their central angles.' },
+    { from: 41, to: 43, text: 'A coaching maintenance depot overhauled 400 passenger coaches across LHB AC, LHB Non-AC and ICF Conventional categories; a caselet and table summarise counts and turnaround times.' },
   ],
   'station-master:day-2': [
     { from: 31, to: 35, text: 'The table shows monthly freight loading (in Million Tonnes) and average wagon turnaround time (in Days) across five Railway Divisions during Q1 (April–June).' },
