@@ -312,7 +312,17 @@ export const VISUALS = {
     ]),
     39: curve(),
     40: venn2('Certifications — 160 technicians', 52, 40, 44, 24, 'Air-Brake', 'Traction Bogies', 160),
-    // Q41–Q60: Data Sufficiency / Data Arrangement / statistics — pure text.
+    // Q41–43: freight rake caselet (800 rakes)
+    41: table('Freight rakes by commodity — 800 total', ['Commodity', 'Rakes', 'Above 45 km/h'], [
+      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
+    ]),
+    42: table('Freight rakes by commodity — 800 total', ['Commodity', 'Rakes', 'Above 45 km/h'], [
+      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
+    ]),
+    43: table('Freight rakes by commodity — 800 total', ['Commodity', 'Rakes', 'Above 45 km/h'], [
+      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
+    ]),
+    // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-5': {
     // Q31–35: terminal earnings and footfall table

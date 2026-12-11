@@ -46,6 +46,7 @@ const DI_DIRECTIONS = {
   'station-master:day-4': [
     { from: 31, to: 35, text: 'The table shows the number of locomotives overhauled, spare-parts expenditure (in ₹ Crore) and average turnaround time (in Days) across five Railway Loco Sheds during FY 2025–26.' },
     { from: 36, to: 40, text: 'A suburban rail network carries 3,60,000 daily commuters across five trunk corridors; the pie chart shows their percentage shares.' },
+    { from: 41, to: 43, text: 'A zonal freight control office monitored 800 loaded freight rakes across Coal, Iron Ore and Cement streams; a caselet and table summarise counts and corridor speeds.' },
   ],
   'station-master:day-3': [
     { from: 31, to: 35, text: 'The table shows the number of suburban and express trains handled daily and the average platform occupancy rate (%) across five major Railway Junctions during Q3.' },
