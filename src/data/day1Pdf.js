@@ -186,6 +186,11 @@ const day1Q8 = QUESTIONS.find((question) => question.id === 8)
 if (day1Q8) {
   day1Q8.steps = [
     {
+      title: 'Recall the formula',
+      text: 'For a balanced lever, effort multiplied by the effort arm equals load multiplied by the load arm.',
+      math: 'Effort × effort arm = Load × load arm',
+    },
+    {
       title: 'Find the effort arm',
       text: 'Since the load is 0.4 m from the fulcrum, the remaining length of the crowbar acts as the effort arm.',
       math: 'Effort arm = 2.4 m − 0.4 m = 2.0 m',

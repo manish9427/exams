@@ -1,3 +1,5 @@
+import { DAY2_SOLUTIONS } from './day2Solutions.js'
+
 // RRB Station Master — Day 2 Practice Paper (SM-CBT-DAY-02).
 // 100 questions, 30/30/20/20 internal split. Answers derived from the paper (no key supplied).
 
@@ -77,7 +79,7 @@ export const QUESTIONS = [
   Q(57, DA, 'Data Arrangement: Six floors. S = 5; X above S; only U below Y; Z even. How many live below Z?', ['Three', 'Four', 'Two', 'One'], 0, 'Three people live below Z.'),
   Q(58, DA, 'Data Arrangement: Seven boxes. Two between D and B; only E above G; nothing below B; A below C but above F. How many boxes between B and G?', ['2', '1', '3', '4'], 3, 'Four boxes lie between B and G.'),
   Q(59, DA, 'Data Arrangement: Seven boxes. Two between A and S; only E below N; only R above A; T not immediately above S. How many between P and E?', ['Three', 'Zero', 'Two', 'One'], 2, 'Two boxes lie between P and E.'),
-  Q(60, DA, 'Data Arrangement: Seven boxes. Three above N; one between H and N; three between H and A; A above N; R immediately below A; C above G; J not next to H. How many boxes above H?', ['4', '2', '3', '5'], 1, 'Two boxes are kept above H.'),
+  Q(60, DA, 'Data Arrangement: Seven boxes. Three above N; one between H and N; three between H and A; A above N; R immediately below A; C above G; J not next to H. How many boxes above H?', ['4', '2', '3', '5'], 3, 'A consistent stack from bottom to top is G, H, C, N, R, A, J. Five boxes are kept above H.'),
 
   Q(61, 'logical', 'Kabir: "Leela is a Liar." Leela: "Mohan is a Liar." Mohan: "Both Kabir and Leela are Liars." Who is/are Truth-teller(s)?', ['Only Kabir', 'Only Leela', 'Only Mohan', 'Both Kabir and Mohan'], 1, 'Only Leela as Truth-teller makes all statements consistent.'),
   Q(62, 'logical', 'Statements: All tea is snack; all tea is brunch; all brunches are dinner. Conclusions: (I) All tea is dinner. (II) Some brunches are snacks.', ['Only (I) follows', 'Neither follows', 'Both follow', 'Only (II) follows'], 2, 'Tea is dinner by chain, and the tea subset shows some brunches are snacks.'),
@@ -157,6 +159,7 @@ const DAY2_FORMULAS = {
 }
 
 for (const question of QUESTIONS) {
+  if (DAY2_SOLUTIONS[question.id]) { question.steps = DAY2_SOLUTIONS[question.id]; continue }
   const text = question.explanation || ''
   const answer = question.options[question.answer]
   const formula = DAY2_FORMULAS[question.id] || text.split(/,\s+(?=[A-Za-z])/)[0].replace(/\.$/, '')
