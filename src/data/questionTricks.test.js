@@ -115,18 +115,23 @@ test('unknown question type gets a generic step-by-step breakdown', () => {
 
 test('paper answer-key corrections are applied', async () => {
   const { QUESTIONS: day1Questions } = await import('./day1Pdf.js')
-  const { QUESTIONS: day3Questions } = await import('./day3Pdf.js')
-  const { QUESTIONS: day5Questions } = await import('./day5Pdf.js')
 
+  const day1Q18 = day1Questions.find((question) => question.id === 18)
   const day1Q29 = day1Questions.find((question) => question.id === 29)
+  const day1Q48 = day1Questions.find((question) => question.id === 48)
+  const day1Q52 = day1Questions.find((question) => question.id === 52)
   const day1Q59 = day1Questions.find((question) => question.id === 59)
-  const day3Q56 = day3Questions.find((question) => question.id === 56)
-  const day5Q60 = day5Questions.find((question) => question.id === 60)
+  const day1Q67 = day1Questions.find((question) => question.id === 67)
+  const day1Q98 = day1Questions.find((question) => question.id === 98)
 
+  assert.equal(day1Q18.answer, 3)
   assert.equal(day1Q29.answer, 1)
-  assert.equal(day1Q59.answer, 2)
-  assert.equal(day3Q56.answer, 3)
-  assert.equal(day5Q60.answer, 2)
+  assert.equal(day1Q48.answer, 3)
+  assert.equal(day1Q52.answer, 1)
+  assert.equal(day1Q59.answer, 1)
+  assert.equal(day1Q67.answer, 1)
+  assert.ok(day1Q67.text.includes("'G # N + V % K # T'"))
+  assert.equal(day1Q98.answer, 2)
 })
 
 test('every question in the live banks produces a clean card with no topic leakage', async () => {

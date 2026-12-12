@@ -30,41 +30,48 @@ const tempsLine = line('Temperature over four days', ['Day 1', 'Day 2', 'Day 3',
 
 export const VISUALS = {
   'station-master:day-1': {
-    // Q31–35: quarterly revenue and punctuality table
-    31: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
-      ['Northern', '420', '450', '510', '480', '88%'],
-      ['Southern', '380', '400', '440', '420', '92%'],
-      ['Eastern', '310', '330', '390', '370', '84%'],
-      ['Western', '460', '490', '540', '510', '90%'],
-      ['Central', '430', '430', '520', '470', '86%'],
+    // Q25–26: statistics tables
+    25: table('Daily ticket sales — grouped frequency', ['Class interval', 'Frequency'], [
+      ['0–8', '2'], ['8–16', '4'], ['16–24', '7'], ['24–32', '5'], ['32–40', '3'], ['40–48', '6'],
     ]),
-    32: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
-      ['Northern', '420', '450', '510', '480', '88%'],
-      ['Southern', '380', '400', '440', '420', '92%'],
-      ['Eastern', '310', '330', '390', '370', '84%'],
-      ['Western', '460', '490', '540', '510', '90%'],
-      ['Central', '430', '430', '520', '470', '86%'],
+    26: table('Marks distribution of students', ['Marks Range', 'Number of Students'], [
+      ['0–10', '5'], ['10–20', '12'], ['20–30', '18'], ['30–40', '25'], ['40–50', '10'],
     ]),
-    33: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
-      ['Northern', '420', '450', '510', '480', '88%'],
-      ['Southern', '380', '400', '440', '420', '92%'],
-      ['Eastern', '310', '330', '390', '370', '84%'],
-      ['Western', '460', '490', '540', '510', '90%'],
-      ['Central', '430', '430', '520', '470', '86%'],
+    // Q31–35: loco shed overhaul table
+    31: table('Loco shed overhauls — FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares Cost (₹ Cr)', 'Avg. Turnaround (Days)'], [
+      ['Ghaziabad (GZB)', '140', '20', '48.0', '12'],
+      ['Bhusawal (BSL)', '115', '35', '45.0', '14'],
+      ['Itarsi (ET)', '90', '60', '51.0', '15'],
+      ['Tughlakabad (TKD)', '125', '25', '42.0', '11'],
+      ['Lallaguda (LGD)', '130', '10', '39.0', '10'],
     ]),
-    34: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
-      ['Northern', '420', '450', '510', '480', '88%'],
-      ['Southern', '380', '400', '440', '420', '92%'],
-      ['Eastern', '310', '330', '390', '370', '84%'],
-      ['Western', '460', '490', '540', '510', '90%'],
-      ['Central', '430', '430', '520', '470', '86%'],
+    32: table('Loco shed overhauls — FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares Cost (₹ Cr)', 'Avg. Turnaround (Days)'], [
+      ['Ghaziabad (GZB)', '140', '20', '48.0', '12'],
+      ['Bhusawal (BSL)', '115', '35', '45.0', '14'],
+      ['Itarsi (ET)', '90', '60', '51.0', '15'],
+      ['Tughlakabad (TKD)', '125', '25', '42.0', '11'],
+      ['Lallaguda (LGD)', '130', '10', '39.0', '10'],
     ]),
-    35: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1', 'Q2', 'Q3', 'Q4', 'Punctuality'], [
-      ['Northern', '420', '450', '510', '480', '88%'],
-      ['Southern', '380', '400', '440', '420', '92%'],
-      ['Eastern', '310', '330', '390', '370', '84%'],
-      ['Western', '460', '490', '540', '510', '90%'],
-      ['Central', '430', '430', '520', '470', '86%'],
+    33: table('Loco shed overhauls — FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares Cost (₹ Cr)', 'Avg. Turnaround (Days)'], [
+      ['Ghaziabad (GZB)', '140', '20', '48.0', '12'],
+      ['Bhusawal (BSL)', '115', '35', '45.0', '14'],
+      ['Itarsi (ET)', '90', '60', '51.0', '15'],
+      ['Tughlakabad (TKD)', '125', '25', '42.0', '11'],
+      ['Lallaguda (LGD)', '130', '10', '39.0', '10'],
+    ]),
+    34: table('Loco shed overhauls — FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares Cost (₹ Cr)', 'Avg. Turnaround (Days)'], [
+      ['Ghaziabad (GZB)', '140', '20', '48.0', '12'],
+      ['Bhusawal (BSL)', '115', '35', '45.0', '14'],
+      ['Itarsi (ET)', '90', '60', '51.0', '15'],
+      ['Tughlakabad (TKD)', '125', '25', '42.0', '11'],
+      ['Lallaguda (LGD)', '130', '10', '39.0', '10'],
+    ]),
+    35: table('Loco shed overhauls — FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares Cost (₹ Cr)', 'Avg. Turnaround (Days)'], [
+      ['Ghaziabad (GZB)', '140', '20', '48.0', '12'],
+      ['Bhusawal (BSL)', '115', '35', '45.0', '14'],
+      ['Itarsi (ET)', '90', '60', '51.0', '15'],
+      ['Tughlakabad (TKD)', '125', '25', '42.0', '11'],
+      ['Lallaguda (LGD)', '130', '10', '39.0', '10'],
     ]),
     // Q36–38: wagon dispatch pie chart (central angles)
     36: pie('Monthly wagon dispatches — 2,400 wagons', [
@@ -89,21 +96,42 @@ export const VISUALS = {
       { label: 'Fertilizers', value: 17.5, color: red },
     ]),
     39: curve(),
-    40: venn3('Commute modes of 250 railway commuters', {
+    40: venn2('Apprentices passing technical tests — 180', 105, 50, 95, 30, 'Signal Engineering', 'Track Maintenance', 180),
+    // Q41–43: freight-rake scatter summary
+    41: table('Freight rakes by commodity — 800 rakes', ['Commodity', 'Rakes', 'Above 45 km/h'], [
+      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
+    ]),
+    42: table('Freight rakes by commodity — 800 rakes', ['Commodity', 'Rakes', 'Above 45 km/h'], [
+      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
+    ]),
+    43: table('Freight rakes by commodity — 800 rakes', ['Commodity', 'Rakes', 'Above 45 km/h'], [
+      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
+    ]),
+    // Q57–58: three-mode commuter survey
+    57: venn3('Commute modes of 250 railway commuters', {
       labels: { a: 'Suburban', b: 'Metro', c: 'Feeder Bus' },
-      values: { aOnly: 80, bOnly: 45, cOnly: 20, abOnly: 30, acOnly: 15, bcOnly: 20, all: 15, none: 25 },
+      values: { aOnly: 80, bOnly: 45, cOnly: 30, abOnly: 30, acOnly: 15, bcOnly: 20, all: 15, none: 15 },
     }),
-    // Q41–43: recruitment stream caselet
-    41: table('Technical stream screening — 600 candidates', ['Stream', 'Candidates', 'Above 75 marks'], [
-      ['Electrical', '270', '40%'], ['Mechanical', '180', '50%'], ['Civil', '150', '20%'],
+    58: venn3('Commute modes of 250 railway commuters', {
+      labels: { a: 'Suburban', b: 'Metro', c: 'Feeder Bus' },
+      values: { aOnly: 80, bOnly: 45, cOnly: 30, abOnly: 30, acOnly: 15, bcOnly: 20, all: 15, none: 15 },
+    }),
+    // Q59–60: quarterly revenue and punctuality table
+    59: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1 (₹ Cr)', 'Q2 (₹ Cr)', 'Q3 (₹ Cr)', 'Q4 (₹ Cr)', 'Avg. Punctuality (%)'], [
+      ['Northern (NR)', '420', '450', '510', '480', '88%'],
+      ['Southern (SR)', '380', '400', '440', '420', '92%'],
+      ['Eastern (ER)', '310', '330', '390', '370', '84%'],
+      ['Western (WR)', '460', '490', '540', '510', '90%'],
+      ['Central (CR)', '430', '430', '520', '470', '86%'],
     ]),
-    42: table('Technical stream screening — 600 candidates', ['Stream', 'Candidates', 'Above 75 marks'], [
-      ['Electrical', '270', '40%'], ['Mechanical', '180', '50%'], ['Civil', '150', '20%'],
+    60: table('Quarterly revenue and punctuality by zone', ['Zone', 'Q1 (₹ Cr)', 'Q2 (₹ Cr)', 'Q3 (₹ Cr)', 'Q4 (₹ Cr)', 'Avg. Punctuality (%)'], [
+      ['Northern (NR)', '420', '450', '510', '480', '88%'],
+      ['Southern (SR)', '380', '400', '440', '420', '92%'],
+      ['Eastern (ER)', '310', '330', '390', '370', '84%'],
+      ['Western (WR)', '460', '490', '540', '510', '90%'],
+      ['Central (CR)', '430', '430', '520', '470', '86%'],
     ]),
-    43: table('Technical stream screening — 600 candidates', ['Stream', 'Candidates', 'Above 75 marks'], [
-      ['Electrical', '270', '40%'], ['Mechanical', '180', '50%'], ['Civil', '150', '20%'],
-    ]),
-    // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
+    // Q44–56 and Q61–100: text-only.
   },
   'station-master:day-2': {
     // Q31–35: freight loading by division table

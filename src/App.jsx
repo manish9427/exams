@@ -59,9 +59,11 @@ const DI_DIRECTIONS = {
     { from: 41, to: 43, text: 'A zonal workshop audited 500 locomotives across three maintenance sheds; a caselet and table summarise counts and line-failure rates.' },
   ],
   'station-master:day-1': [
-    { from: 31, to: 35, text: 'The table shows quarterly passenger ticket revenue (in ₹ Crore) and operational punctuality (%) across five Railway Zones during FY 2025–26.' },
-    { from: 36, to: 40, text: 'A freight terminal dispatches 2,400 container wagons per month across five commodity categories; the pie chart shows their central angles.' },
-    { from: 41, to: 43, text: 'A recruitment division screened 600 candidates across Electrical, Mechanical and Civil streams; a caselet and table summarise counts and benchmark scores.' },
+    { from: 31, to: 35, text: 'Study the table below showing the number of locomotives overhauled, spare-parts expenditure (in ₹ Crore), and average turnaround time (in Days) across five Railway Loco Sheds during FY 2025–26, and answer the questions that follow.' },
+    { from: 36, to: 38, text: 'A freight terminal dispatches 2,400 container wagons per month distributed across five commodity categories (represented in a pie chart by central angles): Coal = 108°, Iron Ore = 72°, Food Grains = 63°, Cement = 54°, and Fertilizers = 63°.' },
+    { from: 41, to: 43, text: 'A zonal freight control office plotted train trailing load (x-axis, in tonnes) against average corridor speed (y-axis, in km/h) across 800 loaded freight rakes belonging to three commodity streams: Coal, Iron Ore, and Cement. Coal rakes accounted for 55% of the total rakes, while the remaining rakes were divided between Iron Ore and Cement in the ratio 5 : 4. In the scatter plot, the threshold line y = 45 km/h separated high-speed rakes from slow-moving rakes: 70% of Coal rakes, 60% of Iron Ore rakes, and 85% of Cement rakes lay above the y = 45 km/h line.' },
+    { from: 57, to: 58, text: 'In a survey of 250 daily commuters at a railway junction, 140 use Suburban Trains, 110 use Metro Rail, and 80 use Feeder Buses. Further, 45 use both Suburban Trains and Metro Rail, 35 use both Metro Rail and Feeder Buses, 30 use both Suburban Trains and Feeder Buses, and 15 use all three modes.' },
+    { from: 59, to: 60, text: 'Study the following quarterly revenue (in ₹ Crore) and punctuality data across five Railway Zones during FY 2025–26 and answer the questions that follow.' },
   ],
 }
 

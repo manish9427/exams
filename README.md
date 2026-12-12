@@ -15,17 +15,11 @@ Production build: `npm run build`. Unit tests: `npm test`.
 
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
-- **Day 1** — questions from `RRB Station Master CEN 08_2026 — Day 1 Practice Paper.pdf` (`src/data/day1Pdf.js`), 30/30/20/20 split with derived answers
-- **Day 2** — questions from `RRB Station Master CEN No. 08_2026 — Day 2 Practice Paper.pdf` (`src/data/day2Pdf.js`), 30/30/20/20 split with derived step-by-step solutions
-- **Day 3** — questions from `RRB Station Master CEN No. 08_2026 — Day 3 Practice Paper.pdf` (`src/data/day3Pdf.js`), 30/30/20/20 split with derived step-by-step solutions
-- **Day 4** — questions from `RRB Station Master CEN No. 08_2026 — Day 4 Practice Paper.pdf` (`src/data/day4Pdf.js`), 30/30/20/20 split with derived step-by-step solutions
-- **Day 5** — questions from `RRB Station Master CEN 08_2026 — Day 5 Practice Paper.pdf` (`src/data/day5Pdf.js`), 30/30/20/20 split with derived answers
-- **Day 6** — questions from `RRB Station Master CEN 08_2026 — Day 6 Practice Paper.pdf` (`src/data/day6Pdf.js`), 30/30/20/20 split with derived answers
-- **Day 7** — questions from `RRB Station Master CEN 08_2026 — Day 7 Practice Paper.pdf` (`src/data/day7Pdf.js`), 30/30/20/20 split with derived answers
-- **Day 8** — questions from `RRB Station Master CEN 08_2026 — Day 8 Practice Paper (Syllabus-Corrected).pdf` (`src/data/day8Pdf.js`), 30/30/20/20 split with derived answers
-- **Day 9** — questions from `RRB Station Master CEN 08_2026 — Day 9 Practice Paper.pdf` (`src/data/day9Pdf.js`), 30/30/20/20 split with derived answers
+- **Day 1** — questions from the revised `RRB Station Master CEN 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), 30/30/20/20 split with derived step-by-step solutions. The revised 20-page paper contains all 100 questions and incorporates the earlier answer-key corrections.
 
-The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with answer keys from the PDFs, their charts/tables/RC passages, and short explanations.
+One question still needs a keying note, documented at the top of `src/data/day1Pdf.js`: Q48 is keyed D because the given data allows two possible volumes (792 cm³ or 924 cm³).
+
+The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with derived answer keys, their charts/tables/RC passages, and formula-first step-by-step explanations.
 
 ## Features
 
@@ -38,8 +32,8 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 ## Data files
 
 - `src/data/stationMaster.js` — sections and exam constants
-- `src/data/day1Pdf.js` through `src/data/day9Pdf.js` — question banks
-- `src/data/day6Topics.js` — per-question topic tags for Day 6
+- `src/data/day1Pdf.js` — Day 1 question bank
+- `src/data/day1Topics.js` — per-question topic tags for Day 1
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals
 - `src/data/questionTopics.js`, `src/data/topics.js` — paper-specific topic tags and quizzes
