@@ -16,8 +16,14 @@ Production build: `npm run build`. Unit tests: `npm test`.
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
 - **Day 1** — questions from the revised `RRB Station Master CEN 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), 30/30/20/20 split with derived step-by-step solutions. The revised 20-page paper contains all 100 questions and incorporates the earlier answer-key corrections.
+- **Day 2** — questions from `RRB Station Master CEN 08_2026 — Day 2 Mock Test.pdf` (`src/data/day2Pdf.js`), with the same 30/30/20/20 pattern, four DI data sets (table, scatter-quadrant summary, normal curve and three-set Venn), and formula-first solutions.
 
-One question still needs a keying note, documented at the top of `src/data/day1Pdf.js`: Q48 is keyed D because the given data allows two possible volumes (792 cm³ or 924 cm³).
+Keying notes are documented at the top of each bank:
+
+- Day 1 Q48 is keyed D because the given data allows two possible volumes (792 cm³ or 924 cm³).
+- Day 2 Q61 reads "exactly one of S2 and S3 is Occupied" because the printed "cannot both be Occupied" also admitted option B; the corrected rule makes the keyed option D unique.
+- Day 2 Q70 adds "Q is at the top" because the printed clues admitted four arrangements; the added clue fixes position 3 as S (option C).
+- Day 2 Q100 adds "C6 is ahead of C4" because the printed clues admitted both C2 and C3 at position 2; the added clue fixes C3 (option C).
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with derived answer keys, their charts/tables/RC passages, and formula-first step-by-step explanations.
 
@@ -32,8 +38,9 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 ## Data files
 
 - `src/data/stationMaster.js` — sections and exam constants
-- `src/data/day1Pdf.js` — Day 1 question bank
-- `src/data/day1Topics.js` — per-question topic tags for Day 1
+- `src/data/day1Pdf.js`, `src/data/day1Solutions.js` — Day 1 question bank and formula-first solutions
+- `src/data/day2Pdf.js`, `src/data/day2Solutions.js` — Day 2 question bank and formula-first solutions
+- `src/data/day1Topics.js`, `src/data/day2Topics.js` — per-question topic tags
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals
 - `src/data/questionTopics.js`, `src/data/topics.js` — paper-specific topic tags and quizzes

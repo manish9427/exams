@@ -134,77 +134,82 @@ export const VISUALS = {
     // Q44–56 and Q61–100: text-only.
   },
   'station-master:day-2': {
-    // Q31–35: freight loading by division table
-    31: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
-      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
-      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
-      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
-      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
-      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
+    // Q26: grouped-frequency table
+    26: table('Mean of a grouped frequency distribution', ['Class interval', 'Frequency'], [
+      ['20–30', '49'], ['30–40', '19'], ['40–50', '25'], ['50–60', '21'], ['60–70', 'X'],
     ]),
-    32: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
-      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
-      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
-      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
-      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
-      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
+    // Q31–34: divisional operational table
+    31: table('Divisional operations — Q2 FY 2025–26', ['Railway Division', 'Total Scheduled Trains', 'Punctuality (%)', 'Avg. Delay per Delayed Train (mins)', 'Daily Footfall (’000s)'], [
+      ['Bengaluru (SBC)', '600', '85%', '18', '420'],
+      ['Secunderabad (SC)', '750', '80%', '24', '540'],
+      ['Chennai (MAS)', '800', '90%', '15', '610'],
+      ['Mumbai Central (BCT)', '900', '88%', '20', '780'],
+      ['Howrah (HWH)', '700', '75%', '30', '650'],
     ]),
-    33: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
-      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
-      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
-      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
-      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
-      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
+    32: table('Divisional operations — Q2 FY 2025–26', ['Railway Division', 'Total Scheduled Trains', 'Punctuality (%)', 'Avg. Delay per Delayed Train (mins)', 'Daily Footfall (’000s)'], [
+      ['Bengaluru (SBC)', '600', '85%', '18', '420'],
+      ['Secunderabad (SC)', '750', '80%', '24', '540'],
+      ['Chennai (MAS)', '800', '90%', '15', '610'],
+      ['Mumbai Central (BCT)', '900', '88%', '20', '780'],
+      ['Howrah (HWH)', '700', '75%', '30', '650'],
     ]),
-    34: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
-      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
-      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
-      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
-      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
-      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
+    33: table('Divisional operations — Q2 FY 2025–26', ['Railway Division', 'Total Scheduled Trains', 'Punctuality (%)', 'Avg. Delay per Delayed Train (mins)', 'Daily Footfall (’000s)'], [
+      ['Bengaluru (SBC)', '600', '85%', '18', '420'],
+      ['Secunderabad (SC)', '750', '80%', '24', '540'],
+      ['Chennai (MAS)', '800', '90%', '15', '610'],
+      ['Mumbai Central (BCT)', '900', '88%', '20', '780'],
+      ['Howrah (HWH)', '700', '75%', '30', '650'],
     ]),
-    35: table('Freight loading by division (Q1)', ['Division', 'April', 'May', 'June', 'Turnaround'], [
-      ['Bilaspur', '14.5', '15.2', '16.3', '3.2 days'],
-      ['Chakradharpur', '12.0', '12.8', '13.2', '3.6 days'],
-      ['Dhanbad', '15.0', '15.5', '16.0', '3.0 days'],
-      ['Khurda Road', '11.5', '12.0', '12.5', '3.8 days'],
-      ['Sambalpur', '8.0', '8.5', '9.0', '4.0 days'],
+    34: table('Divisional operations — Q2 FY 2025–26', ['Railway Division', 'Total Scheduled Trains', 'Punctuality (%)', 'Avg. Delay per Delayed Train (mins)', 'Daily Footfall (’000s)'], [
+      ['Bengaluru (SBC)', '600', '85%', '18', '420'],
+      ['Secunderabad (SC)', '750', '80%', '24', '540'],
+      ['Chennai (MAS)', '800', '90%', '15', '610'],
+      ['Mumbai Central (BCT)', '900', '88%', '20', '780'],
+      ['Howrah (HWH)', '700', '75%', '30', '650'],
     ]),
-    // Q36–38: capital outlay pie chart
-    36: pie('Annual capital outlay — ₹1,800 Crore', [
-      { label: 'Track Doubling', value: 32, color: blue },
-      { label: 'Electrification', value: 24, color: amber },
-      { label: 'Signalling & Telecom', value: 18, color: green },
-      { label: 'Station Redevelopment', value: 16, color: purple },
-      { label: 'Rolling Stock', value: 10, color: red },
+    // Q35–38: scatter-plot quadrant summary
+    35: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
+      ['I', 'x > 30', 'y > 750 m', '210'],
+      ['II', 'x ≤ 30', 'y > 750 m', '60'],
+      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
+      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
     ]),
-    37: pie('Annual capital outlay — ₹1,800 Crore', [
-      { label: 'Track Doubling', value: 32, color: blue },
-      { label: 'Electrification', value: 24, color: amber },
-      { label: 'Signalling & Telecom', value: 18, color: green },
-      { label: 'Station Redevelopment', value: 16, color: purple },
-      { label: 'Rolling Stock', value: 10, color: red },
+    36: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
+      ['I', 'x > 30', 'y > 750 m', '210'],
+      ['II', 'x ≤ 30', 'y > 750 m', '60'],
+      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
+      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
     ]),
-    38: pie('Annual capital outlay — ₹1,800 Crore', [
-      { label: 'Track Doubling', value: 32, color: blue },
-      { label: 'Electrification', value: 24, color: amber },
-      { label: 'Signalling & Telecom', value: 18, color: green },
-      { label: 'Station Redevelopment', value: 16, color: purple },
-      { label: 'Rolling Stock', value: 10, color: red },
+    37: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
+      ['I', 'x > 30', 'y > 750 m', '210'],
+      ['II', 'x ≤ 30', 'y > 750 m', '60'],
+      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
+      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
     ]),
+    38: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
+      ['I', 'x > 30', 'y > 750 m', '210'],
+      ['II', 'x ≤ 30', 'y > 750 m', '60'],
+      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
+      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
+    ]),
+    // Q39–41: normal distribution curve
     39: curve(),
-    40: venn2('Technical test results — 180 apprentices', 55, 50, 45, 30, 'Signal Engineering', 'Track Maintenance', 180),
-    // Q41–43: locomotive shed caselet
-    41: table('Locomotive audit by shed — 500 locos', ['Shed', 'Locomotives', 'With failures'], [
-      ['Shed X', '180', '25%'], ['Shed Y', '180', '20%'], ['Shed Z', '140', '30%'],
-    ]),
-    42: table('Locomotive audit by shed — 500 locos', ['Shed', 'Locomotives', 'With failures'], [
-      ['Shed X', '180', '25%'], ['Shed Y', '180', '20%'], ['Shed Z', '140', '30%'],
-    ]),
-    43: table('Locomotive audit by shed — 500 locos', ['Shed', 'Locomotives', 'With failures'], [
-      ['Shed X', '180', '25%'], ['Shed Y', '180', '20%'], ['Shed Z', '140', '30%'],
-    ]),
-    // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
+    40: curve(),
+    41: curve(),
+    // Q42–44: three-set Venn diagram
+    42: venn3('Digital-readiness certifications — 400 supervisors', {
+      labels: { a: 'Automated Signalling (A)', b: 'Crew Management (B)', c: 'Freight Ops (C)' },
+      values: { aOnly: 100, bOnly: 65, cOnly: 55, abOnly: 55, acOnly: 35, bcOnly: 40, all: 30, none: 20 },
+    }),
+    43: venn3('Digital-readiness certifications — 400 supervisors', {
+      labels: { a: 'Automated Signalling (A)', b: 'Crew Management (B)', c: 'Freight Ops (C)' },
+      values: { aOnly: 100, bOnly: 65, cOnly: 55, abOnly: 55, acOnly: 35, bcOnly: 40, all: 30, none: 20 },
+    }),
+    44: venn3('Digital-readiness certifications — 400 supervisors', {
+      labels: { a: 'Automated Signalling (A)', b: 'Crew Management (B)', c: 'Freight Ops (C)' },
+      values: { aOnly: 100, bOnly: 65, cOnly: 55, abOnly: 55, acOnly: 35, bcOnly: 40, all: 30, none: 20 },
+    }),
+    // Q45–60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-3': {
     // Q31–35: junction trains and platform occupancy table

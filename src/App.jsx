@@ -54,9 +54,10 @@ const DI_DIRECTIONS = {
     { from: 41, to: 43, text: 'A coaching maintenance depot overhauled 400 passenger coaches across LHB AC, LHB Non-AC and ICF Conventional categories; a caselet and table summarise counts and turnaround times.' },
   ],
   'station-master:day-2': [
-    { from: 31, to: 35, text: 'The table shows monthly freight loading (in Million Tonnes) and average wagon turnaround time (in Days) across five Railway Divisions during Q1 (April–June).' },
-    { from: 36, to: 40, text: 'A railway division allocates an annual capital expenditure budget of ₹1,800 Crore across five heads; the pie chart shows their percentage shares.' },
-    { from: 41, to: 43, text: 'A zonal workshop audited 500 locomotives across three maintenance sheds; a caselet and table summarise counts and line-failure rates.' },
+    { from: 31, to: 34, text: 'Study the table showing total scheduled trains, punctuality (%), average delay per delayed train and daily footfall across five Railway Divisions during Q2 FY 2025–26, and answer the questions that follow.' },
+    { from: 35, to: 38, text: 'A Railway Safety & Operations audit plotted 600 freight trains on a scatter plot with train load (x, in \u201900 tonnes) and braking distance (y, in metres). The reference lines x = 30 and y = 750 divide the points into quadrants: I (x > 30, y > 750) = 210; II (x ≤ 30, y > 750) = 60; III (x ≤ 30, y ≤ 750) = 240; IV (x > 30, y ≤ 750) = 90.' },
+    { from: 39, to: 41, text: 'In a normal distribution of daily EMU turnaround times, the mean is 48 minutes and the standard deviation is 6 minutes. Use the empirical rule: ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
+    { from: 42, to: 44, text: 'Out of 400 station supervisors surveyed, 220 are certified in Automated Signalling (A), 190 in Crew Management Systems (B) and 160 in Freight Operations Information System (C); 85 are certified in both A and B, 70 in both B and C, 65 in both A and C, and 30 in all three.' },
   ],
   'station-master:day-1': [
     { from: 31, to: 35, text: 'Study the table below showing the number of locomotives overhauled, spare-parts expenditure (in ₹ Crore), and average turnaround time (in Days) across five Railway Loco Sheds during FY 2025–26, and answer the questions that follow.' },

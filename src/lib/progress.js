@@ -6,7 +6,7 @@ export function defaultProgress() {
     attempts: [],
     session: null,
     examId: 'station-master',
-    dayId: 'day-2',
+    dayId: 'day-1',
     language: 'en',
   }
 }

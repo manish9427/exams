@@ -134,19 +134,47 @@ test('paper answer-key corrections are applied', async () => {
   assert.equal(day1Q98.answer, 2)
 })
 
+test('Day 2 bank is complete and its keying corrections are applied', async () => {
+  const { QUESTIONS, PASSAGES } = await import('./day2Pdf.js')
+
+  assert.equal(QUESTIONS.length, 100)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'scienceMath').length, 30)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'dataAnalysis').length, 30)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'logical').length, 20)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'mental').length, 20)
+  assert.ok(PASSAGES.sacredGroves && PASSAGES.pistonEffect)
+  assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
+
+  const q61 = QUESTIONS.find((question) => question.id === 61)
+  const q70 = QUESTIONS.find((question) => question.id === 70)
+  const q95 = QUESTIONS.find((question) => question.id === 95)
+  const q100 = QUESTIONS.find((question) => question.id === 100)
+
+  assert.equal(q61.answer, 3)
+  assert.ok(q61.text.includes('Exactly one of S2 and S3 is Occupied'))
+  assert.equal(q70.answer, 2)
+  assert.ok(q70.text.includes('Q is at the top'))
+  assert.equal(q95.answer, 2)
+  assert.equal(q100.answer, 2)
+  assert.ok(q100.text.includes('C6 is ahead of C4'))
+})
+
 test('every question in the live banks produces a clean card with no topic leakage', async () => {
   const { EXAMS, getExam } = await import('./exams.js')
   for (const exam of EXAMS) {
-    const active = exam.days ? getExam(exam.id, exam.days[exam.days.length - 1].id) : exam
-    for (const question of active.questions) {
-      const trick = getSolveTrick(question)
-      assertStructure(trick)
-      const all = allText(trick)
-      assert.ok(!all.includes('For "'))
-      assert.ok(!/\bwith \d/.test(all))
-      const workTopic = /work|days|complete|finish/i.test(question.text)
-      if (!/LCM|HCF|divisible|remainder/i.test(question.text) && !workTopic) {
-        assert.ok(!/LCM|HCF/.test(trick.formula), `no LCM/HCF formula leaked into: ${question.text.slice(0, 45)}`)
+    const days = exam.days || [{ id: null }]
+    for (const day of days) {
+      const active = exam.days ? getExam(exam.id, day.id) : exam
+      for (const question of active.questions) {
+        const trick = getSolveTrick(question)
+        assertStructure(trick)
+        const all = allText(trick)
+        assert.ok(!all.includes('For "'))
+        assert.ok(!/\bwith \d/.test(all))
+        const workTopic = /work|days|complete|finish/i.test(question.text)
+        if (!/LCM|HCF|divisible|remainder/i.test(question.text) && !workTopic) {
+          assert.ok(!/LCM|HCF/.test(trick.formula), `no LCM/HCF formula leaked into: ${question.text.slice(0, 45)}`)
+        }
       }
     }
   }
