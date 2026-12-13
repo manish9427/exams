@@ -122,6 +122,8 @@ test('paper answer-key corrections are applied', async () => {
   const day1Q52 = day1Questions.find((question) => question.id === 52)
   const day1Q59 = day1Questions.find((question) => question.id === 59)
   const day1Q67 = day1Questions.find((question) => question.id === 67)
+  const day1Q90 = day1Questions.find((question) => question.id === 90)
+  const day1Q92 = day1Questions.find((question) => question.id === 92)
   const day1Q98 = day1Questions.find((question) => question.id === 98)
 
   assert.equal(day1Q18.answer, 3)
@@ -131,6 +133,10 @@ test('paper answer-key corrections are applied', async () => {
   assert.equal(day1Q59.answer, 1)
   assert.equal(day1Q67.answer, 1)
   assert.ok(day1Q67.text.includes("'G # N + V % K # T'"))
+  assert.ok(day1Q67.text.includes('Based on the above'))
+  assert.equal(day1Q90.answer, 2)
+  assert.equal(day1Q92.answer, 0)
+  assert.ok(day1Q92.explanation.includes('digit 4 occurs only in EDIT'))
   assert.equal(day1Q98.answer, 2)
 })
 

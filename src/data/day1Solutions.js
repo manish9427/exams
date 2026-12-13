@@ -498,8 +498,9 @@ export const DAY1_SOLUTIONS = {
     S("Find the common code", "'gf' appears in both coded forms.", "mobile = gf"),
   ],
   90: [
-    S("Recall the letter-to-digit mapping", "Use letters that occur in both words to identify their digits, then isolate the asked letter.", "Compare MILE = 9574 and TIME = 5429"),
-    S("Find T", "T occurs only in TIME, at the first position, whose code digit is 2.", "T = 2"),
+    S("Recall the letter-to-digit mapping", "Letters common to both words take the digits common to both codes; a letter appearing in only one word takes the digit unique to that word's code.", "Common letters ↔ common digits"),
+    S("Find the common letters and digits", "M, I and E occur in both words; the digits common to 9574 and 5429 are 9, 5 and 4.", "M, I, E ↔ 9, 5, 4"),
+    S("Isolate T", "T occurs only in TIME, and the only digit in 5429 that is not shared is 2.", "T = 2"),
     S("Answer", "The code for T is:", "2"),
   ],
   91: [
@@ -508,9 +509,10 @@ export const DAY1_SOLUTIONS = {
     S("Find the common code", "'rs' appears in both coded forms.", "kids = rs"),
   ],
   92: [
-    S("Recall the letter-to-digit mapping", "Use the word that contains D and read its position's digit.", "EDIT = 5124"),
-    S("Locate D", "D is the second letter of EDIT, and the second digit is 1.", "D = 1"),
-    S("Answer", "The code for D is:", "1"),
+    S("Recall the letter-to-digit mapping", "Letters common to both words take the digits common to both codes, exactly as in Q90; a letter unique to one word takes the digit unique to that word's code.", "Common letters ↔ common digits"),
+    S("Find the common letters and digits", "I, T and E occur in both LITE and EDIT; the digits common to 1527 and 5124 are 1, 5 and 2.", "I, T, E ↔ 1, 5, 2"),
+    S("Isolate D", "D occurs only in EDIT, and the only digit in 5124 that is not shared is 4.", "D = 4"),
+    S("Answer", "The code for D is:", "4"),
   ],
   93: [
     S("Recall the alphanumeric-series rule", "Remove all digits, then count positions from the left exactly as instructed.", "Drop 2, 7, 7, 4, 5, 4"),
