@@ -5,6 +5,7 @@ import {
   formatQuestionRanges,
   getQuestionsForTopic,
   getTopicGroups,
+  getTopicOfQuestion,
 } from './data/topics.js'
 import { getSolveTrick } from './data/questionTricks.js'
 import { getVisual } from './data/visuals.js'
@@ -756,8 +757,9 @@ function InstructionsScreen({
             <li>The test ends automatically when the timer reaches zero. Do not refresh the page.</li>
             <li>
               In practice mode you can <b>stop the timer</b> with the Stop Timer button
-              (or the <kbd>P</kbd> key) and resume whenever you are ready. This is not
-              allowed in the real exam.
+              (or the <kbd>P</kbd> key) and resume whenever you are ready. Use <b>Reset Timer</b>
+              to restore the full {exam.durationSeconds / 60}-minute countdown without clearing
+              your answers. Neither is allowed in the real exam.
             </li>
           </ol>
         </section>
@@ -871,6 +873,7 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
   const visual = getVisual(exam, currentId)
   const directions = getDirections(exam, currentQuestion)
   const questionText = directions ? questionTextWithoutDirections(currentQuestion.text) : currentQuestion.text
+  const currentTopic = getTopicOfQuestion(currentQuestion, exam)
 
   const sectionList = questionsInSection(section, exam.questions)
   const currentNumberInSection = sectionList.findIndex((q) => q.id === currentId) + 1
@@ -1052,6 +1055,17 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
     if (first) goTo(first.id)
   }
 
+  const resetTimer = () => {
+    setSecondsLeft(exam.durationSeconds)
+    if (exam.sectionTimeLimit) {
+      setSectionTimes(
+        Object.fromEntries(exam.sections.map((s) => [s.id, exam.sectionTimeLimit])),
+      )
+    }
+    setIsPaused(false)
+    setSectionNotice(`Timer reset to ${formatTime(exam.durationSeconds)}. Your answers were kept.`)
+  }
+
   const timeWarning = secondsLeft <= 300
 
   return (
@@ -1097,6 +1111,13 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
           </button>
           <button
             className="header-btn"
+            onClick={resetTimer}
+            title="Reset the countdown to the full duration; answers are kept"
+          >
+            ↺ Reset Timer
+          </button>
+          <button
+            className="header-btn"
             onClick={() => setShowInstructions((v) => !v)}
           >
             Instructions
@@ -1134,9 +1155,16 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
 
           <div className="question-content">
             <div className="question-meta">
-              <div>
-                <span className="question-no">Question No. {currentNumberInSection}</span>
-                <span className="question-of"> / {sectionList.length}</span>
+              <div className="question-meta-left">
+                <div>
+                  <span className="question-no">Question No. {currentNumberInSection}</span>
+                  <span className="question-of"> / {sectionList.length}</span>
+                </div>
+                {currentTopic && (
+                  <span className="question-topic" title="Topic covered in this paper">
+                    Topic: {currentTopic}
+                  </span>
+                )}
               </div>
               <div className="question-meta-actions">
                 <LensButton text={currentQuestion.text} />
@@ -1373,7 +1401,7 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
               <li>Answered questions appear green, not answered appear red in the palette.</li>
               <li>Questions marked for review appear purple.</li>
               <li>Use "Clear Response" to deselect your chosen option.</li>
-              <li>The timer runs continuously and the test submits automatically at zero.</li>
+              <li>The timer runs continuously and the test submits automatically at zero. Reset Timer restores the full duration without clearing answers.</li>
             </ol>
             <h4 className="drawer-subhead">Syllabus Coverage</h4>
             <div className="drawer-syllabus">

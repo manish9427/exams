@@ -456,6 +456,13 @@ button { cursor: pointer; }
 .question-content { padding: 28px 36px 40px; max-width: 860px; }
 
 .question-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.question-meta-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.question-topic {
+  display: inline-flex; align-items: center;
+  font-size: 12px; font-weight: 700; color: #1d4ed8;
+  background: #eff6ff; border: 1px solid #bfdbfe;
+  border-radius: 999px; padding: 4px 10px;
+}
 .question-meta-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .lens-btn {
   display: inline-flex; align-items: center; gap: 6px;

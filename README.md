@@ -30,7 +30,7 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 
 ## Features
 
-- **Exam interface**: sticky utility navbar with metadata-rich CHOOSE EXAM and PRACTICE DAY dropdowns and a live answered counter, plus a dark test banner with candidate, total timer, average-time-per-question pace, Stop Timer, Instructions and Submit; section tabs; colour-coded question palette with active highlighting; submission summary.
+- **Exam interface**: sticky utility navbar with metadata-rich CHOOSE EXAM and PRACTICE DAY dropdowns and a live answered counter, plus a dark test banner with candidate, total timer, average-time-per-question pace, Stop/Resume Timer, Reset Timer (restores the full duration while keeping answers), Instructions and Submit; section tabs; the current question's **topic badge** beside its number; colour-coded question palette with active highlighting; submission summary.
 - **Step-by-Step Solution card**: collapsible card under each question with numbered steps, Formula / Rule Used, Quick Tip and Watch Out callouts, generated dynamically per question.
 - **Google Lens button**: next to each question (and in answer review) opens the exact question text in a new tab with Google Search AI Mode (`&udm=50`). The tooltip reads "Open in Google AI Mode".
 - **Questions Covered in This Paper**: a paper-mapped topic browser with grouped/flat views, section filters and search. Each topic card shows exact question-number pills (e.g. Q54–Q56) from the selected paper, taken from per-question tags in `src/data/questionTopics.js`. Click a topic name for a 10-question quiz or a number pill to jump straight to that question in the full paper.

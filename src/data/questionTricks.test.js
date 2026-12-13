@@ -165,6 +165,22 @@ test('Day 2 bank is complete and its keying corrections are applied', async () =
   assert.ok(q100.text.includes('C6 is ahead of C4'))
 })
 
+test('topic tags resolve for current questions in both Day 1 and Day 2', async () => {
+  const { getExam } = await import('./exams.js')
+  const { getTopicOfQuestion } = await import('./topics.js')
+  const day1 = getExam('station-master', 'day-1')
+  const day2 = getExam('station-master', 'day-2')
+
+  assert.equal(
+    getTopicOfQuestion(day1.questions.find((question) => question.id === 1), day1),
+    'Work, Energy & Power',
+  )
+  assert.equal(
+    getTopicOfQuestion(day2.questions.find((question) => question.id === 31), day2),
+    'Data Interpretation & Statistics',
+  )
+})
+
 test('every question in the live banks produces a clean card with no topic leakage', async () => {
   const { EXAMS, getExam } = await import('./exams.js')
   for (const exam of EXAMS) {
