@@ -1150,6 +1150,7 @@ button.attempt-row:disabled { cursor: default; opacity: .6; }
 .visual-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; font-size: 11px; color: #475569; }
 .visual-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .visual-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.visual-note { font-size: 11px; color: #64748b; text-align: center; margin-top: 6px; }
 .stacked-bar { display: flex; height: 36px; border-radius: 6px; overflow: hidden; margin: 8px 0 12px; }
 .stacked-bar div { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
 .combo-visual { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }

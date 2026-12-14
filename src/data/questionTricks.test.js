@@ -181,6 +181,70 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
   )
 })
 
+test('Day 1 freight-rake visual is a scatter plot and does not reveal derived counts', async () => {
+  const { VISUALS } = await import('./visuals.js')
+  const spec = VISUALS['station-master:day-1'][41]
+
+  assert.equal(spec.type, 'scatter')
+  assert.deepEqual(
+    VISUALS['station-master:day-1'][42],
+    spec,
+  )
+  assert.deepEqual(
+    VISUALS['station-master:day-1'][43],
+    spec,
+  )
+  assert.equal(spec.thresholdY, 0.5)
+  assert.deepEqual(spec.legend.map((item) => item.label), ['Coal', 'Iron Ore', 'Cement'])
+  assert.equal(spec.points.length, 60)
+  assert.ok(spec.points.every((point) => point.length === 3 && point[2]))
+
+  const byColor = {}
+  for (const [x, y, color] of spec.points) {
+    byColor[color] ??= { total: 0, above: 0 }
+    byColor[color].total++
+    if (y > spec.thresholdY) byColor[color].above++
+  }
+  assert.deepEqual(Object.values(byColor).map((g) => g.above / g.total), [0.7, 0.6, 0.85])
+})
+
+test('Day 1 Q40 Venn uses only-counts and Day 2 Q35–38 is a quadrant scatter plot', async () => {
+  const { VISUALS } = await import('./visuals.js')
+
+  const venn = VISUALS['station-master:day-1'][40]
+  assert.equal(venn.type, 'venn2')
+  assert.equal(venn.left, 55)
+  assert.equal(venn.both, 50)
+  assert.equal(venn.right, 45)
+  assert.equal(venn.left + venn.both, 105)
+  assert.equal(venn.right + venn.both, 95)
+  assert.equal(venn.left + venn.both + venn.right + venn.outside, 180)
+
+  const spec = VISUALS['station-master:day-2'][35]
+  assert.equal(spec.type, 'scatter')
+  assert.equal(spec.thresholdX, 0.6)
+  assert.equal(spec.thresholdY, 0.75)
+  assert.equal(spec.points.length, 60)
+  const counts = { I: 0, II: 0, III: 0, IV: 0 }
+  for (const [x, y] of spec.points) {
+    if (x > spec.thresholdX && y > spec.thresholdY) counts.I++
+    else if (x <= spec.thresholdX && y > spec.thresholdY) counts.II++
+    else if (x <= spec.thresholdX && y <= spec.thresholdY) counts.III++
+    else counts.IV++
+  }
+  assert.deepEqual(counts, { I: 21, II: 6, III: 24, IV: 9 })
+})
+
+test('normal-curve visual marks ±2σ used by Day 1 Q39 and Day 2 Q39–41', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const source = await readFile(new URL('../components/Visual.jsx', import.meta.url), 'utf8')
+
+  assert.ok(source.includes('+2σ'))
+  assert.ok(source.includes('−2σ'))
+  assert.ok(source.includes('x="330"'))
+  assert.ok(source.includes('x="90"'))
+})
+
 test('every question in the live banks produces a clean card with no topic leakage', async () => {
   const { EXAMS, getExam } = await import('./exams.js')
   for (const exam of EXAMS) {

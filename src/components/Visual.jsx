@@ -252,18 +252,35 @@ function ScatterView({ spec }) {
       })}
       <line x1="40" y1="152" x2="400" y2="152" className="chart-axis" />
       <line x1="40" y1="20" x2="40" y2="152" className="chart-axis" />
+      {spec.thresholdY !== undefined && (
+        <g>
+          <line x1="40" y1={152 - spec.thresholdY * 130} x2="400" y2={152 - spec.thresholdY * 130} stroke="#dc2626" strokeWidth="1.5" strokeDasharray="6 4" />
+          {spec.thresholdLabel && (
+            <text x="396" y={152 - spec.thresholdY * 130 - 6} textAnchor="end" className="chart-label" fill="#dc2626" stroke="#fff" strokeWidth="3" style={{ paintOrder: 'stroke' }}>{spec.thresholdLabel}</text>
+          )}
+        </g>
+      )}
+      {spec.thresholdX !== undefined && (
+        <g>
+          <line x1={40 + spec.thresholdX * 360} y1="20" x2={40 + spec.thresholdX * 360} y2="152" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="6 4" />
+          {spec.thresholdXLabel && (
+            <text x={40 + spec.thresholdX * 360} y="31" textAnchor="middle" className="chart-label" fill="#dc2626" stroke="#fff" strokeWidth="3" style={{ paintOrder: 'stroke' }}>{spec.thresholdXLabel}</text>
+          )}
+        </g>
+      )}
       {(spec.yTicks || []).map((tick, i, arr) => (
         <text key={`yt${i}`} x="34" y={156 - i * (130 / Math.max(1, arr.length - 1))} textAnchor="end" className="chart-label">{tick}</text>
       ))}
       {(spec.xTicks || []).map((tick, i, arr) => (
         <text key={`xt${i}`} x={40 + i * (360 / Math.max(1, arr.length - 1))} y="168" textAnchor="middle" className="chart-label">{tick}</text>
       ))}
-      {spec.points.map(([x, y], i) => {
+      {spec.points.map((point, i) => {
+        const [x, y, color] = Array.isArray(point) ? point : [point.x, point.y, point.color]
         const cx = 40 + x * 360
         const cy = 152 - y * 130
         return (
           <g key={i}>
-            <circle cx={cx} cy={cy} r="4.5" fill="#1e3a5f" />
+            <circle cx={cx} cy={cy} r="4" fill={color || '#1e3a5f'} opacity="0.85" />
             {pointLabels[i] && <text x={cx + 7} y={cy - 7} className="chart-label">{pointLabels[i]}</text>}
           </g>
         )
@@ -281,9 +298,12 @@ function CurveView() {
       <path d="M 35 150 C 120 150 140 28 210 28 C 280 28 300 150 385 150" fill="none" stroke="#2563eb" strokeWidth="3" />
       <line x1="35" y1="150" x2="395" y2="150" className="chart-axis" />
       {[150, 270].map((x) => <line key={x} x1={x} y1="45" x2={x} y2="150" stroke="#93c5fd" strokeDasharray="4 4" />)}
+      {[90, 330].map((x) => <line key={x} x1={x} y1="95" x2={x} y2="150" stroke="#bfdbfe" strokeDasharray="4 4" />)}
       <text x="210" y="172" textAnchor="middle" className="chart-label">Mean</text>
       <text x="150" y="172" textAnchor="middle" className="chart-label">−1σ</text>
       <text x="270" y="172" textAnchor="middle" className="chart-label">+1σ</text>
+      <text x="90" y="172" textAnchor="middle" className="chart-label">−2σ</text>
+      <text x="330" y="172" textAnchor="middle" className="chart-label">+2σ</text>
     </svg>
   )
 }
@@ -370,7 +390,7 @@ function Venn3View({ spec }) {
         <circle cx="294" cy="108" r="59" fill="#f59e0b" fillOpacity="0.16" stroke="#f59e0b" strokeWidth="2" />
         <circle cx="249" cy="172" r="59" fill={green} fillOpacity="0.16" stroke={green} strokeWidth="2" />
         <text x="87" y="63" className="set-label venn-label-a">{labels.a}</text>
-        <text x="368" y="63" className="set-label venn-label-b">{labels.b}</text>
+        <text x="468" y="63" textAnchor="end" className="set-label venn-label-b">{labels.b}</text>
         <text x="249" y="240" textAnchor="middle" className="set-label venn-label-c">{labels.c}</text>
         <text x="180" y="108" textAnchor="middle" className="venn-count">{v.aOnly}</text>
         <text x="318" y="108" textAnchor="middle" className="venn-count">{v.bOnly}</text>
@@ -400,10 +420,16 @@ export default function Visual({ spec }) {
           ? <PieView slices={spec.slices} />
           : <>
               <div className="pie-chart" style={{ background: pieGradient(spec.slices) }} />
-              <Legend items={spec.slices} />
+              <Legend items={spec.slices.map((slice) => ({ ...slice, value: `${slice.value}%` }))} />
             </>
       )}
-      {spec.type === 'scatter' && <ScatterView spec={spec} />}
+      {spec.type === 'scatter' && (
+        <>
+          <ScatterView spec={spec} />
+          {spec.legend && <Legend items={spec.legend} />}
+          {spec.note && <div className="visual-note">{spec.note}</div>}
+        </>
+      )}
       {spec.type === 'curve' && <CurveView />}
       {spec.type === 'venn2' && <Venn2View spec={spec} />}
       {spec.type === 'venn3' && <Venn3View spec={spec} />}

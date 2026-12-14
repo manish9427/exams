@@ -22,6 +22,91 @@ const venn2 = (title, left, both, right, outside = null, leftLabel = 'Set 1', ri
 const venn3 = (title, data) => ({ type: 'venn3', title, labels: data.labels, values: data.values || data })
 const stacked = (title, segments) => ({ type: 'stackedBar', title, segments })
 
+// Day 1 Q41–43: schematic freight-rake scatter plot. The directions give the
+// shares (Coal 55%, remainder Iron Ore : Cement = 5 : 4) and the percentages
+// above y = 45 km/h (70% / 60% / 85%), so the plot must NOT state the derived
+// rake counts (440 / 200 / 160) — Q41 asks for one of them. Each commodity is
+// shown with 20 representative points, the same number above the threshold
+// line as the stated percentage (14 / 12 / 17). Colours match the Q36–38 pie.
+function rakeScatter() {
+  let seed = 42
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return seed / 2147483648
+  }
+  const groups = [
+    { color: blue, xMin: 0.55, xMax: 0.95, above: 14 },
+    { color: amber, xMin: 0.35, xMax: 0.75, above: 12 },
+    { color: purple, xMin: 0.15, xMax: 0.55, above: 17 },
+  ]
+  const points = []
+  for (const group of groups) {
+    for (let i = 0; i < 20; i++) {
+      const x = group.xMin + rand() * (group.xMax - group.xMin)
+      const y = i < group.above ? 0.53 + rand() * 0.39 : 0.08 + rand() * 0.39
+      points.push([x, y, group.color])
+    }
+  }
+  return scatter('Scatter plot — trailing load vs corridor speed (800 rakes)', points, null, {
+    xTicks: ['0', '1000', '2000', '3000', '4000'],
+    yTicks: ['20', '30', '40', '50', '60', '70'],
+    xLabel: 'Trailing load (tonnes)',
+    yLabel: 'Average corridor speed (km/h)',
+    thresholdY: 0.5,
+    thresholdLabel: 'y = 45 km/h',
+    legend: [
+      { label: 'Coal', color: blue },
+      { label: 'Iron Ore', color: amber },
+      { label: 'Cement', color: purple },
+    ],
+    note: 'Schematic plot — points are representative only, not all 800 rakes. The percentages above the line are given in the directions.',
+  })
+}
+
+const rakeScatterSpec = rakeScatter()
+
+// Day 2 Q35–38: freight-train scatter plot. The directions give the quadrant
+// totals (I=210, II=60, III=240, IV=90 of 600), so the plot shows 60
+// representative points — each representing 10 trains — in the same quadrant
+// proportions (21 / 6 / 24 / 9), split by x = 30 and y = 750 m.
+function freightScatter() {
+  let seed = 7
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return seed / 2147483648
+  }
+  const groups = [
+    { label: 'Quadrant I', color: blue, count: 21, xMin: 0.64, xMax: 0.97, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant II', color: red, count: 6, xMin: 0.04, xMax: 0.56, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant III', color: green, count: 24, xMin: 0.04, xMax: 0.56, yMin: 0.05, yMax: 0.71 },
+    { label: 'Quadrant IV', color: amber, count: 9, xMin: 0.64, xMax: 0.97, yMin: 0.05, yMax: 0.71 },
+  ]
+  const points = []
+  for (const group of groups) {
+    for (let i = 0; i < group.count; i++) {
+      points.push([
+        group.xMin + rand() * (group.xMax - group.xMin),
+        group.yMin + rand() * (group.yMax - group.yMin),
+        group.color,
+      ])
+    }
+  }
+  return scatter('Scatter plot — train load vs braking distance (600 trains)', points, null, {
+    xTicks: ['0', '10', '20', '30', '40', '50'],
+    yTicks: ['0', '250', '500', '750', '1000'],
+    xLabel: 'Train load (x, in ’00 tonnes)',
+    yLabel: 'Braking distance (y, metres)',
+    thresholdX: 0.6,
+    thresholdXLabel: 'x = 30',
+    thresholdY: 0.75,
+    thresholdLabel: 'y = 750 m',
+    legend: groups.map(({ label, color }) => ({ label, color })),
+    note: 'Schematic plot — each point represents 10 trains (60 shown of 600), in the same quadrant proportions given in the directions.',
+  })
+}
+
+const freightScatterSpec = freightScatter()
+
 const salesTable = table('Sales of three days', ['Day', 'Sales (units)'], [
   ['Monday', '120'], ['Tuesday', '150'], ['Wednesday', '180'],
 ])
@@ -96,17 +181,13 @@ export const VISUALS = {
       { label: 'Fertilizers', value: 17.5, color: red },
     ]),
     39: curve(),
-    40: venn2('Apprentices passing technical tests — 180', 105, 50, 95, 30, 'Signal Engineering', 'Track Maintenance', 180),
-    // Q41–43: freight-rake scatter summary
-    41: table('Freight rakes by commodity — 800 rakes', ['Commodity', 'Rakes', 'Above 45 km/h'], [
-      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
-    ]),
-    42: table('Freight rakes by commodity — 800 rakes', ['Commodity', 'Rakes', 'Above 45 km/h'], [
-      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
-    ]),
-    43: table('Freight rakes by commodity — 800 rakes', ['Commodity', 'Rakes', 'Above 45 km/h'], [
-      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
-    ]),
+    // Venn2View expects ONLY counts: Signal only 55, both 50, Track only 45
+    // (totals 105 and 95, neither 30, surveyed 180 — shown in its caption).
+    40: venn2('Apprentices passing technical tests — 180', 55, 50, 45, 30, 'Signal Engineering', 'Track Maintenance', 180),
+    // Q41–43: freight-rake scatter plot (x = trailing load, y = corridor speed)
+    41: rakeScatterSpec,
+    42: rakeScatterSpec,
+    43: rakeScatterSpec,
     // Q57–58: three-mode commuter survey
     57: venn3('Commute modes of 250 railway commuters', {
       labels: { a: 'Suburban', b: 'Metro', c: 'Feeder Bus' },
@@ -167,31 +248,11 @@ export const VISUALS = {
       ['Mumbai Central (BCT)', '900', '88%', '20', '780'],
       ['Howrah (HWH)', '700', '75%', '30', '650'],
     ]),
-    // Q35–38: scatter-plot quadrant summary
-    35: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
-      ['I', 'x > 30', 'y > 750 m', '210'],
-      ['II', 'x ≤ 30', 'y > 750 m', '60'],
-      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
-      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
-    ]),
-    36: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
-      ['I', 'x > 30', 'y > 750 m', '210'],
-      ['II', 'x ≤ 30', 'y > 750 m', '60'],
-      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
-      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
-    ]),
-    37: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
-      ['I', 'x > 30', 'y > 750 m', '210'],
-      ['II', 'x ≤ 30', 'y > 750 m', '60'],
-      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
-      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
-    ]),
-    38: table('Freight-train scatter-plot quadrant summary — 600 trains', ['Quadrant', 'Load (x)', 'Braking distance (y)', 'Trains'], [
-      ['I', 'x > 30', 'y > 750 m', '210'],
-      ['II', 'x ≤ 30', 'y > 750 m', '60'],
-      ['III', 'x ≤ 30', 'y ≤ 750 m', '240'],
-      ['IV', 'x > 30', 'y ≤ 750 m', '90'],
-    ]),
+    // Q35–38: freight-train scatter plot (x = load, y = braking distance)
+    35: freightScatterSpec,
+    36: freightScatterSpec,
+    37: freightScatterSpec,
+    38: freightScatterSpec,
     // Q39–41: normal distribution curve
     39: curve(),
     40: curve(),
