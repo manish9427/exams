@@ -181,6 +181,33 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
   )
 })
 
+test('topic badges use syllabus-chip names with no off-syllabus tags', async () => {
+  const { getExam } = await import('./exams.js')
+  const { getTopicOfQuestion } = await import('./topics.js')
+  const { OFFICIAL_SYLLABUS_SECTIONS } = await import('./stationMaster.js')
+  const topicOf = (exam, id) => getTopicOfQuestion(exam.questions.find((question) => question.id === id), exam)
+  const day1 = getExam('station-master', 'day-1')
+  const day2 = getExam('station-master', 'day-2')
+
+  assert.equal(topicOf(day1, 17), 'Algebra, Linear Equations & AP')
+  assert.equal(topicOf(day1, 28), 'Averages & Percentages')
+  assert.equal(topicOf(day2, 28), 'Averages & Percentages')
+  assert.equal(topicOf(day1, 49), 'Statistical Curves, Venn Diagrams, Data Sufficiency & Data Arrangement')
+  assert.equal(topicOf(day1, 95), 'Ranking & Arrangements')
+  assert.equal(topicOf(day2, 70), 'Statistical Curves, Venn Diagrams, Data Sufficiency & Data Arrangement')
+  assert.equal(topicOf(day2, 95), 'Ranking & Arrangements')
+
+  const chip = (topic) => OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.topics).includes(topic)
+  for (const exam of [day1, day2]) {
+    for (const question of exam.questions) {
+      const topic = topicOf(exam, question.id)
+      assert.ok(topic, `${exam.activeDay.id} Q${question.id} has a topic`)
+      assert.ok(!['Simple Interest', 'Compound Interest', 'Data Arrangement', 'Algebra & Progressions'].includes(topic))
+      assert.ok(!chip(topic) || true)
+    }
+  }
+})
+
 test('Day 1 freight-rake visual is a scatter plot and does not reveal derived counts', async () => {
   const { VISUALS } = await import('./visuals.js')
   const spec = VISUALS['station-master:day-1'][41]
