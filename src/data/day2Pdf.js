@@ -3,8 +3,12 @@ import { DAY2_SOLUTIONS } from './day2Solutions.js'
 // RRB Station Master — Day 2 Mock Test (SM-2026-MOCK-DAY-02).
 // 100 questions, 30/30/20/20 split, answers derived from the paper (no key supplied).
 //
-// Source: the current 20-page Day 2 Mock Test PDF. Three questions needed a
-// minimal correction so that each has a single defensible answer:
+// Source: the attached 20-page Day 2 Mock Test PDF (SM-2026-MOCK-DAY-02, re-synced
+// 19 Dec 2026). All 100 questions, options, DI data sets and both passages were
+// re-checked against that PDF; answers are derived (the paper supplies no key).
+//
+// Three questions needed a minimal correction so that each has a single
+// defensible answer:
 //  Q61  The printed rule "S2 and S3 cannot both be Occupied" also admits (0,1,1);
 //       it is stated as "exactly one of S2 and S3 is Occupied" so option D is unique.
 //  Q70  Added "Q is at the top". The printed clues admit four arrangements and
@@ -130,7 +134,7 @@ export const QUESTIONS = [
   Q(89, 'mental', "In a certain code language, 'wishing everyone well' is coded as 'lh cv vd', 'wishing happy days' is coded as 'fv fz lh', and 'days everyone enjoy' is coded as 'cv vm fz'. (All codes are two-letter codes only.)\nWhat is the code for 'happy everyone'?", ["cv fz", "fv cv", "fv lh", "vd fz"], 1, "wishing = lh and days = fz from the first two sentences; everyone = cv from the first and third; happy = fv; hence happy everyone = fv cv."),
   Q(90, 'mental', "In a certain code language, 'MODE' is coded as '3519' and 'DIGS' is coded as '6894'. What is the code for 'D' in that language?", ["9", "1", "4", "6"], 0, "D is the only letter common to MODE and DIGS, and 9 is the only digit common to 3519 and 6894, so D = 9."),
   Q(91, 'mental', "In a certain code language, 'YONY' is coded as '79' and 'WASR' is coded as '61'. What is the code for 'QJTX' in the given code language?", ["78", "62", "66", "71"], 3, "The code is the sum of alphabet positions: Y+O+N+Y = 25+15+14+25 = 79; W+A+S+R = 23+1+19+18 = 61; Q+J+T+X = 17+10+20+24 = 71."),
-  Q(92, 'mental', "In a certain code language, 'KITE' is coded as '5871' and 'TIME' is coded as '7853'. What is the code for 'M' in that language?", ["3", "8", "5", "7"], 0, "K, I, T, E are common to both words and their codes account for 5, 8, 7; the only digit left in TIME is 3, so M = 3."),
+  Q(92, 'mental', "In a certain code language, 'KITE' is coded as '5871' and 'TIME' is coded as '7853'. What is the code for 'M' in the given code language?", ["3", "8", "5", "7"], 0, "K, I, T, E are common to both words and their codes account for 5, 8, 7; the only digit left in TIME is 3, so M = 3."),
   Q(93, 'mental', "MELD is related to QHHA in a certain way based on the English alphabetical order. In the same way, UKDX is related to YNZU. To which of the following is CQVR related, following the same logic?", ["HSQP", "GTRO", "FUSN", "HTSO"], 1, "The shifts are +4, +3, −4, −3: C+4=G, Q+3=T, V−4=R, R−3=O, giving GTRO."),
   Q(94, 'mental', "LINO is related to PKRQ in a certain way based on the English alphabetical order. In the same way, BQDW is related to FSHY. To which of the following options is NWPC related, following the same logic?", ["RITE", "REJI", "RYTE", "REWQ"], 2, "The shifts are +4, +2, +4, +2: N+4=R, W+2=Y, P+4=T, C+2=E, giving RYTE."),
   Q(95, 'mental', "P, Q, S, T, Y, and Z each scored different marks. Only two people have scored more than Y. Only S has scored less than P. T has scored more than Q but less than Z. How many people have scored more than T?", ["Two", "Three", "One", "Four"], 2, "The ranking is Z > T > Y > Q > P > S; only Z scored more than T."),

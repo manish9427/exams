@@ -56,7 +56,7 @@ const DI_DIRECTIONS = {
   ],
   'station-master:day-2': [
     { from: 31, to: 34, text: 'Study the table showing total scheduled trains, punctuality (%), average delay per delayed train and daily footfall across five Railway Divisions during Q2 FY 2025–26, and answer the questions that follow.' },
-    { from: 35, to: 38, text: 'A Railway Safety & Operations audit plotted 600 freight trains on a scatter plot with train load (x, in \u201900 tonnes) and braking distance (y, in metres). The reference lines x = 30 and y = 750 divide the points into quadrants: I (x > 30, y > 750) = 210; II (x ≤ 30, y > 750) = 60; III (x ≤ 30, y ≤ 750) = 240; IV (x > 30, y ≤ 750) = 90.' },
+    { from: 35, to: 38, text: 'A Railway Safety & Operations audit plotted 600 freight trains on a scatter plot where the horizontal axis (x) represents train load (in \u201900 tonnes) and the vertical axis (y) represents braking distance (in metres) from a standard speed of 60 km/h. The reference lines x = 30 (3,000 tonnes) and y = 750 m divide the points into quadrants: I (x > 30, y > 750) = 210; II (x ≤ 30, y > 750) = 60; III (x ≤ 30, y ≤ 750) = 240; IV (x > 30, y ≤ 750) = 90.' },
     { from: 39, to: 41, text: 'In a normal distribution of daily EMU turnaround times, the mean is 48 minutes and the standard deviation is 6 minutes. Use the empirical rule: ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
     { from: 42, to: 44, text: 'Out of 400 station supervisors surveyed, 220 are certified in Automated Signalling (A), 190 in Crew Management Systems (B) and 160 in Freight Operations Information System (C); 85 are certified in both A and B, 70 in both B and C, 65 in both A and C, and 30 in all three.' },
   ],

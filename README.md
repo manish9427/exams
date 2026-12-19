@@ -16,7 +16,7 @@ Production build: `npm run build`. Unit tests: `npm test`.
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
 - **Day 1** — questions from the attached `RRB Station Master CEN 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), fully rebuilt from the 20-page paper: 30/30/20/20 split, all 100 questions and options checked against the PDF, with formula-first solutions, DI visuals and both RC passages.
-- **Day 2** — questions from `RRB Station Master CEN 08_2026 — Day 2 Mock Test.pdf` (`src/data/day2Pdf.js`), with the same 30/30/20/20 pattern, four DI data sets (table, scatter-quadrant summary, normal curve and three-set Venn), and formula-first solutions.
+- **Day 2** — questions from the attached `RRB Station Master CEN 08_2026 — Day 2 Mock Test.pdf` (re-synced 19 Dec 2026; `src/data/day2Pdf.js`), with the same 30/30/20/20 pattern, four DI data sets (table, scatter plot, normal curve and three-set Venn), and formula-first solutions.
 
 Keying notes are documented at the top of each bank:
 

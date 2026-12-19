@@ -153,6 +153,7 @@ test('Day 2 bank is complete and its keying corrections are applied', async () =
 
   const q61 = QUESTIONS.find((question) => question.id === 61)
   const q70 = QUESTIONS.find((question) => question.id === 70)
+  const q92 = QUESTIONS.find((question) => question.id === 92)
   const q95 = QUESTIONS.find((question) => question.id === 95)
   const q100 = QUESTIONS.find((question) => question.id === 100)
 
@@ -160,6 +161,8 @@ test('Day 2 bank is complete and its keying corrections are applied', async () =
   assert.ok(q61.text.includes('Exactly one of S2 and S3 is Occupied'))
   assert.equal(q70.answer, 2)
   assert.ok(q70.text.includes('Q is at the top'))
+  assert.equal(q92.answer, 0)
+  assert.ok(q92.text.includes("in the given code language"))
   assert.equal(q95.answer, 2)
   assert.equal(q100.answer, 2)
   assert.ok(q100.text.includes('C6 is ahead of C4'))
