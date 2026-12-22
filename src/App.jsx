@@ -1811,19 +1811,18 @@ function HeaderSelect({ label, value, options, onChange }) {
 }
 
 function LensButton({ text }) {
+  const query = encodeURIComponent(text)
   return (
-    <button
-      type="button"
+    <a
       className="lens-btn"
-      onClick={() => {
-        const query = encodeURIComponent(text)
-        window.open(`https://www.google.com/search?q=${query}&udm=50`, '_blank', 'noopener,noreferrer')
-      }}
+      href={`https://www.google.com/search?q=${query}&udm=50`}
+      target="_blank"
+      rel="noopener noreferrer"
       title="Open in Google AI Mode"
       aria-label="Open in Google AI Mode"
     >
-      <LensIcon /> <span>Google Lens</span>
-    </button>
+      <LensIcon /> <span>Google AI Mode</span>
+    </a>
   )
 }
 

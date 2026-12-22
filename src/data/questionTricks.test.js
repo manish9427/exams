@@ -316,6 +316,17 @@ test('normal-curve visual marks ±2σ used by Day 1 Q39 and Day 2 Q39–41', asy
   assert.ok(source.includes('x="90"'))
 })
 
+test('Google AI Mode search is a real anchor, not a popup-prone window.open button', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const source = await readFile(new URL('../App.jsx', import.meta.url), 'utf8')
+
+  assert.ok(source.includes('target="_blank"'))
+  assert.ok(source.includes('rel="noopener noreferrer"'))
+  assert.ok(source.includes('https://www.google.com/search?q='))
+  assert.ok(source.includes('&udm=50'))
+  assert.ok(!source.includes("window.open(`https://www.google.com/search"))
+})
+
 test('every question in the live banks produces a clean card with no topic leakage', async () => {
   const { EXAMS, getExam } = await import('./exams.js')
   for (const exam of EXAMS) {
