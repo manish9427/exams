@@ -50,9 +50,10 @@ const DI_DIRECTIONS = {
     { from: 41, to: 43, text: 'A zonal freight control office monitored 800 loaded freight rakes across Coal, Iron Ore and Cement streams; a caselet and table summarise counts and corridor speeds.' },
   ],
   'station-master:day-3': [
-    { from: 31, to: 35, text: 'The table shows the number of suburban and express trains handled daily and the average platform occupancy rate (%) across five major Railway Junctions during Q3.' },
-    { from: 36, to: 40, text: 'A zonal railway workshop records an annual expenditure of ₹720 Crore across five heads; the pie chart shows their central angles.' },
-    { from: 41, to: 43, text: 'A coaching maintenance depot overhauled 400 passenger coaches across LHB AC, LHB Non-AC and ICF Conventional categories; a caselet and table summarise counts and turnaround times.' },
+    { from: 31, to: 34, text: 'Study the multi-source operational table below showing freight wagons dispatched, turnaround time (hours), damaged-wagon rate (%), and revenue (₹ crores) across five Railway Zones during Q3 FY 2025–26, and answer the questions that follow.' },
+    { from: 35, to: 38, text: 'A scatter plot of 500 locomotive trips plots gross trailing load (x, in \u201900 tonnes) on the horizontal axis against specific energy consumption (y, in kWh per 1,000 GTKM) on the vertical axis, partitioned by x = 35 and y = 12: Quadrant I (x > 35, y > 12) = 110 trips; Quadrant II (x ≤ 35, y > 12) = 140 trips; Quadrant III (x ≤ 35, y ≤ 12) = 100 trips; Quadrant IV (x > 35, y ≤ 12) = 150 trips.' },
+    { from: 39, to: 41, text: 'A statistical normal distribution curve models daily ticket-booking latencies (in seconds) with mean (μ) = 24 s and standard deviation (σ) = 4 s. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
+    { from: 42, to: 44, text: 'In a survey of 500 station staff, 260 know Hindi (H), 240 know English (E), and 180 know Kannada (K); 110 know both H and E, 80 know both E and K, 70 know both H and K, and 40 know all three.' },
   ],
   'station-master:day-2': [
     { from: 31, to: 34, text: 'Study the table showing total scheduled trains, punctuality (%), average delay per delayed train and daily footfall across five Railway Divisions during Q2 FY 2025–26, and answer the questions that follow.' },

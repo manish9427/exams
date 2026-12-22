@@ -107,6 +107,48 @@ function freightScatter() {
 
 const freightScatterSpec = freightScatter()
 
+// Day 3 Q35–38: locomotive-trip scatter plot. The directions give the quadrant
+// totals (I=110, II=140, III=100, IV=150 of 500), so the plot shows 50
+// representative points — each representing 10 trips — in the same quadrant
+// proportions (11 / 14 / 10 / 15), split by x = 35 and y = 12.
+function locoScatter() {
+  let seed = 11
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return seed / 2147483648
+  }
+  const groups = [
+    { label: 'Quadrant I', color: blue, count: 11, xMin: 0.74, xMax: 0.97, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant II', color: red, count: 14, xMin: 0.04, xMax: 0.66, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant III', color: green, count: 10, xMin: 0.04, xMax: 0.66, yMin: 0.05, yMax: 0.71 },
+    { label: 'Quadrant IV', color: amber, count: 15, xMin: 0.74, xMax: 0.97, yMin: 0.05, yMax: 0.71 },
+  ]
+  const points = []
+  for (const group of groups) {
+    for (let i = 0; i < group.count; i++) {
+      points.push([
+        group.xMin + rand() * (group.xMax - group.xMin),
+        group.yMin + rand() * (group.yMax - group.yMin),
+        group.color,
+      ])
+    }
+  }
+  return scatter('Scatter plot — trailing load vs specific energy (500 trips)', points, null, {
+    xTicks: ['0', '10', '20', '35', '45', '50'],
+    yTicks: ['0', '4', '8', '12', '16', '20'],
+    xLabel: 'Gross Trailing Load (x, in \u201900 tonnes)',
+    yLabel: 'Specific Energy (y, kWh per 1,000 GTKM)',
+    thresholdX: 0.7,
+    thresholdXLabel: 'x = 35',
+    thresholdY: 0.6,
+    thresholdLabel: 'y = 12',
+    legend: groups.map(({ label, color }) => ({ label, color })),
+    note: 'Schematic plot — each point represents 10 trips (50 shown of 500), in the same quadrant proportions given in the directions.',
+  })
+}
+
+const locoScatterSpec = locoScatter()
+
 const salesTable = table('Sales of three days', ['Day', 'Sales (units)'], [
   ['Monday', '120'], ['Tuesday', '150'], ['Wednesday', '180'],
 ])
@@ -273,44 +315,60 @@ export const VISUALS = {
     // Q45–60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-3': {
-    // Q31–35: junction trains and platform occupancy table
-    31: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
-      ['Howrah', '480', '120', '23', '88%'],
-      ['New Delhi', '210', '190', '16', '94%'],
-      ['CSMT', '640', '80', '18', '90%'],
-      ['Chennai Central', '320', '130', '17', '82%'],
-      ['Secunderabad', '250', '150', '10', '86%'],
+    // Q31–34: zonal operational table
+    31: table('Zonal operations — Q3 FY 2025–26', ['Railway Zone', 'Wagons Dispatched', 'Avg. Turnaround (hrs)', 'Damaged Rate (%)', 'Revenue (₹ Cr)'], [
+      ['South Western (SWR)', '1,200', '36', '2.5%', '480'],
+      ['South Central (SCR)', '1,500', '40', '3.0%', '620'],
+      ['Southern (SR)', '1,000', '32', '2.0%', '410'],
+      ['Central (CR)', '1,800', '44', '3.5%', '750'],
+      ['Eastern (ER)', '1,600', '48', '4.0%', '690'],
     ]),
-    32: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
-      ['Howrah', '480', '120', '23', '88%'],
-      ['New Delhi', '210', '190', '16', '94%'],
-      ['CSMT', '640', '80', '18', '90%'],
-      ['Chennai Central', '320', '130', '17', '82%'],
-      ['Secunderabad', '250', '150', '10', '86%'],
+    32: table('Zonal operations — Q3 FY 2025–26', ['Railway Zone', 'Wagons Dispatched', 'Avg. Turnaround (hrs)', 'Damaged Rate (%)', 'Revenue (₹ Cr)'], [
+      ['South Western (SWR)', '1,200', '36', '2.5%', '480'],
+      ['South Central (SCR)', '1,500', '40', '3.0%', '620'],
+      ['Southern (SR)', '1,000', '32', '2.0%', '410'],
+      ['Central (CR)', '1,800', '44', '3.5%', '750'],
+      ['Eastern (ER)', '1,600', '48', '4.0%', '690'],
     ]),
-    33: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
-      ['Howrah', '480', '120', '23', '88%'],
-      ['New Delhi', '210', '190', '16', '94%'],
-      ['CSMT', '640', '80', '18', '90%'],
-      ['Chennai Central', '320', '130', '17', '82%'],
-      ['Secunderabad', '250', '150', '10', '86%'],
+    33: table('Zonal operations — Q3 FY 2025–26', ['Railway Zone', 'Wagons Dispatched', 'Avg. Turnaround (hrs)', 'Damaged Rate (%)', 'Revenue (₹ Cr)'], [
+      ['South Western (SWR)', '1,200', '36', '2.5%', '480'],
+      ['South Central (SCR)', '1,500', '40', '3.0%', '620'],
+      ['Southern (SR)', '1,000', '32', '2.0%', '410'],
+      ['Central (CR)', '1,800', '44', '3.5%', '750'],
+      ['Eastern (ER)', '1,600', '48', '4.0%', '690'],
     ]),
-    34: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
-      ['Howrah', '480', '120', '23', '88%'],
-      ['New Delhi', '210', '190', '16', '94%'],
-      ['CSMT', '640', '80', '18', '90%'],
-      ['Chennai Central', '320', '130', '17', '82%'],
-      ['Secunderabad', '250', '150', '10', '86%'],
+    34: table('Zonal operations — Q3 FY 2025–26', ['Railway Zone', 'Wagons Dispatched', 'Avg. Turnaround (hrs)', 'Damaged Rate (%)', 'Revenue (₹ Cr)'], [
+      ['South Western (SWR)', '1,200', '36', '2.5%', '480'],
+      ['South Central (SCR)', '1,500', '40', '3.0%', '620'],
+      ['Southern (SR)', '1,000', '32', '2.0%', '410'],
+      ['Central (CR)', '1,800', '44', '3.5%', '750'],
+      ['Eastern (ER)', '1,600', '48', '4.0%', '690'],
     ]),
-    35: table('Daily trains by railway junction', ['Junction', 'Suburban', 'Express', 'Platforms', 'Occupancy'], [
-      ['Howrah', '480', '120', '23', '88%'],
-      ['New Delhi', '210', '190', '16', '94%'],
-      ['CSMT', '640', '80', '18', '90%'],
-      ['Chennai Central', '320', '130', '17', '82%'],
-      ['Secunderabad', '250', '150', '10', '86%'],
-    ]),
-    // Q36–38: workshop expenditure pie chart (angles 126°, 90°, 72°, 45°, 27°)
-    36: pie('Workshop expenditure — ₹720 Crore', [
+    // Q35–38: locomotive-trip scatter plot (x = trailing load, y = specific energy)
+    35: locoScatterSpec,
+    36: locoScatterSpec,
+    37: locoScatterSpec,
+    38: locoScatterSpec,
+    // Q39–41: normal distribution curve
+    39: curve(),
+    40: curve(),
+    41: curve(),
+    // Q42–44: three-set Venn diagram
+    42: venn3('Languages known — 500 station staff', {
+      labels: { a: 'Hindi (H)', b: 'English (E)', c: 'Kannada (K)' },
+      values: { aOnly: 120, bOnly: 90, cOnly: 70, abOnly: 70, acOnly: 30, bcOnly: 40, all: 40, none: 40 },
+    }),
+    43: venn3('Languages known — 500 station staff', {
+      labels: { a: 'Hindi (H)', b: 'English (E)', c: 'Kannada (K)' },
+      values: { aOnly: 120, bOnly: 90, cOnly: 70, abOnly: 70, acOnly: 30, bcOnly: 40, all: 40, none: 40 },
+    }),
+    44: venn3('Languages known — 500 station staff', {
+      labels: { a: 'Hindi (H)', b: 'English (E)', c: 'Kannada (K)' },
+      values: { aOnly: 120, bOnly: 90, cOnly: 70, abOnly: 70, acOnly: 30, bcOnly: 40, all: 40, none: 40 },
+    }),
+    // Q45–60: Data Sufficiency / Data Arrangement — pure text.
+    // (Legacy Q37–38 pie below is retained for dormant reference only.)
+    _legacy38: pie('Workshop expenditure — ₹720 Crore', [
       { label: 'Traction Power', value: 35, color: blue },
       { label: 'Rolling Stock Spares', value: 25, color: amber },
       { label: 'Staff Allowances', value: 20, color: green },
