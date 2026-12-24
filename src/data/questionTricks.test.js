@@ -205,11 +205,11 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
 
   assert.equal(
     getTopicOfQuestion(day1.questions.find((question) => question.id === 1), day1),
-    'Work, Energy & Power',
+    'Work, Power, Energy, Kinetic Energy, Friction',
   )
   assert.equal(
     getTopicOfQuestion(day2.questions.find((question) => question.id === 31), day2),
-    'Data Interpretation & Statistics',
+    'Data Analysis & Interpretation (30 marks)',
   )
   assert.equal(
     getTopicOfQuestion(day3.questions.find((question) => question.id === 17), day3),
@@ -217,7 +217,7 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
   )
   assert.equal(
     getTopicOfQuestion(day3.questions.find((question) => question.id === 50), day3),
-    'Statistical Curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
+    'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
   )
 })
 
@@ -230,24 +230,27 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   const day2 = getExam('station-master', 'day-2')
   const day3 = getExam('station-master', 'day-3')
 
-  assert.equal(topicOf(day1, 17), 'Algebra, Linear Equations & AP')
-  assert.equal(topicOf(day1, 28), 'Averages & Percentages')
-  assert.equal(topicOf(day2, 28), 'Averages & Percentages')
-  assert.equal(topicOf(day1, 49), 'Statistical Curves, Venn Diagrams, Data Sufficiency & Data Arrangement')
+  assert.equal(topicOf(day1, 1), 'Work, Power, Energy, Kinetic Energy, Friction')
+  assert.equal(topicOf(day1, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
+  assert.equal(topicOf(day1, 28), 'Number System, Ratio & Proportion, Averages, Percentages')
+  assert.equal(topicOf(day2, 28), 'Number System, Ratio & Proportion, Averages, Percentages')
+  assert.equal(topicOf(day1, 49), 'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement')
   assert.equal(topicOf(day1, 95), 'Ranking & Arrangements')
-  assert.equal(topicOf(day2, 70), 'Statistical Curves, Venn Diagrams, Data Sufficiency & Data Arrangement')
+  assert.equal(topicOf(day2, 70), 'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement')
   assert.equal(topicOf(day2, 95), 'Ranking & Arrangements')
   assert.equal(topicOf(day3, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
   assert.equal(topicOf(day3, 95), 'Ranking & Arrangements')
   assert.equal(day3.questions.length, 100)
 
-  const chip = (topic) => OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.topics).includes(topic)
+  const chips = OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.topics)
+  // Bare sub-chips used for Data Sufficiency / Reading Comprehension questions.
+  const allowed = new Set([...chips, 'Data Sufficiency', 'Reading Comprehension (English only)'])
   for (const exam of [day1, day2, day3]) {
     for (const question of exam.questions) {
       const topic = topicOf(exam, question.id)
       assert.ok(topic, `${exam.activeDay.id} Q${question.id} has a topic`)
       assert.ok(!['Simple Interest', 'Compound Interest', 'Data Arrangement', 'Algebra & Progressions'].includes(topic))
-      assert.ok(!chip(topic) || true)
+      assert.ok(allowed.has(topic), `${exam.activeDay.id} Q${question.id} topic "${topic}" is a syllabus chip`)
     }
   }
 })
