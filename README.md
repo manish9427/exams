@@ -18,6 +18,7 @@ The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a 
 - **Day 1** — questions from the attached `RRB Station Master CEN 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), fully rebuilt from the 20-page paper: 30/30/20/20 split, all 100 questions and options checked against the PDF, with formula-first solutions, DI visuals and both RC passages.
 - **Day 2** — questions from the attached `RRB Station Master CEN 08_2026 — Day 2 Mock Test.pdf` (re-synced 19 Dec 2026; `src/data/day2Pdf.js`), with the same 30/30/20/20 pattern, four DI data sets (table, scatter plot, normal curve and three-set Venn), and formula-first solutions.
 - **Day 3** — questions from the attached `RRB Station Master CEN 08_2026 — Day 3 Mock Test.pdf` (`src/data/day3Pdf.js`), 18-page paper with the same 30/30/20/20 pattern, four DI data sets (zonal table, scatter plot, normal curve and three-set Venn), formula-first solutions, and syllabus-chip topic badges.
+- **Day 4** — questions from the attached `RRB Station Master CEN 08_2026 — Day 4 Mock Test.pdf` (`src/data/day4Pdf.js`), 17-page paper with the same 30/30/20/20 pattern, three DI data sets (station table, scatter plot and normal curve), formula-first solutions, and syllabus-chip topic badges.
 
 Keying notes are documented at the top of each bank:
 
@@ -31,6 +32,7 @@ Keying notes are documented at the top of each bank:
 - Day 3 Q50 options list B as the fourth arrangement's neighbour; the clues force B immediate right of F, keyed B.
 - Day 3 Q56 adds "T is immediately above R" so floor 4 is uniquely T (option C).
 - Day 3 Q82's two example triads imply different second-step permutations; keyed to the RAIL example — CALM (option A).
+- Day 4 Q82 option C as printed (CALM – ACLM – MLAC) also follows the permutation; its third word is corrected MLAC → LMAC, leaving PART – APRT – TRAP (option A) unique.
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with derived answer keys, their charts/tables/RC passages, and formula-first step-by-step explanations.
 
@@ -48,7 +50,8 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 - `src/data/day1Pdf.js`, `src/data/day1Solutions.js` — Day 1 question bank and formula-first solutions
 - `src/data/day2Pdf.js`, `src/data/day2Solutions.js` — Day 2 question bank and formula-first solutions
 - `src/data/day3Pdf.js`, `src/data/day3Solutions.js` — Day 3 question bank and formula-first solutions
-- `src/data/day1Topics.js`, `src/data/day2Topics.js`, `src/data/day3Topics.js` — per-question topic tags
+- `src/data/day4Pdf.js`, `src/data/day4Solutions.js` — Day 4 question bank and formula-first solutions
+- `src/data/day1Topics.js`, `src/data/day2Topics.js`, `src/data/day3Topics.js`, `src/data/day4Topics.js` — per-question topic tags
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals
 - `src/data/questionTopics.js`, `src/data/topics.js` — paper-specific topic tags and quizzes

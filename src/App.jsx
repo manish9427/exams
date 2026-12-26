@@ -45,9 +45,9 @@ const DI_DIRECTIONS = {
     { from: 36, to: 40, text: 'A railway recruitment board processes 1,50,000 valid applications across five zones; the pie chart shows their central angles.' },
   ],
   'station-master:day-4': [
-    { from: 31, to: 35, text: 'The table shows the number of locomotives overhauled, spare-parts expenditure (in ₹ Crore) and average turnaround time (in Days) across five Railway Loco Sheds during FY 2025–26.' },
-    { from: 36, to: 40, text: 'A suburban rail network carries 3,60,000 daily commuters across five trunk corridors; the pie chart shows their percentage shares.' },
-    { from: 41, to: 43, text: 'A zonal freight control office monitored 800 loaded freight rakes across Coal, Iron Ore and Cement streams; a caselet and table summarise counts and corridor speeds.' },
+    { from: 31, to: 33, text: 'Study the tabular summary of five Railway Stations\' daily passenger traffic (in thousands) and ticket revenue (in ₹ lakhs) during Q4 FY 2025–26.' },
+    { from: 34, to: 34, text: 'Scatter Plot: 400 freight runs are plotted by Load (x, in \'00 tonnes) vs. Fuel Use (y, in L/km), split at x = 30 and y = 4: Q-I (x > 30, y > 4) = 140; Q-II (x ≤ 30, y > 4) = 40; Q-III (x ≤ 30, y ≤ 4) = 160; Q-IV (x > 30, y ≤ 4) = 60.' },
+    { from: 35, to: 35, text: 'Statistical Normal Distribution Curve: Turnaround times follow a normal distribution with mean μ = 40 mins and σ = 5 mins. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
   ],
   'station-master:day-3': [
     { from: 31, to: 34, text: 'Study the multi-source operational table below showing freight wagons dispatched, turnaround time (hours), damaged-wagon rate (%), and revenue (₹ crores) across five Railway Zones during Q3 FY 2025–26, and answer the questions that follow.' },

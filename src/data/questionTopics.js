@@ -2,9 +2,11 @@
 import { DAY1_TOPICS } from './day1Topics.js'
 import { DAY2_TOPICS } from './day2Topics.js'
 import { DAY3_TOPICS } from './day3Topics.js'
+import { DAY4_TOPICS } from './day4Topics.js'
 
 export const TOPIC_BY_ID = {
   ...DAY1_TOPICS,
   ...DAY2_TOPICS,
   ...DAY3_TOPICS,
+  ...DAY4_TOPICS,
 }

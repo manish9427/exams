@@ -149,6 +149,48 @@ function locoScatter() {
 
 const locoScatterSpec = locoScatter()
 
+// Day 4 Q34: freight-run scatter plot. The directions give the quadrant
+// totals (I=140, II=40, III=160, IV=60 of 400), so the plot shows 40
+// representative points — each representing 10 runs — in the same quadrant
+// proportions (14 / 4 / 16 / 6), split by x = 30 and y = 4.
+function freightRunsScatter() {
+  let seed = 19
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return seed / 2147483648
+  }
+  const groups = [
+    { label: 'Quadrant I', color: blue, count: 14, xMin: 0.64, xMax: 0.97, yMin: 0.72, yMax: 0.97 },
+    { label: 'Quadrant II', color: red, count: 4, xMin: 0.04, xMax: 0.56, yMin: 0.72, yMax: 0.97 },
+    { label: 'Quadrant III', color: green, count: 16, xMin: 0.04, xMax: 0.56, yMin: 0.05, yMax: 0.58 },
+    { label: 'Quadrant IV', color: amber, count: 6, xMin: 0.64, xMax: 0.97, yMin: 0.05, yMax: 0.58 },
+  ]
+  const points = []
+  for (const group of groups) {
+    for (let i = 0; i < group.count; i++) {
+      points.push([
+        group.xMin + rand() * (group.xMax - group.xMin),
+        group.yMin + rand() * (group.yMax - group.yMin),
+        group.color,
+      ])
+    }
+  }
+  return scatter('Scatter plot — load vs fuel use (400 freight runs)', points, null, {
+    xTicks: ['0', '10', '20', '30', '40', '50'],
+    yTicks: ['0', '1', '2', '3', '4', '5', '6'],
+    xLabel: 'Load (x, in ’00 tonnes)',
+    yLabel: 'Fuel Use (y, in L/km)',
+    thresholdX: 0.6,
+    thresholdXLabel: 'x = 30',
+    thresholdY: 2 / 3,
+    thresholdLabel: 'y = 4',
+    legend: groups.map(({ label, color }) => ({ label, color })),
+    note: 'Schematic plot — each point represents 10 runs (40 shown of 400), in the same quadrant proportions given in the directions.',
+  })
+}
+
+const freightRunsScatterSpec = freightRunsScatter()
+
 const salesTable = table('Sales of three days', ['Day', 'Sales (units)'], [
   ['Monday', '120'], ['Tuesday', '150'], ['Wednesday', '180'],
 ])
@@ -404,77 +446,33 @@ export const VISUALS = {
     // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-4': {
-    // Q31–35: loco shed overhauls table
-    31: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
-      ['Ghaziabad', '140', '20', '48', '12 days'],
-      ['Bhusawal', '115', '35', '45', '14 days'],
-      ['Itarsi', '90', '60', '51', '15 days'],
-      ['Tughlakabad', '125', '25', '42', '11 days'],
-      ['Lallaguda', '130', '10', '39', '10 days'],
+    // Q31–33: station traffic and revenue table
+    31: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+      ['Alpha (ALP)', '120', '84', '90%'],
+      ['Beta (BET)', '150', '105', '84%'],
+      ['Gamma (GAM)', '90', '63', '88%'],
+      ['Delta (DEL)', '180', '126', '80%'],
+      ['Epsilon (EPS)', '160', '112', '86%'],
     ]),
-    32: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
-      ['Ghaziabad', '140', '20', '48', '12 days'],
-      ['Bhusawal', '115', '35', '45', '14 days'],
-      ['Itarsi', '90', '60', '51', '15 days'],
-      ['Tughlakabad', '125', '25', '42', '11 days'],
-      ['Lallaguda', '130', '10', '39', '10 days'],
+    32: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+      ['Alpha (ALP)', '120', '84', '90%'],
+      ['Beta (BET)', '150', '105', '84%'],
+      ['Gamma (GAM)', '90', '63', '88%'],
+      ['Delta (DEL)', '180', '126', '80%'],
+      ['Epsilon (EPS)', '160', '112', '86%'],
     ]),
-    33: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
-      ['Ghaziabad', '140', '20', '48', '12 days'],
-      ['Bhusawal', '115', '35', '45', '14 days'],
-      ['Itarsi', '90', '60', '51', '15 days'],
-      ['Tughlakabad', '125', '25', '42', '11 days'],
-      ['Lallaguda', '130', '10', '39', '10 days'],
+    33: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+      ['Alpha (ALP)', '120', '84', '90%'],
+      ['Beta (BET)', '150', '105', '84%'],
+      ['Gamma (GAM)', '90', '63', '88%'],
+      ['Delta (DEL)', '180', '126', '80%'],
+      ['Epsilon (EPS)', '160', '112', '86%'],
     ]),
-    34: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
-      ['Ghaziabad', '140', '20', '48', '12 days'],
-      ['Bhusawal', '115', '35', '45', '14 days'],
-      ['Itarsi', '90', '60', '51', '15 days'],
-      ['Tughlakabad', '125', '25', '42', '11 days'],
-      ['Lallaguda', '130', '10', '39', '10 days'],
-    ]),
-    35: table('Loco shed overhauls FY 2025–26', ['Shed', 'Electric', 'Diesel', 'Spares (₹ Cr)', 'Turnaround'], [
-      ['Ghaziabad', '140', '20', '48', '12 days'],
-      ['Bhusawal', '115', '35', '45', '14 days'],
-      ['Itarsi', '90', '60', '51', '15 days'],
-      ['Tughlakabad', '125', '25', '42', '11 days'],
-      ['Lallaguda', '130', '10', '39', '10 days'],
-    ]),
-    // Q36–38: commuter corridor pie chart
-    36: pie('Daily commuters — 3,60,000 across five corridors', [
-      { label: 'Corridor A', value: 28, color: blue },
-      { label: 'Corridor B', value: 22, color: amber },
-      { label: 'Corridor C', value: 20, color: green },
-      { label: 'Corridor D', value: 18, color: purple },
-      { label: 'Corridor E', value: 12, color: red },
-    ]),
-    37: pie('Daily commuters — 3,60,000 across five corridors', [
-      { label: 'Corridor A', value: 28, color: blue },
-      { label: 'Corridor B', value: 22, color: amber },
-      { label: 'Corridor C', value: 20, color: green },
-      { label: 'Corridor D', value: 18, color: purple },
-      { label: 'Corridor E', value: 12, color: red },
-    ]),
-    38: pie('Daily commuters — 3,60,000 across five corridors', [
-      { label: 'Corridor A', value: 28, color: blue },
-      { label: 'Corridor B', value: 22, color: amber },
-      { label: 'Corridor C', value: 20, color: green },
-      { label: 'Corridor D', value: 18, color: purple },
-      { label: 'Corridor E', value: 12, color: red },
-    ]),
-    39: curve(),
-    40: venn2('Certifications — 160 technicians', 52, 40, 44, 24, 'Air-Brake', 'Traction Bogies', 160),
-    // Q41–43: freight rake caselet (800 rakes)
-    41: table('Freight rakes by commodity — 800 total', ['Commodity', 'Rakes', 'Above 45 km/h'], [
-      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
-    ]),
-    42: table('Freight rakes by commodity — 800 total', ['Commodity', 'Rakes', 'Above 45 km/h'], [
-      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
-    ]),
-    43: table('Freight rakes by commodity — 800 total', ['Commodity', 'Rakes', 'Above 45 km/h'], [
-      ['Coal', '440', '70%'], ['Iron Ore', '200', '60%'], ['Cement', '160', '85%'],
-    ]),
-    // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
+    // Q34: freight-run scatter plot (x = load, y = fuel use)
+    34: freightRunsScatterSpec,
+    // Q35: normal distribution curve
+    35: curve(),
+    // Q36–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-5': {
     // Q31–35: terminal earnings and footfall table
