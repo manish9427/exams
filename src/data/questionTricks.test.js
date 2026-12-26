@@ -214,6 +214,29 @@ test('Day 4 bank is complete and its keying correction is applied', async () => 
   assert.equal(q82.options[2], 'CALM – ACLM – LMAC')
 })
 
+test('Day 5 bank is complete and its keying corrections are applied', async () => {
+  const { QUESTIONS, PASSAGES } = await import('./day5Pdf.js')
+
+  assert.equal(QUESTIONS.length, 100)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'scienceMath').length, 30)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'dataAnalysis').length, 30)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'logical').length, 20)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'mental').length, 20)
+  assert.ok(PASSAGES.parks && PASSAGES.rainwater)
+  assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
+
+  const q41 = QUESTIONS.find((question) => question.id === 41)
+  const q82 = QUESTIONS.find((question) => question.id === 82)
+
+  assert.equal(q41.answer, 2)
+  assert.ok(q41.text.includes('E is immediate left of D'))
+  assert.equal(q82.answer, 0)
+  assert.equal(q82.options[0], 'LAMP – ALMP – PMAL')
+  assert.equal(q82.options[1], 'STOP – TSOP – POST')
+  assert.equal(q82.options[2], 'RATE – ARTE – TEAR')
+  assert.equal(q82.options[3], 'LIVE – ILVE – VEIL')
+})
+
 test('topic tags resolve for current questions in both Day 1 and Day 2', async () => {
   const { getExam } = await import('./exams.js')
   const { getTopicOfQuestion } = await import('./topics.js')
@@ -221,6 +244,7 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
   const day2 = getExam('station-master', 'day-2')
   const day3 = getExam('station-master', 'day-3')
   const day4 = getExam('station-master', 'day-4')
+  const day5 = getExam('station-master', 'day-5')
 
   assert.equal(
     getTopicOfQuestion(day1.questions.find((question) => question.id === 1), day1),
@@ -246,6 +270,14 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
     getTopicOfQuestion(day4.questions.find((question) => question.id === 50), day4),
     'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
   )
+  assert.equal(
+    getTopicOfQuestion(day5.questions.find((question) => question.id === 17), day5),
+    'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF',
+  )
+  assert.equal(
+    getTopicOfQuestion(day5.questions.find((question) => question.id === 50), day5),
+    'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
+  )
 })
 
 test('topic badges use syllabus-chip names with no off-syllabus tags', async () => {
@@ -257,6 +289,7 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   const day2 = getExam('station-master', 'day-2')
   const day3 = getExam('station-master', 'day-3')
   const day4 = getExam('station-master', 'day-4')
+  const day5 = getExam('station-master', 'day-5')
 
   assert.equal(topicOf(day1, 1), 'Work, Power, Energy, Kinetic Energy, Friction')
   assert.equal(topicOf(day1, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
@@ -272,11 +305,14 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   assert.equal(topicOf(day4, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
   assert.equal(topicOf(day4, 95), 'Ranking & Arrangements')
   assert.equal(day4.questions.length, 100)
+  assert.equal(topicOf(day5, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
+  assert.equal(topicOf(day5, 95), 'Ranking & Arrangements')
+  assert.equal(day5.questions.length, 100)
 
   const chips = OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.topics)
   // Bare sub-chips used for Data Sufficiency / Reading Comprehension questions.
   const allowed = new Set([...chips, 'Data Sufficiency', 'Reading Comprehension (English only)'])
-  for (const exam of [day1, day2, day3, day4]) {
+  for (const exam of [day1, day2, day3, day4, day5]) {
     for (const question of exam.questions) {
       const topic = topicOf(exam, question.id)
       assert.ok(topic, `${exam.activeDay.id} Q${question.id} has a topic`)

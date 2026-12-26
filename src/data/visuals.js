@@ -191,6 +191,48 @@ function freightRunsScatter() {
 
 const freightRunsScatterSpec = freightRunsScatter()
 
+// Day 5 Q34: EMU-service scatter plot. The directions give the quadrant
+// totals (I=160, II=40, III=210, IV=90 of 500), so the plot shows 50
+// representative points — each representing 10 services — in the same
+// quadrant proportions (16 / 4 / 21 / 9), split by x = 80 and y = 45.
+function emuScatter() {
+  let seed = 23
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return seed / 2147483648
+  }
+  const groups = [
+    { label: 'Quadrant I', color: blue, count: 16, xMin: 0.84, xMax: 0.97, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant II', color: red, count: 4, xMin: 0.04, xMax: 0.76, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant III', color: green, count: 21, xMin: 0.04, xMax: 0.76, yMin: 0.05, yMax: 0.71 },
+    { label: 'Quadrant IV', color: amber, count: 9, xMin: 0.84, xMax: 0.97, yMin: 0.05, yMax: 0.71 },
+  ]
+  const points = []
+  for (const group of groups) {
+    for (let i = 0; i < group.count; i++) {
+      points.push([
+        group.xMin + rand() * (group.xMax - group.xMin),
+        group.yMin + rand() * (group.yMax - group.yMin),
+        group.color,
+      ])
+    }
+  }
+  return scatter('Scatter plot — passenger load vs dwell time (500 EMU services)', points, null, {
+    xTicks: ['0', '20', '40', '60', '80', '100'],
+    yTicks: ['0', '15', '30', '45', '60'],
+    xLabel: 'Passenger Load (x, in %)',
+    yLabel: 'Dwell Time (y, in seconds)',
+    thresholdX: 0.8,
+    thresholdXLabel: 'x = 80',
+    thresholdY: 0.75,
+    thresholdLabel: 'y = 45',
+    legend: groups.map(({ label, color }) => ({ label, color })),
+    note: 'Schematic plot — each point represents 10 services (50 shown of 500), in the same quadrant proportions given in the directions.',
+  })
+}
+
+const emuScatterSpec = emuScatter()
+
 const salesTable = table('Sales of three days', ['Day', 'Sales (units)'], [
   ['Monday', '120'], ['Tuesday', '150'], ['Wednesday', '180'],
 ])
@@ -475,67 +517,33 @@ export const VISUALS = {
     // Q36–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-5': {
-    // Q31–35: terminal earnings and footfall table
-    31: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
-      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
-      ['New Delhi', '160', '32', '38.0', '96%'],
-      ['Howrah', '130', '28', '40.0', '91%'],
-      ['Bengaluru', '110', '18', '24.0', '88%'],
-      ['Ahmedabad', '95', '22', '20.5', '85%'],
+    // Q31–33: terminal freight tonnage and revenue table
+    31: table('Monthly freight tonnage and handling revenue — Q1 FY 2026–27', ['Terminal', 'Freight Tonnage (\'000 t)', 'Revenue (₹ Lakhs)', 'On-Time Dispatch (%)'], [
+      ['North Hub (NH)', '200', '140', '88%'],
+      ['South Hub (SH)', '250', '175', '82%'],
+      ['East Hub (EH)', '150', '105', '90%'],
+      ['West Hub (WH)', '300', '210', '84%'],
+      ['Central Hub (CH)', '100', '70', '92%'],
     ]),
-    32: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
-      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
-      ['New Delhi', '160', '32', '38.0', '96%'],
-      ['Howrah', '130', '28', '40.0', '91%'],
-      ['Bengaluru', '110', '18', '24.0', '88%'],
-      ['Ahmedabad', '95', '22', '20.5', '85%'],
+    32: table('Monthly freight tonnage and handling revenue — Q1 FY 2026–27', ['Terminal', 'Freight Tonnage (\'000 t)', 'Revenue (₹ Lakhs)', 'On-Time Dispatch (%)'], [
+      ['North Hub (NH)', '200', '140', '88%'],
+      ['South Hub (SH)', '250', '175', '82%'],
+      ['East Hub (EH)', '150', '105', '90%'],
+      ['West Hub (WH)', '300', '210', '84%'],
+      ['Central Hub (CH)', '100', '70', '92%'],
     ]),
-    33: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
-      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
-      ['New Delhi', '160', '32', '38.0', '96%'],
-      ['Howrah', '130', '28', '40.0', '91%'],
-      ['Bengaluru', '110', '18', '24.0', '88%'],
-      ['Ahmedabad', '95', '22', '20.5', '85%'],
+    33: table('Monthly freight tonnage and handling revenue — Q1 FY 2026–27', ['Terminal', 'Freight Tonnage (\'000 t)', 'Revenue (₹ Lakhs)', 'On-Time Dispatch (%)'], [
+      ['North Hub (NH)', '200', '140', '88%'],
+      ['South Hub (SH)', '250', '175', '82%'],
+      ['East Hub (EH)', '150', '105', '90%'],
+      ['West Hub (WH)', '300', '210', '84%'],
+      ['Central Hub (CH)', '100', '70', '92%'],
     ]),
-    34: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
-      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
-      ['New Delhi', '160', '32', '38.0', '96%'],
-      ['Howrah', '130', '28', '40.0', '91%'],
-      ['Bengaluru', '110', '18', '24.0', '88%'],
-      ['Ahmedabad', '95', '22', '20.5', '85%'],
-    ]),
-    35: table('Terminal earnings and footfall — January 2026', ['Terminal', 'Coaching (₹ Cr)', 'Parcel (₹ Cr)', 'Footfall (Lakh)', 'Utilization'], [
-      ['Mumbai CSMT', '145', '25', '42.5', '94%'],
-      ['New Delhi', '160', '32', '38.0', '96%'],
-      ['Howrah', '130', '28', '40.0', '91%'],
-      ['Bengaluru', '110', '18', '24.0', '88%'],
-      ['Ahmedabad', '95', '22', '20.5', '85%'],
-    ]),
-    // Q36–38: recruitment zone pie chart (angles 108°, 81°, 72°, 54°, 45°)
-    36: pie('Applications by zone — total 1,50,000', [
-      { label: 'North', value: 30, color: blue },
-      { label: 'South', value: 22.5, color: amber },
-      { label: 'East', value: 20, color: green },
-      { label: 'West', value: 15, color: purple },
-      { label: 'Central', value: 12.5, color: red },
-    ]),
-    37: pie('Applications by zone — total 1,50,000', [
-      { label: 'North', value: 30, color: blue },
-      { label: 'South', value: 22.5, color: amber },
-      { label: 'East', value: 20, color: green },
-      { label: 'West', value: 15, color: purple },
-      { label: 'Central', value: 12.5, color: red },
-    ]),
-    38: pie('Applications by zone — total 1,50,000', [
-      { label: 'North', value: 30, color: blue },
-      { label: 'South', value: 22.5, color: amber },
-      { label: 'East', value: 20, color: green },
-      { label: 'West', value: 15, color: purple },
-      { label: 'Central', value: 12.5, color: red },
-    ]),
-    39: curve(),
-    40: venn2('Services used by 220 passengers', 80, 50, 55, 35, 'e-Catering', 'Station Wi-Fi', 220),
-    // Q41–Q60: Data Sufficiency / Data Arrangement / geometry — pure text.
+    // Q34: EMU-service scatter plot (x = passenger load, y = dwell time)
+    34: emuScatterSpec,
+    // Q35: normal distribution curve
+    35: curve(),
+    // Q36–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-6': {
     // Q31–35: zone traction/solar data table

@@ -41,8 +41,9 @@ const DI_DIRECTIONS = {
     { from: 36, to: 40, text: 'A coaching maintenance depot inspects 1,200 passenger coaches monthly across five coach classes; the pie chart shows their percentage shares.' },
   ],
   'station-master:day-5': [
-    { from: 31, to: 35, text: 'The table shows monthly coaching earnings (in ₹ Crore), parcel earnings (in ₹ Crore) and passenger footfall (in Lakhs) across five major Railway Terminals during January 2026.' },
-    { from: 36, to: 40, text: 'A railway recruitment board processes 1,50,000 valid applications across five zones; the pie chart shows their central angles.' },
+    { from: 31, to: 33, text: 'Study the tabular summary of monthly freight tonnage (in thousand tonnes) and handling revenue (in ₹ lakhs) across five Railway Terminals during Q1 FY 2026–27.' },
+    { from: 34, to: 34, text: 'Scatter Plot: 500 EMU services are plotted by Passenger Load (x, %) vs. Dwell Time (y, seconds), split at x = 80 and y = 45: Q-I (x > 80, y > 45) = 160; Q-II (x ≤ 80, y > 45) = 40; Q-III (x ≤ 80, y ≤ 45) = 210; Q-IV (x > 80, y ≤ 45) = 90.' },
+    { from: 35, to: 35, text: 'Statistical Normal Distribution Curve: Signal response times follow a normal distribution with mean μ = 120 ms and σ = 15 ms. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
   ],
   'station-master:day-4': [
     { from: 31, to: 33, text: 'Study the tabular summary of five Railway Stations\' daily passenger traffic (in thousands) and ticket revenue (in ₹ lakhs) during Q4 FY 2025–26.' },
