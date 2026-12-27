@@ -233,6 +233,48 @@ function emuScatter() {
 
 const emuScatterSpec = emuScatter()
 
+// Day 6 Q34: freight-trip scatter plot. The directions give the quadrant
+// totals (I=80, II=120, III=80, IV=120 of 400), so the plot shows 40
+// representative points — each representing 10 trips — in the same quadrant
+// proportions (8 / 12 / 8 / 12), split by x = 60 and y = 15.
+function freightTripsScatter() {
+  let seed = 31
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return seed / 2147483648
+  }
+  const groups = [
+    { label: 'Quadrant I', color: blue, count: 8, xMin: 0.64, xMax: 0.97, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant II', color: red, count: 12, xMin: 0.04, xMax: 0.56, yMin: 0.79, yMax: 0.97 },
+    { label: 'Quadrant III', color: green, count: 8, xMin: 0.04, xMax: 0.56, yMin: 0.05, yMax: 0.71 },
+    { label: 'Quadrant IV', color: amber, count: 12, xMin: 0.64, xMax: 0.97, yMin: 0.05, yMax: 0.71 },
+  ]
+  const points = []
+  for (const group of groups) {
+    for (let i = 0; i < group.count; i++) {
+      points.push([
+        group.xMin + rand() * (group.xMax - group.xMin),
+        group.yMin + rand() * (group.yMax - group.yMin),
+        group.color,
+      ])
+    }
+  }
+  return scatter('Scatter plot — speed vs delay (400 freight trips)', points, null, {
+    xTicks: ['0', '20', '40', '60', '80', '100'],
+    yTicks: ['0', '5', '10', '15', '20'],
+    xLabel: 'Speed (x, in km/h)',
+    yLabel: 'Delay (y, in mins)',
+    thresholdX: 0.6,
+    thresholdXLabel: 'x = 60',
+    thresholdY: 0.75,
+    thresholdLabel: 'y = 15',
+    legend: groups.map(({ label, color }) => ({ label, color })),
+    note: 'Schematic plot — each point represents 10 trips (40 shown of 400), in the same quadrant proportions given in the directions.',
+  })
+}
+
+const freightTripsScatterSpec = freightTripsScatter()
+
 const salesTable = table('Sales of three days', ['Day', 'Sales (units)'], [
   ['Monday', '120'], ['Tuesday', '150'], ['Wednesday', '180'],
 ])
@@ -546,67 +588,42 @@ export const VISUALS = {
     // Q36–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-6': {
-    // Q31–35: zone traction/solar data table
-    31: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
-      ['South Central', '240', '36', '60', '15%'],
-      ['East Coast', '210', '28', '50', '14%'],
-      ['North Central', '275', '44', '65', '16%'],
-      ['South Eastern', '225', '27', '55', '12%'],
-      ['North Western', '150', '45', '40', '18%'],
+    // Q31–33: metro corridor boarding and revenue table
+    31: table('Monthly passenger boarding and ticket revenue — Q2 FY 2026–27', ['Corridor', 'Passengers (\'000s)', 'Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+      ['Blue Line', '300', '180', '94%'],
+      ['Red Line', '200', '120', '90%'],
+      ['Green Line', '150', '90', '92%'],
+      ['Yellow Line', '250', '150', '96%'],
+      ['Purple Line', '100', '60', '88%'],
     ]),
-    32: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
-      ['South Central', '240', '36', '60', '15%'],
-      ['East Coast', '210', '28', '50', '14%'],
-      ['North Central', '275', '44', '65', '16%'],
-      ['South Eastern', '225', '27', '55', '12%'],
-      ['North Western', '150', '45', '40', '18%'],
+    32: table('Monthly passenger boarding and ticket revenue — Q2 FY 2026–27', ['Corridor', 'Passengers (\'000s)', 'Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+      ['Blue Line', '300', '180', '94%'],
+      ['Red Line', '200', '120', '90%'],
+      ['Green Line', '150', '90', '92%'],
+      ['Yellow Line', '250', '150', '96%'],
+      ['Purple Line', '100', '60', '88%'],
     ]),
-    33: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
-      ['South Central', '240', '36', '60', '15%'],
-      ['East Coast', '210', '28', '50', '14%'],
-      ['North Central', '275', '44', '65', '16%'],
-      ['South Eastern', '225', '27', '55', '12%'],
-      ['North Western', '150', '45', '40', '18%'],
+    33: table('Monthly passenger boarding and ticket revenue — Q2 FY 2026–27', ['Corridor', 'Passengers (\'000s)', 'Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+      ['Blue Line', '300', '180', '94%'],
+      ['Red Line', '200', '120', '90%'],
+      ['Green Line', '150', '90', '92%'],
+      ['Yellow Line', '250', '150', '96%'],
+      ['Purple Line', '100', '60', '88%'],
     ]),
-    34: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
-      ['South Central', '240', '36', '60', '15%'],
-      ['East Coast', '210', '28', '50', '14%'],
-      ['North Central', '275', '44', '65', '16%'],
-      ['South Eastern', '225', '27', '55', '12%'],
-      ['North Western', '150', '45', '40', '18%'],
-    ]),
-    35: table('Traction electricity and solar generation by zone', ['Zone', 'Traction (M kWh)', 'Solar (M kWh)', 'Train-km (Lakh)', 'Regen %'], [
-      ['South Central', '240', '36', '60', '15%'],
-      ['East Coast', '210', '28', '50', '14%'],
-      ['North Central', '275', '44', '65', '16%'],
-      ['South Eastern', '225', '27', '55', '12%'],
-      ['North Western', '150', '45', '40', '18%'],
-    ]),
-    // Q36–38: coach class pie chart
-    36: pie('Coaches inspected — 1,200 monthly', [
-      { label: 'Sleeper (SL)', value: 35, color: blue },
-      { label: 'General (GS)', value: 25, color: amber },
-      { label: 'AC 3-Tier', value: 20, color: green },
-      { label: 'AC 2-Tier', value: 12, color: purple },
-      { label: 'Executive Chair Car', value: 8, color: red },
-    ]),
-    37: pie('Coaches inspected — 1,200 monthly', [
-      { label: 'Sleeper (SL)', value: 35, color: blue },
-      { label: 'General (GS)', value: 25, color: amber },
-      { label: 'AC 3-Tier', value: 20, color: green },
-      { label: 'AC 2-Tier', value: 12, color: purple },
-      { label: 'Executive Chair Car', value: 8, color: red },
-    ]),
-    38: pie('Coaches inspected — 1,200 monthly', [
-      { label: 'Sleeper (SL)', value: 35, color: blue },
-      { label: 'General (GS)', value: 25, color: amber },
-      { label: 'AC 3-Tier', value: 20, color: green },
-      { label: 'AC 2-Tier', value: 12, color: purple },
-      { label: 'Executive Chair Car', value: 8, color: red },
-    ]),
-    39: curve(),
-    40: venn2('Station facilities — 200 stations', 68, 60, 52, 20, 'Tactile paving', 'Wheelchair ramps', 200),
-    // Q41–Q60: Data Sufficiency / Data Arrangement / geometry — pure text.
+    // Q34: freight-trip scatter plot (x = speed, y = delay)
+    34: freightTripsScatterSpec,
+    // Q35: normal distribution curve
+    35: curve(),
+    // Q41–42: three-set Venn diagram
+    41: venn3('Apps known — 200 railway staff', {
+      labels: { a: 'App A', b: 'App B', c: 'App C' },
+      values: { aOnly: 60, bOnly: 30, cOnly: 30, abOnly: 30, acOnly: 10, bcOnly: 20, all: 10, none: 10 },
+    }),
+    42: venn3('Apps known — 200 railway staff', {
+      labels: { a: 'App A', b: 'App B', c: 'App C' },
+      values: { aOnly: 60, bOnly: 30, cOnly: 30, abOnly: 30, acOnly: 10, bcOnly: 20, all: 10, none: 10 },
+    }),
+    // Q36–40, Q43–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-7': {
     // Q31–35: commodity freight table

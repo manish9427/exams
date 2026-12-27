@@ -4,6 +4,7 @@ import { DAY2_TOPICS } from './day2Topics.js'
 import { DAY3_TOPICS } from './day3Topics.js'
 import { DAY4_TOPICS } from './day4Topics.js'
 import { DAY5_TOPICS } from './day5Topics.js'
+import { DAY6_TOPICS } from './day6Topics.js'
 
 export const TOPIC_BY_ID = {
   ...DAY1_TOPICS,
@@ -11,4 +12,5 @@ export const TOPIC_BY_ID = {
   ...DAY3_TOPICS,
   ...DAY4_TOPICS,
   ...DAY5_TOPICS,
+  ...DAY6_TOPICS,
 }

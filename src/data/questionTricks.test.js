@@ -237,6 +237,26 @@ test('Day 5 bank is complete and its keying corrections are applied', async () =
   assert.equal(q82.options[3], 'LIVE – ILVE – VEIL')
 })
 
+test('Day 6 bank is complete and its keying corrections are applied', async () => {
+  const { QUESTIONS, PASSAGES } = await import('./day6Pdf.js')
+
+  assert.equal(QUESTIONS.length, 100)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'scienceMath').length, 30)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'dataAnalysis').length, 30)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'logical').length, 20)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'mental').length, 20)
+  assert.ok(PASSAGES.cycling && PASSAGES.compost)
+  assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
+
+  const q43 = QUESTIONS.find((question) => question.id === 43)
+  const q44 = QUESTIONS.find((question) => question.id === 44)
+
+  assert.equal(q43.answer, 2)
+  assert.ok(q43.text.includes('T is immediate right of S'))
+  assert.equal(q44.answer, 3)
+  assert.ok(q44.text.includes('D is at the extreme left end'))
+})
+
 test('topic tags resolve for current questions in both Day 1 and Day 2', async () => {
   const { getExam } = await import('./exams.js')
   const { getTopicOfQuestion } = await import('./topics.js')
@@ -245,6 +265,7 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
   const day3 = getExam('station-master', 'day-3')
   const day4 = getExam('station-master', 'day-4')
   const day5 = getExam('station-master', 'day-5')
+  const day6 = getExam('station-master', 'day-6')
 
   assert.equal(
     getTopicOfQuestion(day1.questions.find((question) => question.id === 1), day1),
@@ -278,6 +299,14 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
     getTopicOfQuestion(day5.questions.find((question) => question.id === 50), day5),
     'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
   )
+  assert.equal(
+    getTopicOfQuestion(day6.questions.find((question) => question.id === 17), day6),
+    'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF',
+  )
+  assert.equal(
+    getTopicOfQuestion(day6.questions.find((question) => question.id === 50), day6),
+    'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
+  )
 })
 
 test('topic badges use syllabus-chip names with no off-syllabus tags', async () => {
@@ -290,6 +319,7 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   const day3 = getExam('station-master', 'day-3')
   const day4 = getExam('station-master', 'day-4')
   const day5 = getExam('station-master', 'day-5')
+  const day6 = getExam('station-master', 'day-6')
 
   assert.equal(topicOf(day1, 1), 'Work, Power, Energy, Kinetic Energy, Friction')
   assert.equal(topicOf(day1, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
@@ -308,11 +338,14 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   assert.equal(topicOf(day5, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
   assert.equal(topicOf(day5, 95), 'Ranking & Arrangements')
   assert.equal(day5.questions.length, 100)
+  assert.equal(topicOf(day6, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
+  assert.equal(topicOf(day6, 95), 'Ranking & Arrangements')
+  assert.equal(day6.questions.length, 100)
 
   const chips = OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.topics)
   // Bare sub-chips used for Data Sufficiency / Reading Comprehension questions.
   const allowed = new Set([...chips, 'Data Sufficiency', 'Reading Comprehension (English only)'])
-  for (const exam of [day1, day2, day3, day4, day5]) {
+  for (const exam of [day1, day2, day3, day4, day5, day6]) {
     for (const question of exam.questions) {
       const topic = topicOf(exam, question.id)
       assert.ok(topic, `${exam.activeDay.id} Q${question.id} has a topic`)

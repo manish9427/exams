@@ -37,8 +37,10 @@ const DI_DIRECTIONS = {
     { from: 36, to: 40, text: 'A zonal railway accounts office tracks a ₹2,400 Crore pension and staff welfare fund across five heads; the pie chart shows their central angles.' },
   ],
   'station-master:day-6': [
-    { from: 31, to: 35, text: 'The table shows monthly traction electricity consumption (in Million kWh), solar power generation (in Million kWh) and electric train-kilometres operated (in Lakhs) across five Railway Zones during Q2.' },
-    { from: 36, to: 40, text: 'A coaching maintenance depot inspects 1,200 passenger coaches monthly across five coach classes; the pie chart shows their percentage shares.' },
+    { from: 31, to: 33, text: 'Study the tabular summary of monthly passenger boarding (in thousands) and ticket revenue (in ₹ lakhs) across five Metro Corridors during Q2 FY 2026–27.' },
+    { from: 34, to: 34, text: 'Scatter Plot: 400 freight trips are plotted by Speed (x, km/h) vs. Delay (y, mins), split at x = 60 and y = 15: Q-I (x > 60, y > 15) = 80; Q-II (x ≤ 60, y > 15) = 120; Q-III (x ≤ 60, y ≤ 15) = 80; Q-IV (x > 60, y ≤ 15) = 120.' },
+    { from: 35, to: 35, text: 'Statistical Normal Distribution Curve: Ticket-printing times follow a normal distribution with mean μ = 10 s and σ = 2 s. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
+    { from: 41, to: 42, text: '3-Set Venn Diagram: Out of 200 railway staff surveyed, 110 know App A, 90 know App B, and 70 know App C. 40 know both A and B, 30 know both B and C, 20 know both A and C, and 10 know all three.' },
   ],
   'station-master:day-5': [
     { from: 31, to: 33, text: 'Study the tabular summary of monthly freight tonnage (in thousand tonnes) and handling revenue (in ₹ lakhs) across five Railway Terminals during Q1 FY 2026–27.' },
