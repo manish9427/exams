@@ -18,7 +18,7 @@ The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a 
 - **Day 1** — questions from the attached `RRB Station Master CEN 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), fully rebuilt from the 20-page paper: 30/30/20/20 split, all 100 questions and options checked against the PDF, with formula-first solutions, DI visuals and both RC passages.
 - **Day 2** — questions from the attached `RRB Station Master CEN 08_2026 — Day 2 Mock Test.pdf` (re-synced 19 Dec 2026; `src/data/day2Pdf.js`), with the same 30/30/20/20 pattern, four DI data sets (table, scatter plot, normal curve and three-set Venn), and formula-first solutions.
 - **Day 3** — questions from the attached `RRB Station Master CEN 08_2026 — Day 3 Mock Test.pdf` (`src/data/day3Pdf.js`), 18-page paper with the same 30/30/20/20 pattern, four DI data sets (zonal table, scatter plot, normal curve and three-set Venn), formula-first solutions, and syllabus-chip topic badges.
-- **Day 4** — questions from the attached `RRB Station Master CEN 08_2026 — Day 4 Mock Test.pdf` (`src/data/day4Pdf.js`), 17-page paper with the same 30/30/20/20 pattern, three DI data sets (station table, scatter plot and normal curve), formula-first solutions, and syllabus-chip topic badges.
+- **Day 4 (Revised Edition)** — questions from the attached `RRB Station Master CEN 08_2026 — Day 4 Mock Test (Revised).pdf` (`src/data/day4Pdf.js`), 8-page revised paper (paper code SM-2026-MOCK-DAY-04 (Rev.)) with the same 30/30/20/20 pattern (Physics Q1–12 / Mathematics Q13–30), six DI data sets (text caselet, station table, line graph, scatter plot, normal curve and Venn region counts), formula-first solutions, and syllabus-chip topic badges. This edition supersedes the earlier Day 4 bank in the Day 4 practice slot.
 - **Day 5** — questions from the attached `RRB Station Master CEN 08_2026 — Day 5 Mock Test.pdf` (`src/data/day5Pdf.js`), 17-page paper with the same 30/30/20/20 pattern, three DI data sets (terminal table, scatter plot and normal curve), formula-first solutions, and syllabus-chip topic badges.
 - **Day 6** — questions from the attached `RRB Station Master CEN 08_2026 — Day 6 Mock Test.pdf` (`src/data/day6Pdf.js`), 17-page paper with the same 30/30/20/20 pattern, four DI data sets (corridor table, scatter plot, normal curve and three-set Venn), formula-first solutions, and syllabus-chip topic badges.
 
@@ -34,7 +34,7 @@ Keying notes are documented at the top of each bank:
 - Day 3 Q50 options list B as the fourth arrangement's neighbour; the clues force B immediate right of F, keyed B.
 - Day 3 Q56 adds "T is immediately above R" so floor 4 is uniquely T (option C).
 - Day 3 Q82's two example triads imply different second-step permutations; keyed to the RAIL example — CALM (option A).
-- Day 4 Q82 option C as printed (CALM – ACLM – MLAC) also follows the permutation; its third word is corrected MLAC → LMAC, leaving PART – APRT – TRAP (option A) unique.
+- Day 4 was replaced wholesale by the Revised Edition (see above); the earlier bank's keying notes no longer apply.
 - Day 5 Q41 adds "E is immediate left of D" so the person opposite B is uniquely E (option C); the printed clues left E/F interchangeable.
 - Day 6 Q43 adds "T is immediate right of S" so the person opposite Q is uniquely T (option C); the printed clues left T/U interchangeable.
 - Day 6 Q44 adds "D is at the extreme left end" so position 2 from the left is uniquely E (option D); the printed clues left D/E interchangeable at positions 1–2.

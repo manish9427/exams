@@ -530,33 +530,62 @@ export const VISUALS = {
     // Q44–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-4': {
-    // Q31–33: station traffic and revenue table
-    31: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+    // Q31–34: text caselet — pure text (directions carry the caselet).
+    // Q35–38: station traffic and revenue table
+    35: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
       ['Alpha (ALP)', '120', '84', '90%'],
       ['Beta (BET)', '150', '105', '84%'],
       ['Gamma (GAM)', '90', '63', '88%'],
       ['Delta (DEL)', '180', '126', '80%'],
       ['Epsilon (EPS)', '160', '112', '86%'],
     ]),
-    32: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+    36: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
       ['Alpha (ALP)', '120', '84', '90%'],
       ['Beta (BET)', '150', '105', '84%'],
       ['Gamma (GAM)', '90', '63', '88%'],
       ['Delta (DEL)', '180', '126', '80%'],
       ['Epsilon (EPS)', '160', '112', '86%'],
     ]),
-    33: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+    37: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
       ['Alpha (ALP)', '120', '84', '90%'],
       ['Beta (BET)', '150', '105', '84%'],
       ['Gamma (GAM)', '90', '63', '88%'],
       ['Delta (DEL)', '180', '126', '80%'],
       ['Epsilon (EPS)', '160', '112', '86%'],
     ]),
-    // Q34: freight-run scatter plot (x = load, y = fuel use)
-    34: freightRunsScatterSpec,
-    // Q35: normal distribution curve
-    35: curve(),
-    // Q36–Q60: Data Sufficiency / Data Arrangement — pure text.
+    38: table('Daily passenger traffic and ticket revenue — Q4 FY 2025–26', ['Station', 'Daily Passengers (\'000s)', 'Ticket Revenue (₹ Lakhs)', 'On-Time Rate (%)'], [
+      ['Alpha (ALP)', '120', '84', '90%'],
+      ['Beta (BET)', '150', '105', '84%'],
+      ['Gamma (GAM)', '90', '63', '88%'],
+      ['Delta (DEL)', '180', '126', '80%'],
+      ['Epsilon (EPS)', '160', '112', '86%'],
+    ]),
+    // Q39–42: monthly freight load line graph
+    39: line('Monthly freight load — Jan–Jun 2026', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], [12.4, 14.2, 15.8, 13.8, 16.1, 17.5], 'MT'),
+    40: line('Monthly freight load — Jan–Jun 2026', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], [12.4, 14.2, 15.8, 13.8, 16.1, 17.5], 'MT'),
+    41: line('Monthly freight load — Jan–Jun 2026', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], [12.4, 14.2, 15.8, 13.8, 16.1, 17.5], 'MT'),
+    42: line('Monthly freight load — Jan–Jun 2026', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], [12.4, 14.2, 15.8, 13.8, 16.1, 17.5], 'MT'),
+    // Q43–45: freight-run scatter plot (x = load, y = fuel use)
+    43: freightRunsScatterSpec,
+    44: freightRunsScatterSpec,
+    45: freightRunsScatterSpec,
+    // Q46–47: normal distribution curve
+    46: curve(),
+    47: curve(),
+    // Q48–50: station-amenities Venn region counts (given as exclusive regions; total surveyed/none not stated, so shown as a counts table)
+    48: table('Station amenities survey — region counts', ['Category', 'Passengers'], [
+      ['Only WiFi (W)', '120'], ['Only Reserved Seating (R)', '150'], ['Only Catering (C)', '110'],
+      ['W & R only', '45'], ['W & C only', '30'], ['R & C only', '35'], ['All three (W, R & C)', '18'],
+    ]),
+    49: table('Station amenities survey — region counts', ['Category', 'Passengers'], [
+      ['Only WiFi (W)', '120'], ['Only Reserved Seating (R)', '150'], ['Only Catering (C)', '110'],
+      ['W & R only', '45'], ['W & C only', '30'], ['R & C only', '35'], ['All three (W, R & C)', '18'],
+    ]),
+    50: table('Station amenities survey — region counts', ['Category', 'Passengers'], [
+      ['Only WiFi (W)', '120'], ['Only Reserved Seating (R)', '150'], ['Only Catering (C)', '110'],
+      ['W & R only', '45'], ['W & C only', '30'], ['R & C only', '35'], ['All three (W, R & C)', '18'],
+    ]),
+    // Q51–Q60: Data Sufficiency / Data Arrangement — pure text.
   },
   'station-master:day-5': {
     // Q31–33: terminal freight tonnage and revenue table

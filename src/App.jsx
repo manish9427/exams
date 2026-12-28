@@ -48,9 +48,12 @@ const DI_DIRECTIONS = {
     { from: 35, to: 35, text: 'Statistical Normal Distribution Curve: Signal response times follow a normal distribution with mean μ = 120 ms and σ = 15 ms. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
   ],
   'station-master:day-4': [
-    { from: 31, to: 33, text: 'Study the tabular summary of five Railway Stations\' daily passenger traffic (in thousands) and ticket revenue (in ₹ lakhs) during Q4 FY 2025–26.' },
-    { from: 34, to: 34, text: 'Scatter Plot: 400 freight runs are plotted by Load (x, in \'00 tonnes) vs. Fuel Use (y, in L/km), split at x = 30 and y = 4: Q-I (x > 30, y > 4) = 140; Q-II (x ≤ 30, y > 4) = 40; Q-III (x ≤ 30, y ≤ 4) = 160; Q-IV (x > 30, y ≤ 4) = 60.' },
-    { from: 35, to: 35, text: 'Statistical Normal Distribution Curve: Turnaround times follow a normal distribution with mean μ = 40 mins and σ = 5 mins. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
+    { from: 31, to: 34, text: 'Text / Caselet DI: A railway division operates three express trains—Train A, Train B, and Train C. In January 2026, the three trains carried a combined total of 12,000 passengers. Train A carried 40% of the total passengers, while the remaining passengers were distributed between Train B and Train C in the ratio 5 : 4. In Train A, 25% of the passengers travelled in AC coaches and the rest in Sleeper coaches. Train B carried 1,200 AC passengers, and Train C carried 800 AC passengers.' },
+    { from: 35, to: 38, text: 'Tabular Data & Pie Chart: Study the tabular summary of five Railway Stations\' daily passenger traffic (in thousands) and ticket revenue (in ₹ lakhs) during Q4 FY 2025–26.' },
+    { from: 39, to: 42, text: 'Line Graph — Monthly Freight Load: Jan 12.4 MT, Feb 14.2 MT, Mar 15.8 MT, Apr 13.8 MT, May 16.1 MT, Jun 17.5 MT.' },
+    { from: 43, to: 45, text: 'Scatter Plot: 400 freight runs are plotted by Load (x, in \'00 tonnes) vs. Fuel Use (y, in L/km), split at x = 30 and y = 4: Q-I (x > 30, y > 4): 140 runs (avg. fuel = 5.2 L/km) | Q-II (x ≤ 30, y > 4): 40 runs | Q-III (x ≤ 30, y ≤ 4): 160 runs (avg. fuel = 3.2 L/km) | Q-IV (x > 30, y ≤ 4): 60 runs.' },
+    { from: 46, to: 47, text: 'Statistical Curve Distribution: Rake turnaround times follow a normal distribution with mean μ = 40 mins and standard deviation σ = 5 mins (use the empirical 68–95–99.7 rule; ≈68% within μ ± 1σ, ≈95% within μ ± 2σ).' },
+    { from: 48, to: 50, text: 'Venn Diagrams: In a survey of passengers availing station amenities—WiFi (W), Reserved Seating (R), and Catering (C)—counts are: Only W = 120 | Only R = 150 | Only C = 110 | W & R only = 45 | W & C only = 30 | R & C only = 35 | All three (W, R & C) = 18.' },
   ],
   'station-master:day-3': [
     { from: 31, to: 34, text: 'Study the multi-source operational table below showing freight wagons dispatched, turnaround time (hours), damaged-wagon rate (%), and revenue (₹ crores) across five Railway Zones during Q3 FY 2025–26, and answer the questions that follow.' },

@@ -196,7 +196,7 @@ test('Day 3 bank is complete and its keying corrections are applied', async () =
   assert.equal(q82.answer, 0)
 })
 
-test('Day 4 bank is complete and its keying correction is applied', async () => {
+test('Day 4 bank is the Revised Edition and is complete', async () => {
   const { QUESTIONS, PASSAGES } = await import('./day4Pdf.js')
 
   assert.equal(QUESTIONS.length, 100)
@@ -204,14 +204,22 @@ test('Day 4 bank is complete and its keying correction is applied', async () => 
   assert.equal(QUESTIONS.filter((question) => question.section === 'dataAnalysis').length, 30)
   assert.equal(QUESTIONS.filter((question) => question.section === 'logical').length, 20)
   assert.equal(QUESTIONS.filter((question) => question.section === 'mental').length, 20)
-  assert.ok(PASSAGES.libraries && PASSAGES.mangroves)
+  assert.ok(PASSAGES.monsoon && PASSAGES.storage)
   assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
 
+  const q1 = QUESTIONS.find((question) => question.id === 1)
+  const q35 = QUESTIONS.find((question) => question.id === 35)
+  const q61 = QUESTIONS.find((question) => question.id === 61)
   const q82 = QUESTIONS.find((question) => question.id === 82)
 
+  assert.equal(q1.answer, 1)
+  assert.equal(q1.options[1], 'Watt')
+  assert.equal(q35.answer, 1)
+  assert.equal(q35.options[1], '46.3°')
+  assert.equal(q61.answer, 1)
+  assert.equal(q61.options[1], 'B is a Truth-teller and A is a Liar')
   assert.equal(q82.answer, 0)
-  assert.equal(q82.options[0], 'PART – APRT – TRAP')
-  assert.equal(q82.options[2], 'CALM – ACLM – LMAC')
+  assert.equal(q82.options[0], 'UWY')
 })
 
 test('Day 5 bank is complete and its keying corrections are applied', async () => {
@@ -284,7 +292,7 @@ test('topic tags resolve for current questions in both Day 1 and Day 2', async (
     'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
   )
   assert.equal(
-    getTopicOfQuestion(day4.questions.find((question) => question.id === 17), day4),
+    getTopicOfQuestion(day4.questions.find((question) => question.id === 21), day4),
     'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF',
   )
   assert.equal(
@@ -332,8 +340,8 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   assert.equal(topicOf(day3, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
   assert.equal(topicOf(day3, 95), 'Ranking & Arrangements')
   assert.equal(day3.questions.length, 100)
-  assert.equal(topicOf(day4, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
-  assert.equal(topicOf(day4, 95), 'Ranking & Arrangements')
+  assert.equal(topicOf(day4, 21), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
+  assert.equal(topicOf(day4, 96), 'Ranking & Arrangements')
   assert.equal(day4.questions.length, 100)
   assert.equal(topicOf(day5, 17), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
   assert.equal(topicOf(day5, 95), 'Ranking & Arrangements')
