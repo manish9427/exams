@@ -9,27 +9,6 @@ import {
   PASSAGES as day1PdfPassages,
   QUESTIONS as day1PdfQuestions,
 } from './day1Pdf.js'
-import {
-  PASSAGES as day2PdfPassages,
-  QUESTIONS as day2PdfQuestions,
-} from './day2Pdf.js'
-import {
-  PASSAGES as day3PdfPassages,
-  QUESTIONS as day3PdfQuestions,
-} from './day3Pdf.js'
-import {
-  PASSAGES as day4PdfPassages,
-  QUESTIONS as day4PdfQuestions,
-} from './day4Pdf.js'
-import {
-  PASSAGES as day5PdfPassages,
-  QUESTIONS as day5PdfQuestions,
-} from './day5Pdf.js'
-import {
-  PASSAGES as day6PdfPassages,
-  QUESTIONS as day6PdfQuestions,
-} from './day6Pdf.js'
-
 export const EXAMS = [
   {
     id: 'station-master',
@@ -54,41 +33,6 @@ export const EXAMS = [
         subtitle: 'Full-length mock test',
         questions: day1PdfQuestions,
         passages: day1PdfPassages,
-      },
-      {
-        id: 'day-2',
-        label: 'Day 2',
-        subtitle: 'Full-length mock test',
-        questions: day2PdfQuestions,
-        passages: day2PdfPassages,
-      },
-      {
-        id: 'day-3',
-        label: 'Day 3',
-        subtitle: 'Full-length mock test',
-        questions: day3PdfQuestions,
-        passages: day3PdfPassages,
-      },
-      {
-        id: 'day-4',
-        label: 'Day 4',
-        subtitle: 'Full-length mock test',
-        questions: day4PdfQuestions,
-        passages: day4PdfPassages,
-      },
-      {
-        id: 'day-5',
-        label: 'Day 5',
-        subtitle: 'Full-length mock test',
-        questions: day5PdfQuestions,
-        passages: day5PdfPassages,
-      },
-      {
-        id: 'day-6',
-        label: 'Day 6',
-        subtitle: 'Full-length mock test',
-        questions: day6PdfQuestions,
-        passages: day6PdfPassages,
       },
     ],
   },

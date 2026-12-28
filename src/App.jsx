@@ -23,53 +23,11 @@ function formatScore(value) {
 }
 
 const DI_DIRECTIONS = {
-  'station-master:day-9': [
-    { from: 31, to: 35, text: 'The table shows monthly freight wagon loading (in Thousands), average wagon load (in Tonnes) and yard detention time (in Hours) across five Railway Divisions during November 2025.' },
-    { from: 36, to: 40, text: 'A metropolitan rail authority records 6,00,000 daily passenger trips across five fare slabs; the pie chart shows their central angles.' },
-  ],
-  'station-master:day-8': [
-    { from: 31, to: 35, text: 'The table shows monthly originating passenger bookings (in Lakhs), reserved ticket revenue (in ₹ Crore) and unreserved ticket revenue (in ₹ Crore) across five Railway Zones during December 2025.' },
-    { from: 36, to: 40, text: 'A railway signalling project allocates a ₹900 Crore budget across five subsystems; the pie chart shows their percentage shares.' },
-    { from: 41, to: 45, text: 'A Coaching Maintenance Depot overhauled 400 passenger coaches across LHB AC, LHB Non-AC and ICF Conventional categories; a caselet and table summarise counts and turnaround times.' },
-  ],
-  'station-master:day-7': [
-    { from: 31, to: 35, text: 'The table shows monthly freight tonnage (in Lakh Tonnes) and freight revenue (in ₹ Crore) across five major Commodity Groups handled by Indian Railways during October 2025.' },
-    { from: 36, to: 40, text: 'A zonal railway accounts office tracks a ₹2,400 Crore pension and staff welfare fund across five heads; the pie chart shows their central angles.' },
-  ],
-  'station-master:day-6': [
-    { from: 31, to: 33, text: 'Study the tabular summary of monthly passenger boarding (in thousands) and ticket revenue (in ₹ lakhs) across five Metro Corridors during Q2 FY 2026–27.' },
-    { from: 34, to: 34, text: 'Scatter Plot: 400 freight trips are plotted by Speed (x, km/h) vs. Delay (y, mins), split at x = 60 and y = 15: Q-I (x > 60, y > 15) = 80; Q-II (x ≤ 60, y > 15) = 120; Q-III (x ≤ 60, y ≤ 15) = 80; Q-IV (x > 60, y ≤ 15) = 120.' },
-    { from: 35, to: 35, text: 'Statistical Normal Distribution Curve: Ticket-printing times follow a normal distribution with mean μ = 10 s and σ = 2 s. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
-    { from: 41, to: 42, text: '3-Set Venn Diagram: Out of 200 railway staff surveyed, 110 know App A, 90 know App B, and 70 know App C. 40 know both A and B, 30 know both B and C, 20 know both A and C, and 10 know all three.' },
-  ],
-  'station-master:day-5': [
-    { from: 31, to: 33, text: 'Study the tabular summary of monthly freight tonnage (in thousand tonnes) and handling revenue (in ₹ lakhs) across five Railway Terminals during Q1 FY 2026–27.' },
-    { from: 34, to: 34, text: 'Scatter Plot: 500 EMU services are plotted by Passenger Load (x, %) vs. Dwell Time (y, seconds), split at x = 80 and y = 45: Q-I (x > 80, y > 45) = 160; Q-II (x ≤ 80, y > 45) = 40; Q-III (x ≤ 80, y ≤ 45) = 210; Q-IV (x > 80, y ≤ 45) = 90.' },
-    { from: 35, to: 35, text: 'Statistical Normal Distribution Curve: Signal response times follow a normal distribution with mean μ = 120 ms and σ = 15 ms. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
-  ],
-  'station-master:day-4': [
-    { from: 31, to: 34, text: 'Text / Caselet DI: A railway division operates three express trains—Train A, Train B, and Train C. In January 2026, the three trains carried a combined total of 12,000 passengers. Train A carried 40% of the total passengers, while the remaining passengers were distributed between Train B and Train C in the ratio 5 : 4. In Train A, 25% of the passengers travelled in AC coaches and the rest in Sleeper coaches. Train B carried 1,200 AC passengers, and Train C carried 800 AC passengers.' },
-    { from: 35, to: 38, text: 'Tabular Data & Pie Chart: Study the tabular summary of five Railway Stations\' daily passenger traffic (in thousands) and ticket revenue (in ₹ lakhs) during Q4 FY 2025–26.' },
-    { from: 39, to: 42, text: 'Line Graph — Monthly Freight Load: Jan 12.4 MT, Feb 14.2 MT, Mar 15.8 MT, Apr 13.8 MT, May 16.1 MT, Jun 17.5 MT.' },
-    { from: 43, to: 45, text: 'Scatter Plot: 400 freight runs are plotted by Load (x, in \'00 tonnes) vs. Fuel Use (y, in L/km), split at x = 30 and y = 4: Q-I (x > 30, y > 4): 140 runs (avg. fuel = 5.2 L/km) | Q-II (x ≤ 30, y > 4): 40 runs | Q-III (x ≤ 30, y ≤ 4): 160 runs (avg. fuel = 3.2 L/km) | Q-IV (x > 30, y ≤ 4): 60 runs.' },
-    { from: 46, to: 47, text: 'Statistical Curve Distribution: Rake turnaround times follow a normal distribution with mean μ = 40 mins and standard deviation σ = 5 mins (use the empirical 68–95–99.7 rule; ≈68% within μ ± 1σ, ≈95% within μ ± 2σ).' },
-    { from: 48, to: 50, text: 'Venn Diagrams: In a survey of passengers availing station amenities—WiFi (W), Reserved Seating (R), and Catering (C)—counts are: Only W = 120 | Only R = 150 | Only C = 110 | W & R only = 45 | W & C only = 30 | R & C only = 35 | All three (W, R & C) = 18.' },
-  ],
-  'station-master:day-3': [
-    { from: 31, to: 34, text: 'Study the multi-source operational table below showing freight wagons dispatched, turnaround time (hours), damaged-wagon rate (%), and revenue (₹ crores) across five Railway Zones during Q3 FY 2025–26, and answer the questions that follow.' },
-    { from: 35, to: 38, text: 'A scatter plot of 500 locomotive trips plots gross trailing load (x, in \u201900 tonnes) on the horizontal axis against specific energy consumption (y, in kWh per 1,000 GTKM) on the vertical axis, partitioned by x = 35 and y = 12: Quadrant I (x > 35, y > 12) = 110 trips; Quadrant II (x ≤ 35, y > 12) = 140 trips; Quadrant III (x ≤ 35, y ≤ 12) = 100 trips; Quadrant IV (x > 35, y ≤ 12) = 150 trips.' },
-    { from: 39, to: 41, text: 'A statistical normal distribution curve models daily ticket-booking latencies (in seconds) with mean (μ) = 24 s and standard deviation (σ) = 4 s. Use ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
-    { from: 42, to: 44, text: 'In a survey of 500 station staff, 260 know Hindi (H), 240 know English (E), and 180 know Kannada (K); 110 know both H and E, 80 know both E and K, 70 know both H and K, and 40 know all three.' },
-  ],
-  'station-master:day-2': [
-    { from: 31, to: 34, text: 'Study the table showing total scheduled trains, punctuality (%), average delay per delayed train and daily footfall across five Railway Divisions during Q2 FY 2025–26, and answer the questions that follow.' },
-    { from: 35, to: 38, text: 'A Railway Safety & Operations audit plotted 600 freight trains on a scatter plot where the horizontal axis (x) represents train load (in \u201900 tonnes) and the vertical axis (y) represents braking distance (in metres) from a standard speed of 60 km/h. The reference lines x = 30 (3,000 tonnes) and y = 750 m divide the points into quadrants: I (x > 30, y > 750) = 210; II (x ≤ 30, y > 750) = 60; III (x ≤ 30, y ≤ 750) = 240; IV (x > 30, y ≤ 750) = 90.' },
-    { from: 39, to: 41, text: 'In a normal distribution of daily EMU turnaround times, the mean is 48 minutes and the standard deviation is 6 minutes. Use the empirical rule: ≈68% within μ ± 1σ, ≈95% within μ ± 2σ, and ≈99.7% within μ ± 3σ.' },
-    { from: 42, to: 44, text: 'Out of 400 station supervisors surveyed, 220 are certified in Automated Signalling (A), 190 in Crew Management Systems (B) and 160 in Freight Operations Information System (C); 85 are certified in both A and B, 70 in both B and C, 65 in both A and C, and 30 in all three.' },
-  ],
   'station-master:day-1': [
     { from: 31, to: 35, text: 'Study the table below showing the number of locomotives overhauled, spare-parts expenditure (in ₹ Crore), and average turnaround time (in Days) across five Railway Loco Sheds during FY 2025–26, and answer the questions that follow.' },
     { from: 36, to: 38, text: 'A freight terminal dispatches 2,400 container wagons per month distributed across five commodity categories (represented in a pie chart by central angles): Coal = 108°, Iron Ore = 72°, Food Grains = 63°, Cement = 54°, and Fertilizers = 63°.' },
+    { from: 39, to: 39, text: 'In a normal curve distribution of daily ticket sales at a major terminal, the mean daily sale is 12,000 tickets with a standard deviation of 800 tickets. Approximately what percentage of days record ticket sales exceeding 13,600?' },
+    { from: 40, to: 40, text: 'Among 180 railway apprentices tested for technical skills, 105 passed Signal Engineering, 95 passed Track Maintenance, and 30 passed neither test.' },
     { from: 41, to: 43, text: 'A zonal freight control office plotted train trailing load (x-axis, in tonnes) against average corridor speed (y-axis, in km/h) across 800 loaded freight rakes belonging to three commodity streams: Coal, Iron Ore, and Cement. Coal rakes accounted for 55% of the total rakes, while the remaining rakes were divided between Iron Ore and Cement in the ratio 5 : 4. In the scatter plot, the threshold line y = 45 km/h separated high-speed rakes from slow-moving rakes: 70% of Coal rakes, 60% of Iron Ore rakes, and 85% of Cement rakes lay above the y = 45 km/h line.' },
     { from: 57, to: 58, text: 'In a survey of 250 daily commuters at a railway junction, 140 use Suburban Trains, 110 use Metro Rail, and 80 use Feeder Buses. Further, 45 use both Suburban Trains and Metro Rail, 35 use both Metro Rail and Feeder Buses, 30 use both Suburban Trains and Feeder Buses, and 15 use all three modes.' },
     { from: 59, to: 60, text: 'Study the following quarterly revenue (in ₹ Crore) and punctuality data across five Railway Zones during FY 2025–26 and answer the questions that follow.' },
