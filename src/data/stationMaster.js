@@ -1,6 +1,6 @@
 // RRB Station Master CBT — official pattern (100 Q / 100 marks / 120 minutes)
-// Sections: General Awareness (30), Basic Science + Mathematical & Analytical
-// Capability (30), Logical Capability (20), Mental Reasoning (20).
+// Sections: Basic Science, Mathematical and Analytical Capability (60),
+// Logical Capability (20), Mental Reasoning (20).
 // Negative marking: 1/3 mark for every wrong answer.
 // Medium: English, Hindi and 13 regional languages (always paired with English);
 // English Reading Comprehension passages and questions are in English only.
@@ -13,20 +13,25 @@ export const OFFICIAL_SYLLABUS_SECTIONS = [
     name: 'Basic Science, Mathematical and Analytical Capability',
     short: 'Section 1',
     count: 60,
+    // Verbatim syllabus text (CEN 08/2026 §15.1), shown on the syllabus cards.
+    text: [
+      '1. Basic Science & Mathematics (30 Marks): Number System, Ratio & Proportions, Averages, Percentages, Profit, Loss & Discounts, Time, Speed, Distance, Power & Work, Algebra, Linear Equations. Arithmetic Progression, LCM, HCF, Geometry and Trigonometry, Area & Volumes, Probability and Statistics (Both only Basic Level).Units, Measurements, Mass Weight and Density, Work Power, Energy, Kinetic Energy, Friction, Speed, Velocity, Relative Velocity, Heat and Temperature, Basic Electricity, Levers and Simple Machines.',
+      '2. Data Analysis & Interpretation (30 Marks): Multi-source Data Analysis - Examination, analysis and Inference drawing from text, tabular data and data represented graphically (charts, graphs, scatter plot, pie chart, statistical curve distribution, Venn Diagrams, Data Sufficiency, Data Arrangement.',
+    ],
     topics: [
-      'Basic Science & Mathematics (30 marks)',
-      'Data Analysis & Interpretation (30 marks)',
-      'Number System, Ratio & Proportion, Averages, Percentages',
-      'Profit, Loss & Discounts; Time, Speed, Distance, Power & Work',
-      'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF',
-      'Geometry, Trigonometry, Area & Volumes',
-      'Probability & Statistics (basic level)',
-      'Units, Measurements, Mass, Weight & Density',
+      'Basic Science & Mathematics (30 Marks)',
+      'Data Analysis & Interpretation (30 Marks)',
+      'Number System, Ratio & Proportions, Averages, Percentages',
+      'Profit, Loss & Discounts, Time, Speed, Distance, Power & Work',
+      'Algebra, Linear Equations, Arithmetic Progression, LCM, HCF',
+      'Geometry and Trigonometry, Area & Volumes',
+      'Probability and Statistics (basic level)',
+      'Units, Measurements, Mass Weight and Density',
       'Work, Power, Energy, Kinetic Energy, Friction',
-      'Speed, Velocity, Relative Velocity, Heat & Temperature',
-      'Basic Electricity, Levers & Simple Machines',
-      'Multi-source data: text, tables, charts, graphs, scatter plots & pie charts',
-      'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
+      'Speed, Velocity, Relative Velocity, Heat and Temperature',
+      'Basic Electricity, Levers and Simple Machines',
+      'Multi-source data: text, tabular data, charts, graphs, scatter plot, pie chart',
+      'Statistical curve distribution, Venn Diagrams, Data Sufficiency, Data Arrangement',
     ],
   },
   {
@@ -34,11 +39,15 @@ export const OFFICIAL_SYLLABUS_SECTIONS = [
     name: 'Logical Capability',
     short: 'Section 2',
     count: 20,
+    text: [
+      '1. Logical Reasoning: Binary Logic, Syllogism, Clocks & Calendars, Assumptions, Blood Relations, Family Tree, Solving logic-based puzzles.',
+      '2. Reading Comprehension: Reading Comprehension Passages and Questions would be given in English language from any subjects on History, Society, Literature, Science, Environment, Abstract, Mythology, Technology and Culture and the candidate would be required to understand and answer questions on the - Main idea, Supporting idea, Application, Logical Structure & Style of the given Paragraph.',
+    ],
     topics: [
       'Logical Reasoning: Binary Logic, Syllogism, Clocks & Calendars',
       'Assumptions, Blood Relations, Family Tree',
       'Solving logic-based puzzles',
-      'Reading Comprehension (English only): History, Society, Literature, Science, Environment, Abstract, Mythology, Technology & Culture',
+      'Reading Comprehension (English only): History, Society, Literature, Science, Environment, Abstract, Mythology, Technology and Culture',
       'Main idea, Supporting idea, Application, Logical Structure & Style',
     ],
   },
@@ -47,6 +56,9 @@ export const OFFICIAL_SYLLABUS_SECTIONS = [
     name: 'Mental Reasoning',
     short: 'Section 3',
     count: 20,
+    text: [
+      'Analogy - Identifying relationship between two items and applying it to another pair, Series Completion - Identifying the pattern in a sequence of numbers and predicting the next term, Solving Coding-Decoding type questions, Solving Ranking and Arrangements based problems.',
+    ],
     topics: [
       'Analogy',
       'Series Completion',
@@ -56,23 +68,32 @@ export const OFFICIAL_SYLLABUS_SECTIONS = [
   },
 ]
 
+// Verbatim notes following the syllabus and section-wise table in CEN 08/2026 §15.1.
+export const OFFICIAL_SYLLABUS_NOTES = [
+  'It may be noted that the topics listed above are illustrative and not necessarily exhaustive.',
+  'The section wise distribution given in the above table is only indicative and there may be some variations in the actual question papers.',
+  'Minimum percentage of qualifying marks for eligibility in various categories: UR-40%, EWS-40%, OBC (Non creamy layer) -30%, SC-30%, ST-25%. This is also applicable to Ex-servicemen candidates, as per their community.',
+]
+
 export const SECTIONS = [
   {
     id: 'scienceMath',
     name: 'Basic Science, Mathematical and Analytical Capability',
     short: 'Science & Maths',
     topics: [
-      'Basic Science & Mathematics (30 marks)',
-      'Number System, Ratio & Proportion, Averages, Percentages',
-      'Profit, Loss & Discounts; Time, Speed, Distance & Work',
-      'Algebra, Linear Equations, AP, LCM & HCF',
-      'Geometry, Trigonometry, Area & Volumes',
-      'Basic Probability & Statistics',
-      'Units, Density, Mass & Weight; Work, Power & Energy',
-      'Friction, Relative Velocity, Heat, Electricity, Levers',
-      'Data Analysis & Interpretation (30 marks)',
-      'Text, tabular & graphical data; scatter plots & pie charts',
-      'Statistical curves, Venn Diagrams, Data Sufficiency & Arrangement',
+      'Basic Science & Mathematics (30 Marks)',
+      'Number System, Ratio & Proportions, Averages, Percentages',
+      'Profit, Loss & Discounts, Time, Speed, Distance, Power & Work',
+      'Algebra, Linear Equations, Arithmetic Progression, LCM, HCF',
+      'Geometry and Trigonometry, Area & Volumes',
+      'Probability and Statistics (basic level)',
+      'Units, Measurements, Mass Weight and Density',
+      'Work, Power, Energy, Kinetic Energy, Friction',
+      'Speed, Velocity, Relative Velocity, Heat and Temperature',
+      'Basic Electricity, Levers and Simple Machines',
+      'Data Analysis & Interpretation (30 Marks)',
+      'Multi-source data: text, tabular data, charts, graphs, scatter plot, pie chart',
+      'Statistical curve distribution, Venn Diagrams, Data Sufficiency, Data Arrangement',
     ],
   },
   {
@@ -80,9 +101,9 @@ export const SECTIONS = [
     name: 'Data Analysis & Interpretation',
     short: 'Data Analysis',
     topics: [
-      'Data Analysis & Interpretation (30 marks)',
-      'Tabular, bar-chart, pie-chart & Venn-diagram data',
-      'Data sufficiency and data arrangement',
+      'Data Analysis & Interpretation (30 Marks)',
+      'Multi-source data: text, tabular data, charts, graphs, scatter plot, pie chart',
+      'Statistical curve distribution, Venn Diagrams, Data Sufficiency, Data Arrangement',
     ],
   },
   {
@@ -90,10 +111,10 @@ export const SECTIONS = [
     name: 'Logical Capability',
     short: 'Logical',
     topics: [
-      'Binary Logic, Syllogism, Clocks & Calendars',
-      'Assumptions, Blood Relations & Family Tree',
-      'Logic-based puzzles',
-      'Reading Comprehension (English only): History, Society, Literature, Science, Environment, Abstract, Mythology, Technology & Culture',
+      'Logical Reasoning: Binary Logic, Syllogism, Clocks & Calendars',
+      'Assumptions, Blood Relations, Family Tree',
+      'Solving logic-based puzzles',
+      'Reading Comprehension (English only): History, Society, Literature, Science, Environment, Abstract, Mythology, Technology and Culture',
       'Main idea, Supporting idea, Application, Logical Structure & Style',
     ],
   },

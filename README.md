@@ -15,12 +15,13 @@ Production build: `npm run build`. Unit tests: `npm test`.
 
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
-- **Day 1 (Revised Edition)** — questions from the attached `RRB Station Master CEN 08_2026 — Day 1 Mock Test (Revised).pdf` (`src/data/day1Pdf.js`), 16-page revised paper (paper code SM-2026-MOCK-DAY-01 (REV), SSC/RRB/Bank difficulty level) with the same 30/30/20/20 pattern (Physics Q1–12 / Mathematics Q13–30), DI data sets (loco-shed table, wagon pie chart, normal curve, two-set Venn, freight-rake scatter, commuter three-set Venn and zonal table), formula-first solutions, and syllabus-chip topic badges. This is now the only practice day (Days 2–6 removed).
+- **Day 1** — questions from the attached `RRB Station Master CEN 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), 14-page paper (paper code SM-2026-MOCK-DAY-01, Easy-to-Moderate Graduate Level) with the same 30/30/20/20 pattern (Mathematics Q1–18 / Physics Q19–30; Logical Reasoning Q61–75 plus a single 5-question RC passage Q76–80), DI data sets (junction table, budget pie chart, freight bar chart, three-mode Venn, Data Sufficiency and floor Data Arrangement), formula-first solutions, and syllabus-chip topic badges. This is now the only practice day (Days 2–6 removed).
 
 Keying notes are documented at the top of each bank:
 
-- Day 1 Q48 is keyed D ("both together NOT sufficient") because the cylinder data allow two possible volumes (792 cm³ or 924 cm³).
-- Day 1 Q95's printed example RAIL → TZKJ fits no consistent shift pattern; it is corrected to TYKJ (alternating +2, −2), under which POST → RMUR (option C) is unique.
+- Day 1 Q14 corrects the first RHS 13 → 12 so (x, y) = (3, 2) and x + y = 5 (option B); as printed (13) the sum is 5.4 with no matching option.
+- Day 1 Q53/Q55 correct option C to "Either Statement I alone or Statement II alone is sufficient", since each statement alone determines the answer but the printed options offered no such choice.
+- Day 1 Q56–60 directions add "E lives on floor 5" so the floor arrangement is unique (F–B–A–C–E–D); as printed a second arrangement (F–D–E–C–B–A) also satisfied the clues.
 
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with derived answer keys, their charts/tables/RC passages, and formula-first step-by-step explanations.
@@ -36,7 +37,7 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 ## Data files
 
 - `src/data/stationMaster.js` — sections and exam constants
-- `src/data/day1Pdf.js`, `src/data/day1Solutions.js` — Day 1 (Revised Edition) question bank and formula-first solutions
+- `src/data/day1Pdf.js`, `src/data/day1Solutions.js` — Day 1 question bank and formula-first solutions
 - `src/data/day1Topics.js` — per-question topic tags
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals

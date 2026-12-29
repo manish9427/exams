@@ -24,7 +24,7 @@ export const EXAMS = [
     passages: day1PdfPassages,
     questions: day1PdfQuestions,
     patternNote:
-      'CEN 08/2026 CBT: 120 minutes, 100 questions (1 mark each), 1/3 mark deducted per wrong answer. Section-wise: Basic Science, Mathematical & Analytical Capability (60), Logical Capability (20), Mental Reasoning (20). Scores are normalised across shifts.',
+      'Total Duration: 120 minutes | Total Questions: 100 | There will be negative marking, and 1/3 mark shall be deducted for each wrong answer. | Normalization will be done for CBT held in multiple shifts. The CBT is of screening nature and the standard of questions for the CBT will be generally in conformity with the educational standards prescribed for the posts. The normalized score of CBT shall be used for short listing of candidates for CBAT as per their merit.',
     showSelectionProcess: true,
     days: [
       {

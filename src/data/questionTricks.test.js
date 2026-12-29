@@ -113,7 +113,7 @@ test('unknown question type gets a generic step-by-step breakdown', () => {
   assert.ok(!trick.watchOut.toLowerCase().includes('unit'))
 })
 
-test('Day 1 bank is the Revised Edition, complete, with its corrections applied', async () => {
+test('Day 1 bank is complete and its corrections are applied', async () => {
   const { QUESTIONS, PASSAGES } = await import('./day1Pdf.js')
 
   assert.equal(QUESTIONS.length, 100)
@@ -121,20 +121,19 @@ test('Day 1 bank is the Revised Edition, complete, with its corrections applied'
   assert.equal(QUESTIONS.filter((question) => question.section === 'dataAnalysis').length, 30)
   assert.equal(QUESTIONS.filter((question) => question.section === 'logical').length, 20)
   assert.equal(QUESTIONS.filter((question) => question.section === 'mental').length, 20)
-  assert.ok(PASSAGES.timezones && PASSAGES.regenbraking)
+  assert.ok(PASSAGES.railways)
   assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
 
-  const q48 = QUESTIONS.find((question) => question.id === 48)
+  const q14 = QUESTIONS.find((question) => question.id === 14)
+  const q53 = QUESTIONS.find((question) => question.id === 53)
+  const q55 = QUESTIONS.find((question) => question.id === 55)
   const q61 = QUESTIONS.find((question) => question.id === 61)
-  const q82 = QUESTIONS.find((question) => question.id === 82)
-  const q95 = QUESTIONS.find((question) => question.id === 95)
 
-  assert.equal(q48.answer, 3)
-  assert.equal(q61.answer, 3)
-  assert.equal(q82.answer, 1)
-  assert.equal(q82.options[1], 'BALD – ALDB – LDBA')
-  assert.ok(q95.text.includes("'RAIL' is written as 'TYKJ'"))
-  assert.equal(q95.options[q95.answer], 'RMUR')
+  assert.ok(q14.text.includes('2x + 3y = 12'))
+  assert.equal(q14.answer, 1)
+  assert.equal(q53.options[2], 'Either Statement I alone or Statement II alone is sufficient')
+  assert.equal(q55.options[2], 'Either Statement I alone or Statement II alone is sufficient')
+  assert.equal(q61.answer, 1)
 })
 
 test('topic tags resolve for Day 1 questions', async () => {
@@ -144,15 +143,15 @@ test('topic tags resolve for Day 1 questions', async () => {
 
   assert.equal(
     getTopicOfQuestion(day1.questions.find((question) => question.id === 1), day1),
-    'Work, Power, Energy, Kinetic Energy, Friction',
+    'Number System',
   )
   assert.equal(
     getTopicOfQuestion(day1.questions.find((question) => question.id === 29), day1),
-    'Probability & Statistics (basic level)',
+    'Basic Electricity',
   )
   assert.equal(
     getTopicOfQuestion(day1.questions.find((question) => question.id === 49), day1),
-    'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement',
+    'Venn Diagrams',
   )
 })
 
@@ -163,68 +162,81 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   const topicOf = (exam, id) => getTopicOfQuestion(exam.questions.find((question) => question.id === id), exam)
   const day1 = getExam('station-master', 'day-1')
 
-  assert.equal(topicOf(day1, 1), 'Work, Power, Energy, Kinetic Energy, Friction')
-  assert.equal(topicOf(day1, 21), 'Algebra, Linear Equations, Arithmetic Progression, LCM & HCF')
-  assert.equal(topicOf(day1, 28), 'Probability & Statistics (basic level)')
-  assert.equal(topicOf(day1, 49), 'Statistical curves, Venn Diagrams, Data Sufficiency & Data Arrangement')
+  assert.equal(topicOf(day1, 1), 'Number System')
+  assert.equal(topicOf(day1, 21), 'Power')
+  assert.equal(topicOf(day1, 28), 'Heat & Temperature')
+  assert.equal(topicOf(day1, 49), 'Venn Diagrams')
   assert.equal(topicOf(day1, 95), 'Coding-Decoding')
   assert.equal(topicOf(day1, 96), 'Ranking & Arrangements')
   assert.equal(day1.questions.length, 100)
+  // Every badge is short (<= 30 chars) so it stays readable next to the question.
+  assert.ok(day1.questions.every((question) => topicOf(day1, question.id).length <= 30))
 
   const chips = OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.topics)
-  // Bare sub-chips used for Data Sufficiency / Reading Comprehension questions.
-  const allowed = new Set([...chips, 'Data Sufficiency', 'Reading Comprehension (English only)'])
+  // Short per-question badge labels: specific subtopics of the syllabus chips
+  // (the full combined chips are too long to read as a topic badge).
+  const shortLabels = [
+    'Number System', 'Percentages', 'Time, Speed & Distance', 'Geometry', 'Ratio & Proportion',
+    'Averages', 'Profit & Loss', 'Time & Work', 'Algebra', 'Linear Equations',
+    'Arithmetic Progression', 'LCM & HCF', 'Area & Volumes', 'Statistics',
+    'Units & Measurements', 'Density', 'Power', 'Potential Energy', 'Kinetic Energy', 'Friction',
+    'Average Speed', 'Average Velocity', 'Relative Velocity', 'Heat & Temperature',
+    'Basic Electricity', 'Levers & Simple Machines', 'Data Interpretation', 'Pie Chart',
+    'Bar Chart', 'Venn Diagrams', 'Data Sufficiency', 'Data Arrangement', 'Binary Logic',
+    'Syllogism', 'Clocks', 'Calendars', 'Assumptions', 'Blood Relations', 'Logic Puzzles',
+    'Reading Comprehension',
+  ]
+  const allowed = new Set([...chips, ...shortLabels, 'Reading Comprehension (English only)'])
   for (const exam of [day1]) {
     for (const question of exam.questions) {
       const topic = topicOf(exam, question.id)
       assert.ok(topic, `${exam.activeDay.id} Q${question.id} has a topic`)
-      assert.ok(!['Simple Interest', 'Compound Interest', 'Data Arrangement', 'Algebra & Progressions'].includes(topic))
-      assert.ok(allowed.has(topic), `${exam.activeDay.id} Q${question.id} topic "${topic}" is a syllabus chip`)
+      assert.ok(!['Simple Interest', 'Compound Interest', 'Algebra & Progressions'].includes(topic))
+      assert.ok(allowed.has(topic), `${exam.activeDay.id} Q${question.id} topic "${topic}" is a syllabus chip or short badge label`)
     }
   }
 })
 
-test('Day 1 freight-rake visual is a scatter plot and does not reveal derived counts', async () => {
-  const { VISUALS } = await import('./visuals.js')
-  const spec = VISUALS['station-master:day-1'][41]
+test('syllabus text matches CEN 08/2026 §15.1 exactly', async () => {
+  const { OFFICIAL_SYLLABUS_SECTIONS, OFFICIAL_SYLLABUS_NOTES } = await import('./stationMaster.js')
+  const allText = OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.text || []).join('\n')
 
-  assert.equal(spec.type, 'scatter')
-  assert.deepEqual(
-    VISUALS['station-master:day-1'][42],
-    spec,
-  )
-  assert.deepEqual(
-    VISUALS['station-master:day-1'][43],
-    spec,
-  )
-  assert.equal(spec.thresholdY, 0.5)
-  assert.deepEqual(spec.legend.map((item) => item.label), ['Coal', 'Iron Ore', 'Cement'])
-  assert.equal(spec.points.length, 60)
-  assert.ok(spec.points.every((point) => point.length === 3 && point[2]))
-
-  const byColor = {}
-  for (const [x, y, color] of spec.points) {
-    byColor[color] ??= { total: 0, above: 0 }
-    byColor[color].total++
-    if (y > spec.thresholdY) byColor[color].above++
-  }
-  assert.deepEqual(Object.values(byColor).map((g) => g.above / g.total), [0.7, 0.6, 0.85])
+  assert.ok(allText.includes('Basic Science & Mathematics (30 Marks): Number System, Ratio & Proportions, Averages, Percentages'))
+  assert.ok(allText.includes('Probability and Statistics (Both only Basic Level).Units, Measurements, Mass Weight and Density, Work Power, Energy, Kinetic Energy, Friction'))
+  assert.ok(allText.includes('Multi-source Data Analysis - Examination, analysis and Inference drawing from text, tabular data and data represented graphically (charts, graphs, scatter plot, pie chart, statistical curve distribution, Venn Diagrams, Data Sufficiency, Data Arrangement.'))
+  assert.ok(allText.includes('Reading Comprehension Passages and Questions would be given in English language from any subjects on History, Society, Literature, Science, Environment, Abstract, Mythology, Technology and Culture'))
+  assert.ok(allText.includes('Analogy - Identifying relationship between two items and applying it to another pair'))
+  assert.ok(OFFICIAL_SYLLABUS_NOTES.some((note) => note.includes('illustrative and not necessarily exhaustive')))
+  assert.ok(OFFICIAL_SYLLABUS_NOTES.some((note) => note.includes('UR-40%, EWS-40%, OBC (Non creamy layer) -30%, SC-30%, ST-25%')))
 })
 
-test('Day 1 Q40 Venn uses only-counts', async () => {
+test('Day 1 DI visuals are a table, pie, bar chart and Venn with the paper data', async () => {
   const { VISUALS } = await import('./visuals.js')
+  const day1 = VISUALS['station-master:day-1']
 
-  const venn = VISUALS['station-master:day-1'][40]
-  assert.equal(venn.type, 'venn2')
-  assert.equal(venn.left, 55)
-  assert.equal(venn.both, 50)
-  assert.equal(venn.right, 45)
-  assert.equal(venn.left + venn.both, 105)
-  assert.equal(venn.right + venn.both, 95)
-  assert.equal(venn.left + venn.both + venn.right + venn.outside, 180)
+  assert.equal(day1[31].type, 'table')
+  assert.deepEqual(day1[31].rows[2], ['R', '60', '55', '50', '75'])
+  assert.equal(day1[36].type, 'pie')
+  assert.deepEqual(day1[36].slices.map((s) => s.value), [30, 25, 20, 15, 10])
+  assert.equal(day1[41].type, 'bar')
+  assert.deepEqual(day1[41].values, [42, 36, 54, 48, 60])
+  assert.equal(day1[46].type, 'venn3')
+  assert.equal(day1[52], undefined)
 })
 
-test('normal-curve visual marks ±2σ used by Day 1 Q39 and Day 2 Q39–41', async () => {
+test('Day 1 Q46 Venn regions sum to the survey totals', async () => {
+  const { VISUALS } = await import('./visuals.js')
+
+  const venn = VISUALS['station-master:day-1'][46]
+  const v = venn.values
+  assert.equal(v.aOnly + v.abOnly + v.acOnly + v.all, 90)
+  assert.equal(v.bOnly + v.abOnly + v.bcOnly + v.all, 80)
+  assert.equal(v.cOnly + v.acOnly + v.bcOnly + v.all, 70)
+  assert.equal(v.abOnly + v.bcOnly + v.acOnly, 45)
+  assert.equal(v.aOnly + v.bOnly + v.cOnly + v.abOnly + v.acOnly + v.bcOnly + v.all + v.none, 200)
+})
+
+test('normal-curve visual marks ±2σ', async () => {
   const { readFile } = await import('node:fs/promises')
   const source = await readFile(new URL('../components/Visual.jsx', import.meta.url), 'utf8')
 

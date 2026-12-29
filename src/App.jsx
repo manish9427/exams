@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EXAMS, DEFAULT_EXAM_ID, DEFAULT_DAY_ID, getExam } from './data/exams.js'
-import { OFFICIAL_SYLLABUS_SECTIONS } from './data/stationMaster.js'
+import { OFFICIAL_SYLLABUS_SECTIONS, OFFICIAL_SYLLABUS_NOTES } from './data/stationMaster.js'
 import {
   formatQuestionRanges,
   getQuestionsForTopic,
@@ -24,13 +24,11 @@ function formatScore(value) {
 
 const DI_DIRECTIONS = {
   'station-master:day-1': [
-    { from: 31, to: 35, text: 'Study the table below showing the number of locomotives overhauled, spare-parts expenditure (in ₹ Crore), and average turnaround time (in Days) across five Railway Loco Sheds during FY 2025–26, and answer the questions that follow.' },
-    { from: 36, to: 38, text: 'A freight terminal dispatches 2,400 container wagons per month distributed across five commodity categories (represented in a pie chart by central angles): Coal = 108°, Iron Ore = 72°, Food Grains = 63°, Cement = 54°, and Fertilizers = 63°.' },
-    { from: 39, to: 39, text: 'In a normal curve distribution of daily ticket sales at a major terminal, the mean daily sale is 12,000 tickets with a standard deviation of 800 tickets. Approximately what percentage of days record ticket sales exceeding 13,600?' },
-    { from: 40, to: 40, text: 'Among 180 railway apprentices tested for technical skills, 105 passed Signal Engineering, 95 passed Track Maintenance, and 30 passed neither test.' },
-    { from: 41, to: 43, text: 'A zonal freight control office plotted train trailing load (x-axis, in tonnes) against average corridor speed (y-axis, in km/h) across 800 loaded freight rakes belonging to three commodity streams: Coal, Iron Ore, and Cement. Coal rakes accounted for 55% of the total rakes, while the remaining rakes were divided between Iron Ore and Cement in the ratio 5 : 4. In the scatter plot, the threshold line y = 45 km/h separated high-speed rakes from slow-moving rakes: 70% of Coal rakes, 60% of Iron Ore rakes, and 85% of Cement rakes lay above the y = 45 km/h line.' },
-    { from: 57, to: 58, text: 'In a survey of 250 daily commuters at a railway junction, 140 use Suburban Trains, 110 use Metro Rail, and 80 use Feeder Buses. Further, 45 use both Suburban Trains and Metro Rail, 35 use both Metro Rail and Feeder Buses, 30 use both Suburban Trains and Feeder Buses, and 15 use all three modes.' },
-    { from: 59, to: 60, text: 'Study the following quarterly revenue (in ₹ Crore) and punctuality data across five Railway Zones during FY 2025–26 and answer the questions that follow.' },
+    { from: 31, to: 35, text: 'Table DI. The table below shows the number of passengers (in thousands) travelling through five railway junctions (P, Q, R, S, and T) across four quarters of 2025.' },
+    { from: 36, to: 40, text: 'Pie Chart DI. A railway zone allocated a total maintenance budget of Rs. 1,200 crore across five heads for FY 2026–27 (total budget remains fixed): Track Renewal (30%), Electrification (25%), Signalling & Telecom (20%), Rolling Stock (15%), and Station Amenities (10%).' },
+    { from: 41, to: 45, text: 'Bar Chart Summary & Text DI. A summary bar chart records the monthly freight volume (in million tonnes) moved by a division over five months: January: 42 MT, February: 36 MT, March: 54 MT, April: 48 MT, May: 60 MT.' },
+    { from: 46, to: 50, text: 'Venn Diagram Set. In a survey of 200 railway commuters regarding the modes of transit they use: 90 use Metro (M), 80 use Bus (B), and 70 use Auto (A). 30 use both Metro and Bus, 25 use both Bus and Auto, and 20 use both Metro and Auto (each pair figure includes those who use all three). 10 commuters use all three modes (Metro, Bus, and Auto).' },
+    { from: 56, to: 60, text: 'Data Arrangement. Six railway officers — A, B, C, D, E, and F — live on six different floors of a building numbered 1 (ground floor) to 6 (top floor). C lives on floor 4. Only two officers live between C and F. A lives immediately above B. D lives on an even-numbered floor. E lives on floor 5 and does not live on the topmost floor.' },
   ],
 }
 
@@ -666,14 +664,25 @@ function InstructionsScreen({
                   <strong>{s.name}</strong>
                   <span className="pattern-count">{s.count} Q</span>
                 </div>
-                <div className="topic-chips">
-                  {s.topics.map((topic) => (
-                    <span className="topic-chip" key={topic}>{topic}</span>
-                  ))}
-                </div>
+                {s.text ? (
+                  <div className="syllabus-text">
+                    {s.text.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="topic-chips">
+                    {s.topics.map((topic) => (
+                      <span className="topic-chip" key={topic}>{topic}</span>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
+          {OFFICIAL_SYLLABUS_NOTES.map((note) => (
+            <p className="pattern-note syllabus-note" key={note}>{note}</p>
+          ))}
         </section>
 
         <section className="section-card">
