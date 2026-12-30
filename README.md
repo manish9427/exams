@@ -15,13 +15,16 @@ Production build: `npm run build`. Unit tests: `npm test`.
 
 The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
-- **Day 1** — questions from the attached `RRB Station Master CEN 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), 14-page paper (paper code SM-2026-MOCK-DAY-01, Easy-to-Moderate Graduate Level) with the same 30/30/20/20 pattern (Mathematics Q1–18 / Physics Q19–30; Logical Reasoning Q61–75 plus a single 5-question RC passage Q76–80), DI data sets (junction table, budget pie chart, freight bar chart, three-mode Venn, Data Sufficiency and floor Data Arrangement), formula-first solutions, and syllabus-chip topic badges. This is now the only practice day (Days 2–6 removed).
+- **Day 1** — questions from the attached `RRB Station Master CEN No. 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), 17-page paper (paper code SM-2026-MOCK-DAY-1, Easy-to-Moderate Graduate Level) with the same 30/30/20/20 pattern (Mathematics Q1–20 / Physics Q21–30; Logical Reasoning Q61–70 plus two 5-question RC passages Q71–80), DI data sets (divisions table, Rs. 120-crore budget pie chart, ticket-sales bar chart + caselet, Express/Suburban line graph, certification Venn, Data Sufficiency and floor Data Arrangement), formula-first solutions, and short per-question topic badges. This is now the only practice day (Days 2–6 removed).
 
 Keying notes are documented at the top of each bank:
 
-- Day 1 Q14 corrects the first RHS 13 → 12 so (x, y) = (3, 2) and x + y = 5 (option B); as printed (13) the sum is 5.4 with no matching option.
-- Day 1 Q53/Q55 correct option C to "Either Statement I alone or Statement II alone is sufficient", since each statement alone determines the answer but the printed options offered no such choice.
-- Day 1 Q56–60 directions add "E lives on floor 5" so the floor arrangement is unique (F–B–A–C–E–D); as printed a second arrangement (F–D–E–C–B–A) also satisfied the clues.
+- Day 1 Q12 corrects option A 420 → 405, since the AP sum (a = 6, d = 3) is 405 with no matching printed option.
+- Day 1 Q31/Q33: as printed South (184/200) and West (138/150) tie at 92% on-time; South on-time trains are corrected 184 → 185 (92.5%, key B) and Q33 option C 88.6% → 88.7% to match 798/900.
+- Day 1 Q44/Q45: as printed the Suburban average (211.8) matches no option and the S–E difference ties at 60 in 2022/2024/2026; Suburban 2022 is corrected 180 → 170, giving average 209.8 (key C) and a unique smallest difference in 2022 (key A).
+- Day 1 Q56–60 directions add "E lives on floor 5" so the floor arrangement is unique (D–B–A–F–E–C); as printed a second arrangement (D–B–A–C–F–E) also satisfied the clues, and Q60 option C is corrected "E and A" → "F and E".
+- Day 1 Q92 corrects RAIL = 54 → 40 (18+1+9+12 per the stated sum-of-positions rule) and option A 36 → 33, since GATE = 7+1+20+5 = 33.
+- Day 1 Q97 corrects option C "F" → "Cannot be determined", since E and F are interchangeable opposite B and no such option was printed.
 
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with derived answer keys, their charts/tables/RC passages, and formula-first step-by-step explanations.

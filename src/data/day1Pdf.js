@@ -1,31 +1,45 @@
 import { DAY1_SOLUTIONS } from './day1Solutions.js'
 
-// RRB Station Master — Day 1 Mock Test (SM-2026-MOCK-DAY-01).
+// RRB Station Master — Day 1 Mock Test (SM-2026-MOCK-DAY-1).
 // 100 questions, 30/30/20/20 split, answers derived from the paper (no key supplied).
-// This edition supersedes the previous Day 1 (Revised) bank in the Day 1 slot
-// (the only practice day): Mathematics Q1–18 / Physics Q19–30 in Section 1,
-// Logical Reasoning Q61–75 plus a single 5-question RC passage (Q76–80) in
-// Section 3.
+// This edition supersedes the previous Day 1 bank in the Day 1 slot (the only
+// practice day): Mathematics Q1–20 / Physics Q21–30 in Section 1, Logical
+// Reasoning Q61–70 plus two 5-question RC passages (Q71–75, Q76–80) in Section 3.
 //
-// Source: the attached 14-page Day 1 Mock Test PDF (Easy-to-Moderate Graduate
-// Level). Three questions needed a minimal correction so that each has a
-// single defensible answer:
-//  Q14  As printed (2x + 3y = 13, x − y = 1) x + y = 5.4, which is not among
-//       the options. The first RHS is corrected 13 → 12, giving (x, y) =
-//       (3, 2) and x + y = 5 (B).
-//  Q53/Q55  Both statements alone determine the answer, but the printed
-//       option C ("Both together are necessary") has no "either alone"
-//       choice. Option C is corrected to "Either Statement I alone or
-//       Statement II alone is sufficient" for Q53 and Q55 only (key C).
+// Source: the attached 17-page Day 1 Mock Test PDF (Easy-to-Moderate Graduate
+// Level). Six items needed a minimal correction so that each has a single
+// defensible answer:
+//  Q12   As printed the AP sum is 405, which is not among the options
+//        (420/450/465/480). Option A is corrected 420 → 405 (key A).
+//  Q31/Q33  As printed South (184/200) and West (138/150) tie at 92% on-time.
+//        South on-time trains are corrected 184 → 185 (92.5%, unique highest,
+//        key B), and Q33 option C is corrected 88.6% → 88.7% to match the new
+//        overall rate 798/900 (key C).
+//  Q44/Q45  As printed the Suburban average is 211.8 (no matching option) and
+//        the S–E difference ties at 60 in 2022, 2024 and 2026. Suburban 2022
+//        is corrected 180 → 170, giving average 209.8 thousand (Q44 key C)
+//        and a unique smallest difference of 50 in 2022 (Q45 key A).
 //  Q56–60  As printed, the floor clues admit two arrangements
-//       (F–D–E–C–B–A and F–B–A–C–E–D), leaving Q56/Q59 ambiguous and Q60
-//       without a valid option in one arrangement. The directions gain
-//       "E lives on floor 5", fixing F–B–A–C–E–D uniquely.
+//        (D–B–A–C–F–E and D–B–A–F–E–C), leaving Q56/Q58 ambiguous and Q60
+//        without a valid option in either. The directions gain "E lives on
+//        floor 5", fixing D–B–A–F–E–C uniquely, and Q60 option C is corrected
+//        "E and A" → "F and E" (adjacent in the fixed arrangement).
+//  Q92   As printed RAIL = 54 contradicts the stated rule (sum of alphabet
+//        positions = 18+1+9+12 = 40), and GATE = 33 is not among the options
+//        (36/38/40/42). The stem value is corrected 54 → 40 and option A
+//        36 → 33 (key A).
+//  Q97   As printed E and F are interchangeable opposite B, but no
+//        "Cannot be determined" option exists. Option C is corrected
+//        "F" → "Cannot be determined" (key C).
 
 export const PASSAGES = {
-  railways: {
-    title: 'Reading Comprehension — Indian Railways',
-    text: `For over a century and a half, India's railway network has served not merely as a conduit for freight and passengers, but as the silent architect of national integration. Laid down initially to serve colonial extractive interests—connecting interior agricultural tracts to coastal ports—the steel tracks soon acquired an unintended civic life of their own. They enabled ordinary citizens from distant linguistic and cultural zones to encounter one another, gradually eroding rigid regional insularity. Today, the railways are undergoing a quieter but equally transformative shift: electrification and high-speed modernisation. Yet engineers and planners face a formidable challenge. Upgrading ageing signalling corridors without halting daily operations requires balancing operational safety with relentless commuter demand. As the network transitions toward net-zero carbon emissions, its historic dual mandate remains unchanged: it must function simultaneously as an efficient commercial enterprise and an affordable lifeline for millions of working-class Indians.`,
+  railwayTime: {
+    title: 'Reading Comprehension — Railway Time',
+    text: `Nineteenth-century railway expansion transformed not only commerce but also human perception of time. Before locomotives linked distant towns, communities relied on solar noon, producing a patchwork of local times that hindered telegraphy and scheduling. Railway companies introduced standardized "railway time," a pragmatic measure that later matured into national and global time zones. Yet standardization carried subtle cultural costs: regional rhythms faded, and punctuality became a moral metric of industrial citizenship. Historians note that modern infrastructure rarely merely accelerates movement; it restructures social coordination and memory.`,
+  },
+  wetlands: {
+    title: 'Reading Comprehension — Urban Wetlands',
+    text: `Urban wetlands act as quiet buffers against both drought and deluge. By absorbing monsoon runoff, spongy soils slow peak discharges and recharge aquifers; during dry months, evaporation and seepage moderate microclimates. Despite these services, municipal planners often treat wetlands as vacant land awaiting real estate or bypass roads. Reversing this trend requires valuing hydrological prevention before disaster strikes, because engineered drainage rarely matches the cost-effectiveness of intact ecosystems.`,
   },
 }
 
@@ -40,126 +54,131 @@ const Q = (id, section, text, options, answer, explanation, extra = {}) => ({
 })
 const SM = 'scienceMath'
 const DA = 'dataAnalysis'
+// Data Sufficiency options exactly as printed in this paper: Q51/Q54 offer
+// "Either alone" as option D; Q52/Q53/Q55 offer "Data inadequate even together".
 const DS_EITHER = [
-  'Statement I alone is sufficient, while II alone is not',
-  'Statement II alone is sufficient, while I alone is not',
+  'Statement I alone is sufficient',
+  'Statement II alone is sufficient',
+  'Both Statements I and II together are sufficient, but neither alone',
   'Either Statement I alone or Statement II alone is sufficient',
-  'Neither statement I nor II together is sufficient',
 ]
-const DS_BOTH = [
-  'Statement I alone is sufficient, while II alone is not',
-  'Statement II alone is sufficient, while I alone is not',
-  'Both statements I and II together are necessary',
-  'Neither statement I nor II together is sufficient',
+const DS_INADEQUATE = [
+  'Statement I alone is sufficient',
+  'Statement II alone is sufficient',
+  'Both Statements I and II together are sufficient, but neither alone',
+  'Data inadequate even together',
 ]
 
 export const QUESTIONS = [
-  Q(1, SM, "If the 8-digit number 54728A36 is completely divisible by 9, what is the value of the digit A?", ["1", "3", "5", "7"], 0, "Digit sum known = 35, so 35 + A must be a multiple of 9; A = 1 gives 36."),
-  Q(2, SM, "What is the unit digit of the product 17^23 × 13^19?", ["1", "3", "7", "9"], 0, "Unit digits: 17^23 → 3 and 13^19 → 7; product unit digit = 3×7 → 1."),
-  Q(3, SM, "25% of a number exceeds 15% of 400 by 20. What is the number?", ["240", "280", "320", "360"], 2, "0.25N − 60 = 20 gives N = 320."),
-  Q(4, SM, "In an election between two candidates, 80% of the registered voters cast their votes and 10% of the polled votes were declared invalid. The winning candidate received 60% of the valid votes and won by a margin of 1,440 votes. How many voters were registered?", ["9,000", "10,000", "11,500", "12,000"], 1, "Valid votes = 72% of registered; margin = 20% of valid = 14.4% of registered = 1,440, so registered = 10,000."),
-  Q(5, SM, "A train 240 m long travelling at 72 km/h crosses a platform in 22 seconds. What is the length of the platform?", ["180 m", "200 m", "220 m", "240 m"], 1, "Speed 20 m/s × 22 s = 440 m total; platform = 440 − 240 = 200 m."),
-  Q(6, SM, "A boat travels 36 km downstream in 3 hours and takes 6 hours to cover the same distance upstream. What is the speed of the boat in still water?", ["8 km/h", "9 km/h", "10 km/h", "11 km/h"], 1, "Speeds 12 and 6 km/h; still-water speed = (12 + 6)/2 = 9 km/h."),
-  Q(7, SM, "In a right-angled triangle ABC with angle B = 90 degrees, if tan A = 3/4 and AB = 12 cm, what is the length of the hypotenuse AC?", ["14 cm", "15 cm", "16 cm", "18 cm"], 1, "tan A = BC/AB = 3/4 gives BC = 9 cm; AC = √(12² + 9²) = 15 cm."),
-  Q(8, SM, "Two parallel lines are cut by a transversal such that one pair of interior angles on the same side of the transversal are (3x − 10) degrees and (2x + 40) degrees. What is the measure of the smaller angle?", ["60 degrees", "70 degrees", "80 degrees", "90 degrees"], 2, "Same-side interior angles are supplementary: 5x + 30 = 180 gives x = 30, angles 80° and 100°, smaller = 80 degrees."),
-  Q(9, SM, "If A : B = 3 : 4 and B : C = 8 : 9, then what is the ratio A : B : C?", ["3 : 4 : 5", "6 : 8 : 9", "6 : 4 : 9", "3 : 8 : 9"], 1, "Making B = 8 common: A : B : C = 6 : 8 : 9."),
-  Q(10, SM, "The average weight of 15 students in a class is 48 kg. When the weight of the teacher is included, the average weight increases by 1 kg. What is the weight of the teacher?", ["62 kg", "63 kg", "64 kg", "65 kg"], 2, "Teacher = 16×49 − 15×48 = 784 − 720 = 64 kg."),
-  Q(11, SM, "A shopkeeper marks an article 50% above its cost price and offers a discount of 20% on the marked price. What is his profit percentage?", ["18%", "20%", "25%", "30%"], 1, "SP = 1.5 × 0.8 CP = 1.2 CP, a 20% profit."),
-  Q(12, SM, "A and B can complete a piece of work in 12 days and 18 days, respectively. They work together for 4 days, after which A leaves. In how many more days will B finish the remaining work?", ["6 days", "7 days", "8 days", "9 days"], 2, "Together they do 4×(5/36) = 5/9; remaining 4/9 at B's 1/18 per day takes 8 days."),
-  Q(13, SM, "If x + 1/x = 5, what is the value of x² + 1/x²?", ["21", "23", "25", "27"], 1, "x² + 1/x² = 5² − 2 = 23."),
-  Q(14, SM, "Solve the system of linear equations: 2x + 3y = 12 and x − y = 1. What is the value of x + y?", ["4", "5", "6", "7"], 1, "x = y + 1 gives 5y = 10, so y = 2, x = 3 and x + y = 5."),
-  Q(15, SM, "What is the 15th term of the Arithmetic Progression: 7, 11, 15, 19, ...?", ["59", "61", "63", "67"], 2, "T₁₅ = 7 + 14×4 = 63."),
-  Q(16, SM, "The HCF and LCM of two numbers are 12 and 180, respectively. If one of the numbers is 36, what is the sum of the two numbers?", ["84", "90", "96", "108"], 2, "Other number = 12×180/36 = 60; sum = 36 + 60 = 96."),
-  Q(17, SM, "What is the volume of a right circular cylinder with base radius 7 cm and height 10 cm? (Take π = 22/7)", ["1,440 cm³", "1,540 cm³", "1,640 cm³", "1,720 cm³"], 1, "V = πr²h = (22/7) × 49 × 10 = 1,540 cm³."),
-  Q(18, SM, "Find the median of the following data set: 14, 22, 18, 25, 11, 30, 19.", ["18", "19", "22", "25"], 1, "Sorted: 11, 14, 18, 19, 22, 25, 30; the middle value is 19."),
-  Q(19, SM, "Which of the following is the correct SI unit for pressure and electrical resistance, respectively?", ["Pascal and ohm", "Newton and watt", "Joule and ampere", "Watt and volt"], 0, "Pressure is measured in pascals and resistance in ohms."),
-  Q(20, SM, "A solid block has a mass of 400 g and a volume of 200 cm³. What is its density in kg/m³?", ["1,500 kg/m³", "2,000 kg/m³", "2,500 kg/m³", "4,000 kg/m³"], 1, "Density = 400/200 = 2 g/cm³ = 2,000 kg/m³."),
-  Q(21, SM, "A machine performs 1,800 Joules of work in 15 seconds. What is the power output of the machine?", ["90 W", "100 W", "120 W", "150 W"], 2, "Power = work/time = 1,800/15 = 120 W."),
-  Q(22, SM, "A body of mass 5 kg is raised to a height of 4 m above the ground. Taking g = 9.8 m/s², what is its gravitational potential energy?", ["180 J", "196 J", "200 J", "220 J"], 1, "PE = mgh = 5 × 9.8 × 4 = 196 J."),
-  Q(23, SM, "What is the kinetic energy of a body of mass 4 kg moving with a uniform velocity of 6 m/s?", ["36 J", "48 J", "72 J", "144 J"], 2, "KE = ½mv² = ½ × 4 × 36 = 72 J."),
-  Q(24, SM, "Which of the following statements correctly compares static friction, sliding friction, and rolling friction?", ["Static friction < Sliding friction < Rolling friction", "Rolling friction < Sliding friction < Static friction", "Sliding friction < Static friction < Rolling friction", "Static friction = Sliding friction > Rolling friction"], 1, "Rolling friction is smallest, then sliding, then static: Rolling < Sliding < Static."),
-  Q(25, SM, "A car travels 120 km in the first 2 hours and 180 km in the next 3 hours. What is the average speed of the car for the entire journey?", ["55 km/h", "60 km/h", "65 km/h", "70 km/h"], 1, "Total 300 km in 5 hours = 60 km/h."),
-  Q(26, SM, "A runner completes one full lap around a circular track of circumference 400 m in 50 seconds and returns to the starting point. What is the runner's average velocity?", ["0 m/s", "4 m/s", "8 m/s", "16 m/s"], 0, "Displacement is zero on returning to the start, so average velocity = 0."),
-  Q(27, SM, "Two trains are moving on parallel tracks in opposite directions at speeds of 54 km/h and 36 km/h. What is their relative speed in m/s?", ["15 m/s", "20 m/s", "25 m/s", "30 m/s"], 2, "Relative speed = 90 km/h = 25 m/s."),
-  Q(28, SM, "What is the equivalent of 50 degrees Celsius on the Fahrenheit scale?", ["104 degrees F", "112 degrees F", "122 degrees F", "132 degrees F"], 2, "F = 50×9/5 + 32 = 122 degrees F."),
-  Q(29, SM, "Two resistors of 6 ohms and 3 ohms are connected in parallel across a 12 V battery. What is the total current drawn from the battery?", ["2 A", "4 A", "6 A", "9 A"], 2, "Branch currents 12/6 + 12/3 = 2 + 4 = 6 A."),
-  Q(30, SM, "A pair of scissors is an example of which class of lever?", ["Class 1 lever", "Class 2 lever", "Class 3 lever", "Compound pulley system"], 0, "Scissors have the fulcrum (pivot) between effort and load: Class 1 lever."),
+  Q(1, SM, "What is the remainder when 7^45 is divided by 6?", ["0", "1", "4", "5"], 1, "7 ≡ 1 (mod 6), so 7^45 ≡ 1 (mod 6); remainder is 1."),
+  Q(2, SM, "The HCF and LCM of two numbers are 12 and 240 respectively. If one of the numbers is 48, what is the sum of the two numbers?", ["96", "108", "120", "132"], 1, "Other number = 12×240/48 = 60; sum = 48 + 60 = 108."),
+  Q(3, SM, "Two numbers are in the ratio 5 : 7. If 9 is subtracted from each, the new ratio becomes 7 : 11. What is the larger original number?", ["28", "35", "42", "49"], 2, "With numbers 5k and 7k: (5k−9)/(7k−9) = 7/11 gives k = 6, so the larger number is 42."),
+  Q(4, SM, "The average of 9 observations is 42. If the average of the first 5 observations is 38 and that of the last 5 observations is 47, what is the 5th observation?", ["43", "45", "47", "49"], 2, "5th = first-5 total + last-5 total − grand total = 190 + 235 − 378 = 47."),
+  Q(5, SM, "A station's monthly ticket revenue increases by 25% and then decreases by 20%. What is the net percentage change in revenue?", ["5% increase", "2% decrease", "0% (no change)", "5% decrease"], 2, "1.25 × 0.80 = 1.00, so revenue returns exactly to its starting value: no change."),
+  Q(6, SM, "A trader marks an article 40% above its cost price of Rs. 500 and allows a discount of 15%. What is the profit percentage?", ["17%", "19%", "21%", "25%"], 1, "Marked price 700, selling price 595; profit = 95/500 × 100 = 19%."),
+  Q(7, SM, "A passenger train 180 m long crosses a platform 220 m long in 20 seconds. What is the speed of the train in km/h?", ["54 km/h", "64 km/h", "72 km/h", "80 km/h"], 2, "Speed = (180 + 220)/20 = 20 m/s = 72 km/h."),
+  Q(8, SM, "A boat travels 36 km downstream in 3 hours and returns upstream in 6 hours. What is the speed of the boat in still water?", ["7.5 km/h", "9 km/h", "10.5 km/h", "12 km/h"], 1, "Speeds are 12 and 6 km/h; still-water speed = (12 + 6)/2 = 9 km/h."),
+  Q(9, SM, "Pipe A can fill an overhead cistern in 12 hours and Pipe B can empty it in 18 hours. If both are opened together, in how many hours will the cistern be completely filled?", ["24 hours", "30 hours", "36 hours", "42 hours"], 2, "Net rate = 1/12 − 1/18 = 1/36 per hour, so the cistern fills in 36 hours."),
+  Q(10, SM, "If x + 1/x = 5, what is the value of x³ + 1/x³?", ["105", "110", "115", "125"], 1, "x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x) = 125 − 15 = 110."),
+  Q(11, SM, "For what value of k does the system of linear equations 2x + 3y = 7 and (k + 1)x + (2k − 1)y = 4k + 1 have infinitely many solutions?", ["3", "4", "5", "6"], 2, "Proportionality 2/(k+1) = 3/(2k−1) gives k = 5, and 7/(4k+1) = 1/3 also holds."),
+  Q(12, SM, "In an Arithmetic Progression, the 4th term is 15 and the 10th term is 33. What is the sum of the first 15 terms?", ["405", "450", "465", "480"], 0, "Common difference = (33−15)/6 = 3 and a₁ = 6; sum = 15/2 × (6 + 48) = 405."),
+  Q(13, SM, "In triangle ABC, DE is parallel to BC with D on AB and E on AC. If AD / DB = 3 / 5 and AE = 6 cm, what is the length of EC?", ["8 cm", "9 cm", "10 cm", "12 cm"], 2, "AE/EC = AD/DB = 3/5, so EC = 6 × 5/3 = 10 cm."),
+  Q(14, SM, "If sin θ = 3/5 and θ is acute, what is the value of (tan θ + sec θ)?", ["1.5", "1.75", "2.0", "2.25"], 2, "cos θ = 4/5 (3-4-5 triangle), so tan θ = 3/4 and sec θ = 5/4; sum = 2.0."),
+  Q(15, SM, "A rectangular yard measures 48 m by 36 m. A uniform gravel path of width 3 m runs along the inside perimeter. What is the area of the gravel path?", ["420 sq m", "450 sq m", "468 sq m", "486 sq m"], 2, "Path area = 48×36 − 42×30 = 1728 − 1260 = 468 sq m."),
+  Q(16, SM, "A solid metallic cylinder of radius 6 cm and height 16 cm is melted and recast into identical spheres of radius 3 cm. How many spheres are formed?", ["8", "12", "16", "24"], 2, "Cylinder volume 576π divided by sphere volume 36π gives 16 spheres."),
+  Q(17, SM, "Two unbiased dice are rolled simultaneously. What is the probability that the sum of the outcomes is 9?", ["1/12", "1/9", "5/36", "1/6"], 1, "Sum 9 occurs in 4 of 36 outcomes: (3,6), (4,5), (5,4), (6,3); probability = 4/36 = 1/9."),
+  Q(18, SM, "Using the empirical relationship Mode = 3(Median) − 2(Mean), if Mode = 18 and Mean = 12, what is the Median?", ["13", "14", "15", "16"], 1, "18 = 3×Median − 24 gives Median = 42/3 = 14."),
+  Q(19, SM, "Simplify: (81)^0.25 × (27)^(1/3) ÷ 3^−1", ["9", "18", "27", "36"], 2, "81^0.25 = 3 and 27^(1/3) = 3; dividing by 3^−1 multiplies by 3, giving 27."),
+  Q(20, SM, "A sum of Rs. 8,000 earns Rs. 1,680 as compound interest in 2 years at an annual rate of r%, compounded annually. What is r?", ["8%", "10%", "12%", "15%"], 1, "(1 + r)² = 1 + 1680/8000 = 1.21, so r = 10%."),
+  Q(21, SM, "Which of the following pairs contains a derived SI unit and its correct expression in base units?", ["Pascal — kg m s⁻²", "Newton — kg m² s⁻²", "Joule — kg m² s⁻²", "Watt — kg m s⁻³"], 2, "Only the Joule equals kg·m²·s⁻²; Pascal needs kg·m⁻¹·s⁻², Newton kg·m·s⁻² and Watt kg·m²·s⁻³."),
+  Q(22, SM, "An astronaut has a mass of 72 kg on Earth. If acceleration due to gravity on the Moon is one-sixth of Earth's, what is the astronaut's mass and approximate weight on the Moon (g_Earth = 9.8 m/s²)?", ["12 kg and 117.6 N", "72 kg and 117.6 N", "72 kg and 705.6 N", "12 kg and 705.6 N"], 1, "Mass is unchanged at 72 kg; weight = 72 × 9.8/6 = 117.6 N."),
+  Q(23, SM, "An electric motor lifts a 500 kg signal cabin vertically by 12 m in 10 seconds (g = 10 m/s²). What is the useful power output?", ["4.8 kW", "5.0 kW", "6.0 kW", "7.2 kW"], 2, "Power = mgh/t = 500×10×12/10 = 6,000 W = 6.0 kW."),
+  Q(24, SM, "If the momentum of a moving body is doubled while its mass remains constant, its kinetic energy becomes:", ["Twice", "Three times", "Four times", "Half"], 2, "KE = p²/2m, so doubling p multiplies KE by 2² = 4."),
+  Q(25, SM, "Why does rolling friction generally have a smaller coefficient than sliding friction between comparable surfaces?", ["It eliminates normal reaction", "It avoids micro-weld shearing and surface plowing", "It increases contact area", "It acts opposite to gravity"], 1, "Rolling avoids the micro-weld shearing and surface plowing of sliding, so less energy is lost to friction."),
+  Q(26, SM, "A cyclist completes one full lap around a circular track of radius 70 m in 44 seconds. What is the magnitude of average velocity?", ["10 m/s", "5 m/s", "0 m/s", "2.2 m/s"], 2, "After one full lap the displacement is zero, so average velocity = 0 m/s."),
+  Q(27, SM, "Train A moves east at 72 km/h and Train B moves west at 54 km/h on parallel tracks. What is the speed of Train A relative to Train B?", ["5 m/s", "18 km/h", "35 m/s", "126 km/h"], 3, "Opposite directions: relative speed = 72 + 54 = 126 km/h."),
+  Q(28, SM, "At what numerical reading do the Celsius and Fahrenheit temperature scales coincide?", ["-32", "-40", "0", "-273"], 1, "Setting C = F in F = 9C/5 + 32 gives C = −40."),
+  Q(29, SM, "Two resistors of 6 ohms and 12 ohms are connected in parallel across a 12 V supply. What is the total current drawn from the source?", ["2 A", "3 A", "4 A", "6 A"], 1, "Branch currents are 12/6 + 12/12 = 2 + 1 = 3 A."),
+  Q(30, SM, "A wheelbarrow with the load between the wheel axle and the handles represents which class of lever?", ["Class I lever", "Class II lever", "Class III lever", "Compound pulley"], 1, "The load sits between the fulcrum (wheel axle) and the effort (handles): a Class II lever."),
 
-  Q(31, DA, "What is the total number of passengers (in thousands) who travelled through Junction R across all four quarters?", ["220", "230", "240", "250"], 2, "R total = 60 + 55 + 50 + 75 = 240 (thousands)."),
-  Q(32, DA, "What is the average number of passengers (in thousands) per junction during Q2?", ["42", "44", "46", "48"], 1, "Q2 total = 50 + 40 + 55 + 35 + 40 = 220; average = 220/5 = 44."),
-  Q(33, DA, "By what percentage did passenger traffic at Junction P increase from Q1 to Q4?", ["52.5%", "57.5%", "62.5%", "65.0%"], 2, "(65 − 40)/40 × 100 = 62.5%."),
-  Q(34, DA, "What is the ratio of total passengers at Junction S across all quarters to total passengers at Junction Q across all quarters?", ["1 : 1", "9 : 10", "10 : 9", "4 : 5"], 0, "S total = 180 and Q total = 180, so the ratio is 1 : 1."),
-  Q(35, DA, "In which quarter was the combined passenger traffic across all five junctions the highest?", ["Q1", "Q2", "Q3", "Q4"], 3, "Quarter totals are Q1 230, Q2 220, Q3 220, Q4 300 (thousands) — highest is Q4."),
-  Q(36, DA, "What is the amount allocated to Signalling & Telecom?", ["Rs. 180 crore", "Rs. 200 crore", "Rs. 240 crore", "Rs. 300 crore"], 2, "20% of Rs. 1,200 crore = Rs. 240 crore."),
-  Q(37, DA, "What is the central angle corresponding to the Rolling Stock sector in the pie chart?", ["36 degrees", "45 degrees", "54 degrees", "72 degrees"], 2, "15% of 360° = 54 degrees."),
-  Q(38, DA, "What is the difference between the budget allocated to Track Renewal and Station Amenities?", ["Rs. 180 crore", "Rs. 220 crore", "Rs. 240 crore", "Rs. 300 crore"], 2, "Track Renewal Rs. 360 crore minus Amenities Rs. 120 crore = Rs. 240 crore."),
-  Q(39, DA, "The allocation for Electrification is what percentage more than the allocation for Rolling Stock?", ["50%", "60%", "66.67%", "75%"], 2, "(300 − 180)/180 × 100 = 66.67%."),
-  Q(40, DA, "If 20% of the Track Renewal budget is shifted to Station Amenities (keeping the total budget fixed at Rs. 1,200 crore), what will be the new allocation for Station Amenities?", ["Rs. 160 crore", "Rs. 180 crore", "Rs. 192 crore", "Rs. 210 crore"], 2, "Shifted amount = 20% of 360 = 72; new Amenities = 120 + 72 = Rs. 192 crore."),
-  Q(41, DA, "What is the average monthly freight volume (in MT) over the five-month period?", ["46 MT", "48 MT", "50 MT", "52 MT"], 1, "Total = 42 + 36 + 54 + 48 + 60 = 240 MT; average = 240/5 = 48 MT."),
-  Q(42, DA, "What is the ratio of freight moved in February to that moved in May?", ["2 : 3", "3 : 4", "3 : 5", "4 : 5"], 2, "36 : 60 simplifies to 3 : 5."),
-  Q(43, DA, "What is the percentage increase in freight volume from January to March?", ["25.00%", "28.57%", "30.00%", "33.33%"], 1, "(54 − 42)/42 × 100 ≈ 28.57%."),
-  Q(44, DA, "What is the combined freight volume moved during the first three months (January, February, and March)?", ["128 MT", "130 MT", "132 MT", "136 MT"], 2, "42 + 36 + 54 = 132 MT."),
-  Q(45, DA, "If June records a 10% decrease in freight volume compared to May, what will be June's freight volume?", ["50 MT", "52 MT", "54 MT", "56 MT"], 2, "June = 60 × 0.90 = 54 MT."),
-  Q(46, DA, "How many commuters use none of the three modes of transit?", ["15", "20", "25", "30"], 2, "Union = 90 + 80 + 70 − 30 − 25 − 20 + 10 = 175; none = 200 − 175 = 25."),
-  Q(47, DA, "How many commuters use only Metro?", ["40", "45", "50", "55"], 2, "Only Metro = 90 − 30 − 20 + 10 = 50."),
-  Q(48, DA, "How many commuters use exactly two modes of transit?", ["35", "40", "45", "50"], 2, "Exactly two = (30−10) + (25−10) + (20−10) = 45."),
-  Q(49, DA, "How many commuters use only one mode of transit in total?", ["110", "115", "120", "125"], 2, "Only-one counts are Metro 50, Bus 35, Auto 35; total = 120."),
-  Q(50, DA, "What percentage of the total 200 commuters use at least two modes of transit?", ["22.5%", "25.0%", "27.5%", "30.0%"], 2, "At least two = 45 + 10 = 55; 55/200 × 100 = 27.5%."),
-  Q(51, DA, "Data Sufficiency: What is the present age of Ravi?\n(I) Ravi is 6 years older than his sister Meera.\n(II) The ratio of the present ages of Ravi and Meera is 5 : 3.", DS_BOTH, 2, "Together 5k − 3k = 6 gives k = 3, so Ravi is 15; neither alone fixes the ages."),
-  Q(52, DA, "Data Sufficiency: Five boxes — P, Q, R, S, and T — each have a different weight. Which box is the heaviest?\n(I) P is heavier than Q and R, but lighter than S.\n(II) T is lighter than P.", DS_BOTH, 2, "Together S > P > Q, R and S > T, so S is heaviest; neither alone rules out T or S."),
-  Q(53, DA, "Data Sufficiency: How is K related to M?\n(I) M is the only son of K's father.\n(II) K is the sister of M's wife.", DS_EITHER, 2, "I alone makes K M's sister; II alone makes K M's sister-in-law — either alone determines the relation."),
-  Q(54, DA, "Data Sufficiency: What is the area of rectangle ABCD?\n(I) The perimeter of rectangle ABCD is 48 cm.\n(II) The length of rectangle ABCD is twice its breadth.", DS_BOTH, 2, "Together length + breadth = 24 with length = 2×breadth gives 16 × 8 = 128 cm²; neither alone fixes both sides."),
-  Q(55, DA, "Data Sufficiency: Is the integer x an even number?\n(I) 3x + 2 is an even integer.\n(II) x² is an odd integer.", DS_EITHER, 2, "I alone forces x even; II alone forces x odd — either alone answers the question."),
-  Q(56, DA, "Who lives on the topmost floor (floor 6)?", ["A", "B", "D", "E"], 2, "Floors are F–B–A–C–E–D bottom-to-top, so D lives on floor 6."),
-  Q(57, DA, "On which floor does F live?", ["Floor 1", "Floor 2", "Floor 3", "Floor 5"], 0, "C is on floor 4 with two officers between C and F, so F is on floor 1."),
-  Q(58, DA, "How many officers live between D and E?", ["None", "One", "Two", "Three"], 0, "D (floor 6) and E (floor 5) are adjacent, so none live between them."),
-  Q(59, DA, "Who lives immediately below C?", ["A", "B", "E", "F"], 0, "C is on floor 4 and A on floor 3, immediately below C."),
-  Q(60, DA, "Which of the following pairs lives on odd-numbered floors?", ["D and C", "A and F", "B and D", "C and E"], 1, "Odd floors hold F (1), A (3) and E (5); A and F are the listed odd-floor pair."),
+  Q(31, DA, "Which division recorded the highest on-time percentage?", ["North", "South", "East", "West"], 1, "On-time percentages are North 88%, South 92.5%, East 85% and West 92% — South is highest."),
+  Q(32, DA, "What is the ratio of total freight tonnage in East and West combined to total scheduled trains in North and South combined?", ["37 : 45", "74 : 45", "37 : 50", "19 : 25"], 0, "Freight = 240 + 130 = 370 and scheduled = 250 + 200 = 450; 370 : 450 simplifies to 37 : 45."),
+  Q(33, DA, "Across all four divisions, what is the overall on-time percentage (rounded to one decimal place)?", ["86.8%", "87.5%", "88.7%", "89.2%"], 2, "Total on-time = 798 and total scheduled = 900; 798/900 × 100 ≈ 88.7%."),
+  Q(34, DA, "If East reduces its delay incidents by 25%, what will be the new ratio of delay incidents in East to South?", ["3 : 2", "27 : 16", "9 : 8", "15 : 8"], 1, "East delays fall from 18 to 13.5; 13.5 : 8 = 27 : 16."),
+  Q(35, DA, "What is the central angle corresponding to Track Renewal?", ["90 degrees", "108 degrees", "112 degrees", "120 degrees"], 1, "Track Renewal is 30% of the circle: 0.30 × 360 = 108 degrees."),
+  Q(36, DA, "How much more money (in Rs. crore) is allocated to Signaling than to Safety Audits?", ["12", "15", "18", "24"], 2, "Signaling gets 25% of 120 = 30 and Safety Audits 10% = 12; the difference is 18 crore."),
+  Q(37, DA, "If Yard Automation is cut by Rs. 6 crore and reallocated to Passenger Amenities (total budget unchanged), what is the new share of Passenger Amenities?", ["22%", "24%", "25%", "26%"], 2, "Amenities rise from 24 to 30 crore out of 120, i.e. 25%."),
+  Q(38, DA, "What is the combined allocation for Signaling and Yard Automation as a percentage of Track Renewal?", ["120%", "125%", "133.33%", "140%"], 2, "Signaling + Yard = 30 + 18 = 48 crore against Track Renewal 36 crore: 48/36 × 100 = 133.33%."),
+  Q(39, DA, "What is the total digital-kiosk sales across all four terminals?", ["Rs. 642 thousand", "Rs. 662 thousand", "Rs. 680 thousand", "Rs. 712 thousand"], 1, "Kiosk sales = 40% of (480+600) + 25% of (360+560) = 432 + 230 = 662 thousand."),
+  Q(40, DA, "Counter sales (non-kiosk) at Terminal B exceed counter sales at Terminal C by what percentage?", ["25%", "33.33%", "40%", "50%"], 1, "B counter = 360 and C counter = 270; excess = 90/270 × 100 = 33.33%."),
+  Q(41, DA, "What is the average total daily sale across the four terminals?", ["Rs. 480 thousand", "Rs. 500 thousand", "Rs. 520 thousand", "Rs. 540 thousand"], 1, "Total = 480 + 600 + 360 + 560 = 2,000; average = 2,000/4 = 500 thousand."),
+  Q(42, DA, "Terminal D's total sales represent what fraction of the combined sales of Terminals A and C?", ["1/2", "2/3", "3/4", "4/5"], 1, "D = 560 and A + C = 840; 560/840 = 2/3."),
+  Q(43, DA, "What was the year-on-year (YoY) percentage growth of Express occupancy in 2024 over 2023?", ["11.11%", "12.50%", "13.64%", "15.00%"], 2, "(150 − 132)/132 × 100 ≈ 13.64%."),
+  Q(44, DA, "What is the average Suburban occupancy across the five-year period?", ["201.8 thousand", "207.4 thousand", "209.8 thousand", "212.0 thousand"], 2, "Sum = 170 + 198 + 210 + 231 + 240 = 1,049; average = 1,049/5 = 209.8 thousand."),
+  Q(45, DA, "In which year was the absolute difference between Suburban and Express occupancy the smallest?", ["2022", "2024", "2025", "2026"], 0, "Differences are 50, 66, 60, 66 and 60 thousand — smallest in 2022."),
+  Q(46, DA, "By what percentage did Express occupancy grow from 2022 to 2026?", ["40%", "45%", "50%", "60%"], 2, "(180 − 120)/120 × 100 = 50%."),
+  Q(47, DA, "How many staff members are certified in none of the three modules?", ["20", "25", "30", "35"], 1, "Union = 90 + 80 + 70 − 30 − 25 − 20 + 10 = 175; none = 200 − 175 = 25."),
+  Q(48, DA, "How many staff members are certified in only Signals (S)?", ["40", "50", "60", "70"], 1, "Only Signals = 90 − (30−10) − (20−10) − 10 = 50."),
+  Q(49, DA, "How many staff members are certified in exactly two modules?", ["35", "40", "45", "55"], 2, "Exactly two = (30−10) + (25−10) + (20−10) = 45."),
+  Q(50, DA, "What percentage of the total 200 staff are certified in only one module in total?", ["50%", "52.5%", "55%", "60%"], 3, "Only-one counts are 50 + 35 + 35 = 120; 120/200 × 100 = 60%."),
+  Q(51, DA, "Data Sufficiency: Who is the tallest among P, Q, R, S, and T?\n(I) Q is taller than R and S, but shorter than T.\n(II) P is taller than T.", DS_EITHER, 2, "I alone leaves P unranked and II alone leaves Q unranked; together P > T > Q > R, S, so both together are necessary."),
+  Q(52, DA, "Data Sufficiency: How many students are in a row facing north?\n(I) Anil is 14th from the left.\n(II) Bina is 19th from the right, and there are 5 students between Anil and Bina.", DS_INADEQUATE, 3, "Together the row could total 38 (Bina right of Anil) or 26 (Bina left of Anil), so the data are inadequate even together."),
+  Q(53, DA, "Data Sufficiency: What is X's age?\n(I) X is 4 years older than Y.\n(II) The sum of ages of X, Y, and Z is 66 years.", DS_INADEQUATE, 3, "Neither statement alone nor both together fix X's age, since Z's age remains unknown."),
+  Q(54, DA, "Data Sufficiency: Who sits opposite M around a circular table of 6 people facing the center?\n(I) N sits third to the left of M.\n(II) O sits second to the right of N.", DS_EITHER, 0, "In a six-seat circle the third seat to the left is directly opposite, so statement I alone identifies N as opposite M."),
+  Q(55, DA, "Data Sufficiency: Which of A, B, C, and D is the lightest?\n(I) C is heavier than A and D.\n(II) B is lighter than C and heavier than A.", DS_INADEQUATE, 3, "Together A < B < C and D < C, but D versus A is still unknown, so the data are inadequate even together."),
+  Q(56, DA, "Who lives on the topmost floor (Floor 6)?", ["C", "E", "A", "F"], 0, "Floors are D–B–A–F–E–C bottom-to-top, so C lives on floor 6."),
+  Q(57, DA, "On which floor does A live?", ["Floor 3", "Floor 4", "Floor 5", "Floor 6"], 0, "B is on floor 2 with A immediately above, so A lives on floor 3."),
+  Q(58, DA, "How many officers live between D and C?", ["One", "Two", "Three", "Four"], 3, "D is on floor 1 and C on floor 6, with floors 2–5 between them: four officers."),
+  Q(59, DA, "Who lives immediately below E?", ["A", "B", "C", "F"], 3, "E lives on floor 5 and F on floor 4, immediately below E."),
+  Q(60, DA, "Which of the following pairs lives on adjacent floors?", ["D and F", "C and B", "F and E", "F and B"], 2, "F (floor 4) and E (floor 5) live on adjacent floors."),
 
-  Q(61, 'logical', "A truth-teller always tells the truth, and a liar always lies. Arun says: \"Both I and Bharat are liars.\" What are Arun and Bharat?", ["Arun is a truth-teller, Bharat is a liar.", "Arun is a liar, Bharat is a truth-teller.", "Both are truth-tellers.", "Both are liars."], 1, "If Arun were truthful both would be liars, a contradiction; so Arun lies and Bharat tells the truth."),
-  Q(62, 'logical', "On an island of truth-tellers and liars, Priya says: \"At least one of us (Priya or Rohan) is a liar.\" What can be concluded?", ["Both are truth-tellers.", "Both are liars.", "Priya is a truth-teller and Rohan is a liar.", "Priya is a liar and Rohan is a truth-teller."], 2, "Priya truthful forces Rohan liar; Priya lying would make her statement false, a contradiction."),
-  Q(63, 'logical', "Statements: All trains are coaches. Some coaches are engines.\nConclusions: I. Some trains are engines. II. Some engines are coaches.", ["Only conclusion I follows.", "Only conclusion II follows.", "Both I and II follow.", "Neither I nor II follows."], 1, "II converts the second statement; the coach-engines need not be trains, so I does not follow."),
-  Q(64, 'logical', "Statements: No river is a sea. All seas are oceans.\nConclusions: I. No river is an ocean. II. Some oceans are seas.", ["Only conclusion I follows.", "Only conclusion II follows.", "Both I and II follow.", "Neither I nor II follows."], 1, "II converts 'all seas are oceans'; rivers could be non-sea oceans, so I does not follow."),
-  Q(65, 'logical', "What is the smaller angle between the hour hand and the minute hand of a clock at 3:30?", ["60 degrees", "70 degrees", "75 degrees", "90 degrees"], 2, "Hour hand = 105°, minute hand = 180°; the smaller angle is 75 degrees."),
-  Q(66, 'logical', "How many times do the hands of a clock coincide in 24 hours?", ["20", "22", "24", "26"], 1, "Hands coincide 11 times in 12 hours, so 22 times in 24 hours."),
-  Q(67, 'logical', "If 15 August 2026 falls on a Saturday, what day of the week will 15 August 2027 be?", ["Saturday", "Sunday", "Monday", "Tuesday"], 1, "2027 is not a leap year (1 odd day); Saturday + 1 = Sunday."),
-  Q(68, 'logical', "Statement: \"Use public metro rail during peak hours to avoid traffic congestion.\" — Notice issued by the City Transport Authority.\nAssumptions: I. Peak-hour traffic congestion is a significant problem in the city. II. Metro rail has the capacity to accommodate additional commuters during peak hours.", ["Only assumption I is implicit.", "Only assumption II is implicit.", "Both I and II are implicit.", "Neither I nor II is implicit."], 2, "Both the congestion problem and metro capacity are assumed by the notice."),
-  Q(69, 'logical', "Statement: \"The railway board has decided to install solar panels at all major stations to cut electricity bills.\"\nAssumptions: I. Solar panels can reduce the stations' dependence on conventional grid electricity. II. Major stations have enough space to install solar panels.", ["Only assumption I is implicit.", "Only assumption II is implicit.", "Neither I nor II is implicit.", "Both I and II are implicit."], 3, "Both reduced grid dependence and adequate space at major stations are assumed."),
-  Q(70, 'logical', "Pointing to a photograph, Amit said, \"She is the only daughter of my grandfather's only son.\" How is the woman in the photograph related to Amit?", ["Mother", "Sister", "Aunt", "Cousin"], 1, "Grandfather's only son is Amit's father, whose only daughter is Amit's sister."),
-  Q(71, 'logical', "In a code language: A + B means A is the brother of B; A − B means A is the sister of B; A × B means A is the father of B. Which expression shows that P is the uncle of Q?", ["P + R × Q", "P × R + Q", "P − R × Q", "P + R − Q"], 0, "P + R × Q: P is R's brother and R is Q's father, so P is Q's uncle."),
-  Q(72, 'logical', "In a family of six (P, Q, R, S, T, U): P is the father of Q. R is the brother of Q. S is the mother of P. T is the wife of P. U is the daughter of T. How is S related to U?", ["Mother", "Aunt", "Grandmother", "Sister"], 2, "S is P's mother and P is U's father, so S is U's grandmother."),
-  Q(73, 'logical', "Using the same family in Q.72, how is Q related to T?", ["Son", "Daughter", "Brother", "Cannot be determined"], 3, "Q is P and T's child, but Q's gender is not given, so son versus daughter cannot be determined."),
-  Q(74, 'logical', "Five friends — A, B, C, D, and E — have different heights. B is taller than only one friend. A is taller than C but shorter than D. E is the tallest. Who is the shortest?", ["A", "B", "C", "D"], 2, "Order tallest-to-shortest is E–D–A–B–C, so C is the shortest."),
-  Q(75, 'logical', "Four boxes — Red, Blue, Green, and Yellow — are placed in a row from left to right. Red is not at either end. Blue is immediately to the right of Green. Yellow is at the extreme right end. Which box is at the extreme left end?", ["Green", "Blue", "Red", "Cannot be determined"], 0, "The only valid row is Green–Blue–Red–Yellow, so Green is at the extreme left end."),
-  Q(76, 'logical', "What is the main idea of the passage?", ["India's railways were built solely to promote domestic tourism.", "India's railways have evolved from a colonial project into a vital instrument of national integration facing modern operational challenges.", "Electrification has completely eliminated safety risks in Indian Railways.", "High-speed rail will soon replace affordable commuter trains across India."], 1, "The passage traces railways from a colonial project to a vital integration instrument facing modern challenges.", { passageId: 'railways' }),
-  Q(77, 'logical', "According to the passage, what was the original purpose behind laying railway tracks in India?", ["To connect interior regions with coastal ports for colonial interests", "To promote cultural exchange among distant linguistic zones", "To reduce carbon emissions from road transport", "To provide affordable daily commuting for urban workers"], 0, "Tracks initially connected interior tracts to coastal ports for colonial extractive interests.", { passageId: 'railways' }),
-  Q(78, 'logical', "Which of the following best describes the challenge highlighted by the author in the context of modern railway planning?", ["Building new tracks exclusively in hilly areas", "Upgrading old signalling corridors without disrupting daily services", "Convincing commuters to stop using affordable trains", "Abandoning freight transport in favour of passenger trains"], 1, "The challenge is upgrading ageing signalling corridors without halting daily operations.", { passageId: 'railways' }),
-  Q(79, 'logical', "What is the tone of the passage?", ["Sarcastic and dismissive", "Alarmist and panicked", "Analytical and balanced", "Indifferent and casual"], 2, "The passage analytically balances historical role and modern challenges.", { passageId: 'railways' }),
-  Q(80, 'logical', "As used in the passage, the word \"formidable\" most nearly means:", ["Trivial", "Familiar", "Outdated", "Daunting"], 3, "'Formidable challenge' means a daunting challenge.", { passageId: 'railways' }),
+  Q(61, 'logical', "Statements: All signals are lights. Some lights are bells.\nConclusions: I. Some signals are bells. II. Some bells are lights.", ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], 1, "II converts \"some lights are bells\"; the signal-bells need not overlap, so I does not follow."),
+  Q(62, 'logical', "Statements: No ticket is a pass. All passes are vouchers.\nConclusions: I. No ticket is a voucher. II. Some vouchers are passes.", ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], 1, "II converts \"all passes are vouchers\"; a ticket could be a non-pass voucher, so I does not follow."),
+  Q(63, 'logical', "Pointing to a photograph, Ravi said, \"She is the daughter of the only son of my paternal grandfather.\" How is the girl related to Ravi?", ["Cousin", "Sister", "Niece", "Aunt"], 1, "The only son of Ravi's paternal grandfather is Ravi's father; his daughter is Ravi's sister."),
+  Q(64, 'logical', "In a family tree, M is the father of N; O is the mother of P; Q is the brother of M; and N is the sister of P. How is O related to M?", ["Sister", "Wife", "Sister-in-law", "Mother"], 1, "N and P are siblings, so O (P's mother) is the wife of M (N's father)."),
+  Q(65, 'logical', "Four trains — Alpha, Beta, Gamma, and Delta — depart from Platforms 1 to 4 (one each). Alpha does not use Platform 1. Beta is on an even platform. Gamma is immediately before Delta in platform number, and Delta is not on Platform 4. Which train is on Platform 1?", ["Alpha", "Beta", "Gamma", "Delta"], 2, "Gamma–Delta must be on platforms 1–2 (the 2–3 pair strands Beta on platform 1), so Gamma is on platform 1."),
+  Q(66, 'logical', "Three clerks — X, Y, and Z — handle morning, afternoon, and night shifts. X does not work nights. Y works later than Z. Who handles the afternoon shift?", ["X", "Y", "Z", "Cannot be determined"], 3, "Both X-on-afternoon (Z morning, Y night) and Z-on-afternoon (X morning, Y night) satisfy every clue, so the afternoon clerk cannot be determined."),
+  Q(67, 'logical', "Statement: \"Install automated platform-edge barriers at all high-density junctions.\"\nAssumptions: I. Barriers reduce accidental track falls. II. High-density junctions have sufficient funding.", ["Only I is implicit", "Only II is implicit", "Both I and II are implicit", "Neither I nor II is implicit"], 2, "The directive presupposes both that barriers cut falls and that the junctions have sufficient funding to install them."),
+  Q(68, 'logical', "Statement: \"Publish live train-delay reasons on mobile apps.\"\nAssumptions: I. Passengers prefer transparency over silence. II. Mobile apps are the only way passengers travel.", ["Only I is implicit", "Only II is implicit", "Both I and II are implicit", "Neither I nor II is implicit"], 0, "Publishing assumes passengers value transparency; assumption II (\"only way\") is an unjustified extreme and is not implicit."),
+  Q(69, 'logical', "What is the angle between the hour hand and minute hand of a clock at 3:30?", ["60 degrees", "75 degrees", "90 degrees", "105 degrees"], 1, "Hour hand = 105° and minute hand = 180° at 3:30, a difference of 75 degrees."),
+  Q(70, 'logical', "If 15 August 2026 is a Saturday, what day of the week was 15 August 2025?", ["Thursday", "Friday", "Saturday", "Sunday"], 1, "The year to August 2026 has no leap day (1 odd day), so 15 August 2025 was one day earlier: Friday."),
 
-  Q(81, 'mental', "Book : Author :: Painting : ?", ["Canvas", "Brush", "Painter", "Gallery"], 2, "A book is created by an author; a painting is created by a painter."),
-  Q(82, 'mental', "Thermometer : Temperature :: Barometer : ?", ["Humidity", "Pressure", "Speed", "Altitude"], 1, "A thermometer measures temperature; a barometer measures pressure."),
-  Q(83, 'mental', "12 : 144 :: 15 : ?", ["180", "210", "225", "256"], 2, "The rule is squaring: 12² = 144, so 15² = 225."),
-  Q(84, 'mental', "ACE : BDF :: GIK : ?", ["HJL", "HIK", "IKM", "FHK"], 0, "Each letter advances by 1: G→H, I→J, K→L, giving HJL."),
-  Q(85, 'mental', "Doctor : Hospital :: Station Master : ?", ["Airport", "Railway Station", "Depot", "Harbour"], 1, "A doctor works in a hospital; a station master works at a railway station."),
-  Q(86, 'mental', "Find the missing number: 4, 9, 16, 25, 36, ?", ["45", "48", "49", "52"], 2, "The terms are squares 2² to 7²; next is 49."),
-  Q(87, 'mental', "Find the missing number: 5, 11, 23, 47, 95, ?", ["189", "191", "193", "195"], 1, "Each term is doubled and increased by 1: 95 × 2 + 1 = 191."),
-  Q(88, 'mental', "Find the missing letter cluster: AZ, BY, CX, DW, ?", ["EV", "EU", "FV", "FW"], 0, "First letters advance A→E and second letters retreat Z→V, giving EV."),
-  Q(89, 'mental', "Find the missing number: 100, 96, 88, 76, 60, ?", ["40", "42", "44", "48"], 0, "Differences are −4, −8, −12, −16; next −20 gives 40."),
-  Q(90, 'mental', "Find the missing term: B2D, E5G, H8J, K11M, ?", ["M13O", "N14P", "N13P", "O14Q"], 1, "Letters advance +3 and numbers +3: K→N, 11→14, M→P, giving N14P."),
-  Q(91, 'mental', "If TRAIN is coded as USBJO, how is METRO coded in the same language?", ["NFUSP", "NFUSN", "MEVSP", "LFUSQ"], 0, "Each letter advances by 1: M→N, E→F, T→U, R→S, O→P, giving NFUSP."),
-  Q(92, 'mental', "In a certain code, CAT = 24 and DOG = 26. What is the code for BAT?", ["21", "22", "23", "24"], 2, "Sum of positions: CAT = 3+1+20 = 24 and DOG = 4+15+7 = 26, so BAT = 2+1+20 = 23."),
-  Q(93, 'mental', "If SIGNAL is coded as LANGIS, how is STATION coded?", ["NOITATS", "NOITAST", "TATION", "NOITASA"], 0, "The code reverses the word: STATION reversed is NOITATS."),
-  Q(94, 'mental', "In a code language, RED is called BLUE, BLUE is called GREEN, and GREEN is called YELLOW. What is the colour of clear sky?", ["Red", "Blue", "Green", "Yellow"], 2, "Clear sky is blue, and blue is called green."),
-  Q(95, 'mental', "If 'go fast now' is coded as 'pa ka la' and 'fast and safe' is coded as 'la ma na', what is the code for 'fast'?", ["pa", "ka", "ma", "la"], 3, "Fast is common to both sentences; la is their common code."),
-  Q(96, 'mental', "In a row of 40 students facing north, Rohit is 12th from the left end. What is his rank from the right end?", ["28th", "29th", "30th", "31st"], 1, "Rank from right = 40 − 12 + 1 = 29th."),
-  Q(97, 'mental', "In a class, Priya ranks 9th from the top and 24th from the bottom. How many students are there in the class?", ["31", "32", "33", "34"], 1, "Total = 9 + 24 − 1 = 32."),
-  Q(98, 'mental', "Six friends — A, B, C, D, E, and F — sit around a circular table facing the centre. A is opposite D. B is immediately to the right of A. C is immediately to the left of D. Who sits opposite B?", ["C", "E", "F", "Cannot be determined"], 3, "E and F occupy the two remaining seats, one opposite B, so it cannot be determined."),
-  Q(99, 'mental', "In a linear row facing north, Amit is 10th from the left and Sumit is 15th from the right. When they interchange positions, Amit becomes 18th from the left. How many people are in the row?", ["31", "32", "33", "34"], 1, "After swapping Amit takes Sumit's place, 18th from left and 15th from right: total = 18 + 15 − 1 = 32."),
-  Q(100, 'mental', "Five books — P, Q, R, S, and T — are stacked one above the other. Q is immediately above P. R is below T but above Q. S is at the very bottom. Which book is in the exact middle?", ["P", "Q", "R", "T"], 1, "Bottom-to-top order is S–P–Q–R–T, so the middle book is Q."),
+  Q(71, 'logical', "Main Idea: What is the central claim of Passage 1?", ["Telegraphy forced railways to abandon solar noon", "Railway standardization reshaped both scheduling and social life", "Local times were superior to global time zones", "Industrial citizenship declined after rail expansion"], 1, "The passage argues railway time reshaped scheduling and, through punctuality norms, social life itself.", { passageId: 'railwayTime' }),
+  Q(72, 'logical', "Supporting Idea: Why did pre-railway towns pose operational difficulties?", ["Locomotives lacked reliable clocks", "Communities kept differing local solar times", "Telegraphs could not operate across borders", "Passengers rejected fixed timetables"], 1, "Patchwork local times based on solar noon hindered telegraphy and scheduling."),
+  Q(73, 'logical', "Application/Inference: Which contemporary initiative best parallels the passage's argument?", ["Painting station walls in heritage colors", "Interoperable digital transit cards altering commuting habits", "Replacing steel tracks with wooden sleepers", "Closing rural branch lines on weekends"], 1, "Interoperable transit cards standardize travel behaviour, paralleling how railway time restructured coordination."),
+  Q(74, 'logical', "Logical Structure/Tone: How does the author's tone shift in the final two sentences?", ["From celebratory to dismissive", "From purely technical to reflective and nuanced", "From satirical to legalistic", "From narrative to instructional"], 1, "The closing sentences move from the technical history to a reflective, nuanced assessment of cultural costs."),
+  Q(75, 'logical', "Vocabulary-in-context: In Passage 1, \"pragmatic\" most nearly means:", ["Ceremonial", "Practical", "Arbitrary", "Obsolete"], 1, "\"Pragmatic measure\" means a practical measure adopted to solve a scheduling problem."),
+
+  Q(76, 'logical', "Main Idea: What does Passage 2 primarily advocate?", ["Banning all urban road construction", "Protecting urban wetlands for cost-effective flood and drought resilience", "Replacing aquifers with concrete reservoirs", "Limiting monsoon rainfall measurements"], 1, "The passage advocates valuing and protecting urban wetlands as cost-effective flood and drought buffers.", { passageId: 'wetlands' }),
+  Q(77, 'logical', "Supporting Idea: How do wetlands moderate dry-season conditions?", ["By diverting river water into bypass roads", "Through evaporation and seepage affecting microclimates", "By eliminating seasonal runoff", "By increasing concrete permeability"], 1, "During dry months evaporation and seepage from wetlands moderate microclimates."),
+  Q(78, 'logical', "Application/Inference: A city council debating a ring road over a marsh should first:", ["Assess avoided flood-damage costs of keeping the marsh", "Auction the marsh plots before public review", "Demolish existing storm drains", "Ignore downstream aquifer levels"], 0, "Following the passage, the council should value the marsh's avoided flood-damage costs before deciding."),
+  Q(79, 'logical', "Logical Structure/Tone: The passage develops its argument mainly by:", ["Contrasting ecological function with short-sighted planning", "Citing laboratory experiments on soil chemistry", "Presenting a chronological biography of engineers", "Offering a humorous anecdote"], 0, "The argument contrasts the wetlands' ecological services with planners treating them as vacant land."),
+  Q(80, 'logical', "Vocabulary-in-context: In Passage 2, \"buffers\" most nearly means:", ["Obstacles", "Shock absorbers", "Catalysts", "Boundaries"], 1, "\"Buffers against drought and deluge\" means shock absorbers that soften extremes."),
+
+  Q(81, 'mental', "Track : Sleeper :: Signal : ?", ["Semaphore", "Timetable", "Ticket", "Cargo"], 0, "A track rests on sleepers; a signal is worked by a semaphore — the paired railway fitting."),
+  Q(82, 'mental', "12 : 156 :: 15 : ?", ["225", "240", "255", "270"], 1, "The rule is n × (n + 1): 12 × 13 = 156, so 15 × 16 = 240."),
+  Q(83, 'mental', "BDF : HJL :: PRT : ?", ["TVX", "UWZ", "VXZ", "SUW"], 2, "Each letter advances by 6: B→H, D→J, F→L; so P→V, R→X, T→Z."),
+  Q(84, 'mental', "Thermometer : Temperature :: Anemometer : ?", ["Rainfall", "Wind speed", "Tide height", "Soil moisture"], 1, "A thermometer measures temperature; an anemometer measures wind speed."),
+  Q(85, 'mental', "7 : 343 :: 9 : ?", ["512", "625", "729", "841"], 2, "The rule is cubing: 7³ = 343, so 9³ = 729."),
+  Q(86, 'mental', "Find the next number: 5, 11, 23, 47, 95, ?", ["189", "190", "191", "193"], 2, "Each term is doubled and increased by 1: 95 × 2 + 1 = 191."),
+  Q(87, 'mental', "Find the next number: 100, 96, 88, 76, 60, ?", ["36", "40", "42", "44"], 1, "Differences are −4, −8, −12, −16; the next difference −20 gives 40."),
+  Q(88, 'mental', "Find the next letter: B, E, I, N, T, ?", ["Z", "A", "B", "Y"], 1, "Gaps grow +3, +4, +5, +6; the next gap +7 takes T past Z to A."),
+  Q(89, 'mental', "Find the next term: A2C, D6F, G12I, J20L, ?", ["M28O", "M30O", "N30P", "M26O"], 1, "Letters advance +3 each step and numbers grow by +4, +6, +8, then +10: 20 → 30, giving M30O."),
+  Q(90, 'mental', "Find the next number: 2, 6, 18, 54, ?", ["108", "136", "162", "216"], 2, "Each term is multiplied by 3: 54 × 3 = 162."),
+  Q(91, 'mental', "If TRAIN is coded as WUDLQ, how is COACH coded?", ["FRDFK", "FRDEK", "EQDFK", "FRCFK"], 0, "Each letter advances by 3: T→W, R→U, A→D, I→L, N→Q; so COACH → FRDFK."),
+  Q(92, 'mental', "If RAIL = 40 (sum of alphabet positions), what is GATE?", ["33", "38", "40", "42"], 0, "GATE = 7 + 1 + 20 + 5 = 33, using the same position-sum code as RAIL."),
+  Q(93, 'mental', "In a code, 'green track safe' is 'ko pa ri', 'safe journey daily' is 'ri su me', and 'daily train runs' is 'me lo na'. What is the code for 'safe'?", ["ko", "ri", "su", "me"], 1, "'Safe' is common to the first two sentences; their common code is ri."),
+  Q(94, 'mental', "If PLATFORM is coded as MROFTALP (reversed), how is JUNCTION coded?", ["NOITCNUJ", "JNOITCNU", "NOITCNJU", "UJNOTICN"], 0, "The code reverses the word: JUNCTION reversed is NOITCNUJ."),
+  Q(95, 'mental', "Five friends P, Q, R, S, and T sit in a row facing north. P is at the left end. R is immediately to the right of P. T is at the right end. S is between R and Q. Who sits in the exact middle?", ["Q", "R", "S", "T"], 2, "Positions are P–R–S–Q–T left to right, so the middle (3rd) seat is S."),
+  Q(96, 'mental', "Four boxes 1, 2, 3, and 4 are stacked vertically. Box 4 is at the bottom. Box 2 is immediately above Box 4. Box 1 is at the very top. Which box is second from the top?", ["Box 1", "Box 2", "Box 3", "Box 4"], 2, "Bottom-to-top order is 4–2–3–1, so second from the top is Box 3."),
+  Q(97, 'mental', "Six people sit around a circle facing center. A is opposite D. B is immediately right of A. C is immediately left of D. Who sits opposite B?", ["C", "E", "Cannot be determined", "D"], 2, "E and F occupy the two remaining seats, one of them opposite B — either arrangement satisfies every clue, so it cannot be determined."),
+  Q(98, 'mental', "Five inspections occur Monday to Friday. M is on Wednesday. L is immediately before M. K is on Friday. N is not on Monday. On which day is O's inspection?", ["Monday", "Tuesday", "Thursday", "Friday"], 0, "L is Tuesday and M Wednesday; with N barred from Monday, N takes Thursday and O takes Monday."),
+  Q(99, 'mental', "In a row of 48 candidates facing north, Meera is 17th from the left. What is her rank from the right?", ["30th", "31st", "32nd", "33rd"], 2, "Rank from right = 48 − 17 + 1 = 32nd."),
+  Q(100, 'mental', "In a queue, A is 12th from the front and B is 18th from the back. When they swap positions, A becomes 21st from the front. How many people are in the queue?", ["36", "37", "38", "39"], 2, "After swapping A occupies B's place: 21st from front and 18th from back, so total = 21 + 18 − 1 = 38."),
 ]
 
 for (const question of QUESTIONS) {
   if (DAY1_SOLUTIONS[question.id]) question.steps = DAY1_SOLUTIONS[question.id]
-  if (question.id >= 76 && question.id <= 80) question.passageId = 'railways'
+  if (question.id >= 71 && question.id <= 75) question.passageId = 'railwayTime'
+  if (question.id >= 76 && question.id <= 80) question.passageId = 'wetlands'
 }

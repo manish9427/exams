@@ -24,11 +24,12 @@ function formatScore(value) {
 
 const DI_DIRECTIONS = {
   'station-master:day-1': [
-    { from: 31, to: 35, text: 'Table DI. The table below shows the number of passengers (in thousands) travelling through five railway junctions (P, Q, R, S, and T) across four quarters of 2025.' },
-    { from: 36, to: 40, text: 'Pie Chart DI. A railway zone allocated a total maintenance budget of Rs. 1,200 crore across five heads for FY 2026–27 (total budget remains fixed): Track Renewal (30%), Electrification (25%), Signalling & Telecom (20%), Rolling Stock (15%), and Station Amenities (10%).' },
-    { from: 41, to: 45, text: 'Bar Chart Summary & Text DI. A summary bar chart records the monthly freight volume (in million tonnes) moved by a division over five months: January: 42 MT, February: 36 MT, March: 54 MT, April: 48 MT, May: 60 MT.' },
-    { from: 46, to: 50, text: 'Venn Diagram Set. In a survey of 200 railway commuters regarding the modes of transit they use: 90 use Metro (M), 80 use Bus (B), and 70 use Auto (A). 30 use both Metro and Bus, 25 use both Bus and Auto, and 20 use both Metro and Auto (each pair figure includes those who use all three). 10 commuters use all three modes (Metro, Bus, and Auto).' },
-    { from: 56, to: 60, text: 'Data Arrangement. Six railway officers — A, B, C, D, E, and F — live on six different floors of a building numbered 1 (ground floor) to 6 (top floor). C lives on floor 4. Only two officers live between C and F. A lives immediately above B. D lives on an even-numbered floor. E lives on floor 5 and does not live on the topmost floor.' },
+    { from: 31, to: 34, text: 'Table DI. The table below records daily operational metrics across four railway divisions during a peak week (Trains Scheduled / On-Time Trains / Freight Tonnes (k) / Delay Incidents): North 250/220/180/12; South 200/185/150/8; East 300/255/240/18; West 150/138/130/6.' },
+    { from: 35, to: 38, text: 'Pie Chart DI. A station modernization budget of Rs. 120 crore remains fixed across five heads: Signaling (25%), Track Renewal (30%), Passenger Amenities (20%), Yard Automation (15%), and Safety Audits (10%).' },
+    { from: 39, to: 42, text: 'Bar Chart & Text / Caselet DI. Daily ticket-counter sales (in thousand Rs.) at four terminals: Terminal A = 480, Terminal B = 600, Terminal C = 360, Terminal D = 560. Digital kiosks account for 40% of sales at A and B, and 25% at C and D.' },
+    { from: 43, to: 46, text: 'Line Graph DI. Dual-line graph of average passenger occupancy (in thousands) for Express (E) and Suburban (S) corridors, 2022–2026 — Express: 120, 132, 150, 165, 180; Suburban: 170, 198, 210, 231, 240.' },
+    { from: 47, to: 50, text: 'Venn Diagram Set. In a survey of 200 station staff certified in Signals (S), Tracks (T), and Safety (F): n(S) = 90, n(T) = 80, n(F) = 70. 30 are certified in both Signals and Tracks, 25 in both Tracks and Safety, and 20 in both Signals and Safety (each pair figure includes those certified in all three). 10 staff are certified in all three modules.' },
+    { from: 56, to: 60, text: 'Data Arrangement. Six officers — A, B, C, D, E, and F — live on floors 1 to 6 of a building (Floor 1 = bottom, Floor 6 = top). C lives on an even floor above 2. A lives immediately above B. D lives on Floor 1. E lives on a higher floor than F, and F is not on Floor 2. B is not on Floor 3. E lives on floor 5.' },
   ],
 }
 

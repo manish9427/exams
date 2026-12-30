@@ -121,19 +121,25 @@ test('Day 1 bank is complete and its corrections are applied', async () => {
   assert.equal(QUESTIONS.filter((question) => question.section === 'dataAnalysis').length, 30)
   assert.equal(QUESTIONS.filter((question) => question.section === 'logical').length, 20)
   assert.equal(QUESTIONS.filter((question) => question.section === 'mental').length, 20)
-  assert.ok(PASSAGES.railways)
+  assert.ok(PASSAGES.railwayTime)
+  assert.ok(PASSAGES.wetlands)
   assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
+  for (let id = 71; id <= 75; id++) assert.equal(QUESTIONS.find((question) => question.id === id).passageId, 'railwayTime')
+  for (let id = 76; id <= 80; id++) assert.equal(QUESTIONS.find((question) => question.id === id).passageId, 'wetlands')
 
-  const q14 = QUESTIONS.find((question) => question.id === 14)
-  const q53 = QUESTIONS.find((question) => question.id === 53)
-  const q55 = QUESTIONS.find((question) => question.id === 55)
-  const q61 = QUESTIONS.find((question) => question.id === 61)
-
-  assert.ok(q14.text.includes('2x + 3y = 12'))
-  assert.equal(q14.answer, 1)
-  assert.equal(q53.options[2], 'Either Statement I alone or Statement II alone is sufficient')
-  assert.equal(q55.options[2], 'Either Statement I alone or Statement II alone is sufficient')
-  assert.equal(q61.answer, 1)
+  const byId = (id) => QUESTIONS.find((question) => question.id === id)
+  // Documented corrections (see header of day1Pdf.js).
+  assert.equal(byId(12).options[0], '405')
+  assert.equal(byId(12).answer, 0)
+  assert.equal(byId(33).options[2], '88.7%')
+  assert.equal(byId(33).answer, 2)
+  assert.equal(byId(60).options[2], 'F and E')
+  assert.ok(byId(92).text.includes('RAIL = 40'))
+  assert.equal(byId(92).options[0], '33')
+  assert.equal(byId(92).answer, 0)
+  assert.equal(byId(97).options[2], 'Cannot be determined')
+  assert.equal(byId(97).answer, 2)
+  assert.equal(byId(61).answer, 1)
 })
 
 test('topic tags resolve for Day 1 questions', async () => {
@@ -163,10 +169,11 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   const day1 = getExam('station-master', 'day-1')
 
   assert.equal(topicOf(day1, 1), 'Number System')
-  assert.equal(topicOf(day1, 21), 'Power')
+  assert.equal(topicOf(day1, 21), 'Units & Measurements')
   assert.equal(topicOf(day1, 28), 'Heat & Temperature')
   assert.equal(topicOf(day1, 49), 'Venn Diagrams')
-  assert.equal(topicOf(day1, 95), 'Coding-Decoding')
+  assert.equal(topicOf(day1, 93), 'Coding-Decoding')
+  assert.equal(topicOf(day1, 95), 'Ranking & Arrangements')
   assert.equal(topicOf(day1, 96), 'Ranking & Arrangements')
   assert.equal(day1.questions.length, 100)
   // Every badge is short (<= 30 chars) so it stays readable next to the question.
@@ -182,7 +189,8 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
     'Units & Measurements', 'Density', 'Power', 'Potential Energy', 'Kinetic Energy', 'Friction',
     'Average Speed', 'Average Velocity', 'Relative Velocity', 'Heat & Temperature',
     'Basic Electricity', 'Levers & Simple Machines', 'Data Interpretation', 'Pie Chart',
-    'Bar Chart', 'Venn Diagrams', 'Data Sufficiency', 'Data Arrangement', 'Binary Logic',
+    'Bar Chart', 'Line Graph', 'Trigonometry', 'Probability', 'Indices', 'Mass, Weight & Density',
+    'Venn Diagrams', 'Data Sufficiency', 'Data Arrangement', 'Binary Logic',
     'Syllogism', 'Clocks', 'Calendars', 'Assumptions', 'Blood Relations', 'Logic Puzzles',
     'Reading Comprehension',
   ]
@@ -210,24 +218,27 @@ test('syllabus text matches CEN 08/2026 §15.1 exactly', async () => {
   assert.ok(OFFICIAL_SYLLABUS_NOTES.some((note) => note.includes('UR-40%, EWS-40%, OBC (Non creamy layer) -30%, SC-30%, ST-25%')))
 })
 
-test('Day 1 DI visuals are a table, pie, bar chart and Venn with the paper data', async () => {
+test('Day 1 DI visuals are a table, pie, bar chart, line graph and Venn with the paper data', async () => {
   const { VISUALS } = await import('./visuals.js')
   const day1 = VISUALS['station-master:day-1']
 
   assert.equal(day1[31].type, 'table')
-  assert.deepEqual(day1[31].rows[2], ['R', '60', '55', '50', '75'])
-  assert.equal(day1[36].type, 'pie')
-  assert.deepEqual(day1[36].slices.map((s) => s.value), [30, 25, 20, 15, 10])
-  assert.equal(day1[41].type, 'bar')
-  assert.deepEqual(day1[41].values, [42, 36, 54, 48, 60])
-  assert.equal(day1[46].type, 'venn3')
+  assert.deepEqual(day1[31].rows[1], ['South', '200', '185', '150', '8'])
+  assert.equal(day1[35].type, 'pie')
+  assert.deepEqual(day1[35].slices.map((s) => s.value), [25, 30, 20, 15, 10])
+  assert.equal(day1[39].type, 'bar')
+  assert.deepEqual(day1[39].values, [480, 600, 360, 560])
+  assert.equal(day1[43].type, 'line')
+  assert.deepEqual(day1[43].series[0].values, [120, 132, 150, 165, 180])
+  assert.deepEqual(day1[43].series[1].values, [170, 198, 210, 231, 240])
+  assert.equal(day1[47].type, 'venn3')
   assert.equal(day1[52], undefined)
 })
 
-test('Day 1 Q46 Venn regions sum to the survey totals', async () => {
+test('Day 1 Q47 Venn regions sum to the survey totals', async () => {
   const { VISUALS } = await import('./visuals.js')
 
-  const venn = VISUALS['station-master:day-1'][46]
+  const venn = VISUALS['station-master:day-1'][47]
   const v = venn.values
   assert.equal(v.aOnly + v.abOnly + v.acOnly + v.all, 90)
   assert.equal(v.bOnly + v.abOnly + v.bcOnly + v.all, 80)
