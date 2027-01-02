@@ -38,7 +38,7 @@ export const ETO_SYLLABUS_SECTIONS = [
     id: 'eto-electronics',
     name: 'Electronics, Power Systems & Control',
     short: 'Section 2',
-    count: 21,
+    count: 11,
     text: [
       '8. Signals and Systems — Representation of continuous and discrete-time signals; shifting and scaling operations; linear, time-invariant and casual systems; Fourier series representation of continuous periodic signals; sampling theorem; Fourier, Laplace and Z transforms.',
       '10. Power Systems — Basic power generation concepts; transmission line models and performance; cable performance insulation; corona and radio interference; distribution systems; per-unit quantities; bus impedance and admittance matrices; load flow; voltage control; power factor correction; economic operation; symmetrical components; fault analysis.',
@@ -58,7 +58,7 @@ export const ETO_SYLLABUS_SECTIONS = [
     id: 'eto-aptitude',
     name: 'English & Aptitude',
     short: 'Section 3',
-    count: 0,
+    count: 10,
     text: [
       '17. ENGLISH — Sentence Completion; Grammar; Vocabulary; Comprehension.',
       '18. APTITUDE — Qualitative reasoning; Quantitative reasoning; Abstract reasoning; Spatial reasoning; Logical reasoning - ability to draw logical conclusions based on statements or arguments.',
@@ -113,6 +113,12 @@ export const SECTIONS = [
       'Control Systems',
       'Power Electronics',
     ],
+  },
+  {
+    id: 'etoAptitude',
+    name: 'English & Aptitude',
+    short: 'English & Aptitude',
+    topics: ['English & Comprehension', 'Quantitative Aptitude', 'Logical Reasoning', 'Reading Comprehension'],
   },
 ]
 

@@ -6,10 +6,12 @@ import { ETO_SOLUTIONS } from './etoSolutions.js'
 // Electronics): General & AC/DC circuits, Electronics (rectifiers), Batteries,
 // Measuring Instruments, Air-conditioning, Electric Circuits & Fields,
 // Signals & Systems, Electrical Machines, Power Systems, Protection, Control
-// Systems, Measurements, Analog/Digital & Power Electronics, English and
-// Aptitude. No original question paper was supplied, so questions are
-// authored from the syllabus formulas and concepts; answers are derived and
-// independently verified.
+// Systems, Measurements, Analog/Digital & Power Electronics, plus ENGLISH
+// (§17: Sentence Completion, Grammar, Vocabulary, Comprehension) and
+// APTITUDE (§18: Qualitative, Quantitative, Abstract, Spatial and Logical
+// reasoning) as Q91–100. No original question paper was supplied, so
+// questions are authored from the syllabus formulas and concepts; answers
+// are derived and independently verified.
 
 export const PASSAGES = {
   etoSafety: {
@@ -122,16 +124,16 @@ export const QUESTIONS = [
   Q(88, E, "Closed-loop control improves stability and reduces error using:", ["open-loop feed", "manual adjustment", "hysteresis", "negative feedback"], 3, "Negative feedback compares output with set point."),
   Q(89, E, "Sustained steady-state error in proportional-only control (offset) is eliminated by adding:", ["integral action", "derivative action", "more gain", "a filter"], 0, "Integral action removes offset."),
   Q(90, E, "Continuous unwanted oscillation of a controlled variable is called:", ["offset", "deviation", "hunting", "drift"], 2, "Hunting is continuous unwanted oscillation around set point."),
-  Q(91, E, "By the Nyquist sampling theorem, aliasing is avoided when:", ["fs = fmax", "fs ≥ 2·fmax", "fs < fmax", "fs = 0"], 1, "Nyquist: fs ≥ 2fmax prevents aliasing."),
-  Q(92, E, "Discrete-time signals are analyzed using the:", ["Fourier transform", "Laplace transform", "Hilbert transform", "Z-transform"], 3, "Z-transform analyzes discrete-time signals (z-plane)."),
-  Q(93, E, "Stability analysis of continuous-time systems (s-plane) uses the:", ["Laplace transform", "Z-transform", "Fourier series", "sampling theorem"], 0, "Laplace transform handles continuous-time stability."),
-  Q(94, E, "A causal system is one whose output depends only on:", ["future inputs", "initial conditions only", "present and past inputs", "random noise"], 2, "Causal: output depends on present and past inputs only."),
-  Q(95, E, "A Pt100 RTD measures:", ["pressure", "temperature", "displacement", "current"], 1, "RTD (Pt100) and thermocouples measure temperature."),
-  Q(96, E, "An ideal op-amp has:", ["zero input impedance", "zero gain", "finite bandwidth", "infinite input impedance"], 3, "Ideal op-amp: infinite input impedance, infinite gain, zero output impedance."),
-  Q(97, E, "An inverting amplifier has Rf = 100 kΩ and Rin = 10 kΩ. Its voltage gain is:", ["−10", "+10", "−0.1", "+1.1"], 0, "Av = −Rf/Rin = −100/10 = −10."),
-  Q(98, E, "A non-inverting amplifier has Rf = 47 kΩ and Rin = 10 kΩ. Its voltage gain is:", ["4.7", "−4.7", "5.7", "1.21"], 2, "Av = 1 + Rf/Rin = 1 + 4.7 = 5.7."),
-  Q(99, E, "The universal logic gates are:", ["AND and OR", "NAND and NOR", "XOR and XNOR", "NOT only"], 1, "NAND and NOR are universal gates."),
-  Q(100, E, "A multiplexer (MUX):", ["adds many inputs", "demultiplexes one to many", "inverts the signal", "selects one of many inputs to a single output"], 3, "A MUX selects one input to a single output.", 'etoSafety'),
+  Q(91, A, "Sentence completion: The ETO must ensure that the switchboard is properly _____ before energising it.", ["earthed", "isolated", "painted", "labelled"], 0, "Circuits are earthed before energising so that fault current has a safe path to ground."),
+  Q(92, A, "Choose the grammatically correct sentence:", ["The ETO maintains the switchboard.", "The ETO maintain the switchboard.", "The ETO maintaining the switchboard.", "The ETO had maintained switchboard."], 0, "Singular subject “the ETO” takes the singular verb “maintains”."),
+  Q(93, A, "Fill in the blank: The output power depends ___ the load.", ["with", "on", "at", "upon of"], 1, "“Depends on” is the correct preposition."),
+  Q(94, A, "The antonym of “vigilant” is:", ["watchful", "alert", "negligent", "careful"], 2, "Vigilant (watchful) is the opposite of negligent (careless)."),
+  Q(95, A, "The synonym of “cautious” is:", ["reckless", "careful", "hasty", "careless"], 1, "“Cautious” means careful."),
+  Q(96, A, "A ship's daily fuel consumption rises from 50 MT to 55 MT. The percentage increase is:", ["5%", "10%", "15%", "55%"], 1, "(55−50)/50 × 100 = 10%."),
+  Q(97, A, "Rs. 15,000 is shared between A and B in the ratio 3 : 2. A's share is:", ["Rs. 9,000", "Rs. 6,000", "Rs. 7,500", "Rs. 3,000"], 0, "Total parts = 5; A = 15,000 × 3/5 = Rs. 9,000."),
+  Q(98, A, "A launch covers 60 km at 48 km/h. The time taken is:", ["1 hour", "1.25 hours", "1.5 hours", "0.8 hour"], 1, "Time = distance/speed = 60/48 = 1.25 hours."),
+  Q(99, A, "In a mirror image:", ["top and bottom interchange", "left and right interchange", "front and back interchange", "nothing changes"], 1, "Mirror images flip left and right."),
+  Q(100, A, "Main idea: What does the passage mainly stress about the ETO's role?", ["Speed of repairs above all else", "Redundancy, backups and safety-first continuity", "Replacing engineers with automation", "Avoiding all electrical work"], 1, "The passage stresses continuity through redundancy and backups, with safety first.", 'etoSafety'),
 ]
 
 for (const question of QUESTIONS) {

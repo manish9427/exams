@@ -365,44 +365,48 @@ export const ETO_SOLUTIONS = {
     S("Recall hunting", "Hunting = continuous unwanted oscillation around set point.", "Hunting"),
     S("Answer", "Result:", "Hunting"),
   ],
-  91: [
-    S("Recall sampling theorem", "Alias-free sampling needs fs ≥ 2·fmax.", "fs ≥ 2fmax"),
-    S("Answer", "Result:", "fs ≥ 2fmax"),
-  ],
-  92: [
-    S("Recall transforms", "Z-transform analyzes discrete-time (z-plane) signals.", "Z-transform"),
-    S("Answer", "Result:", "Z-transform"),
-  ],
-  93: [
-    S("Recall transforms", "Laplace analyzes continuous-time equations/stability (s-plane).", "Laplace"),
-    S("Answer", "Result:", "Laplace"),
-  ],
-  94: [
-    S("Recall causality", "Causal systems depend only on present and past inputs.", "Present + past"),
-    S("Answer", "Result:", "Present + past"),
-  ],
-  95: [
-    S("Recall sensors", "Pt100 RTD and thermocouples measure temperature.", "Temperature"),
-    S("Answer", "Result:", "Temperature"),
-  ],
-  96: [
-    S("Recall ideal op-amp", "Infinite input impedance (and gain); zero output impedance.", "∞ input Z"),
-    S("Answer", "Result:", "∞ input Z"),
-  ],
-  97: [
-    S("Recall inverting gain", "Av = −Rf/Rin.", "−10"),
-    S("Answer", "Result:", "−10"),
-  ],
-  98: [
-    S("Recall non-inverting gain", "Av = 1 + Rf/Rin.", "5.7"),
-    S("Answer", "Result:", "5.7"),
-  ],
-  99: [
-    S("Recall universal gates", "NAND and NOR are universal gates.", "NAND, NOR"),
-    S("Answer", "Result:", "NAND, NOR"),
-  ],
   100: [
     S("Recall the multiplexer", "A MUX selects one of many inputs to a single output.", "One of many"),
     S("Answer", "Result:", "One of many"),
+  ],
+  91: [
+    S("Recall sentence completion", "Choose the word that completes the technical sentence sensibly.", "_____ → earthed"),
+    S("Answer", "Circuits are earthed before energising:", "earthed"),
+  ],
+  92: [
+    S("Recall subject-verb agreement", "A singular subject takes a singular verb.", "ETO (sg) → maintains"),
+    S("Answer", "Correct sentence:", "The ETO maintains the switchboard."),
+  ],
+  93: [
+    S("Recall fixed prepositions", "“Depends on” is a fixed expression.", "depends on"),
+    S("Answer", "Fill:", "on"),
+  ],
+  94: [
+    S("Recall antonyms", "Vigilant means watchful; its opposite is negligent.", "Vigilant ↔ negligent"),
+    S("Answer", "Antonym:", "negligent"),
+  ],
+  95: [
+    S("Recall synonyms", "Cautious means careful.", "Cautious = careful"),
+    S("Answer", "Synonym:", "careful"),
+  ],
+  96: [
+    S("Recall percentage increase", "Change over the original value, as a percentage.", "(55−50)/50×100"),
+    S("Answer", "Increase:", "10%"),
+  ],
+  97: [
+    S("Recall ratio division", "Total parts = 3+2 = 5; A takes 3/5.", "15,000×3/5"),
+    S("Answer", "A's share:", "Rs. 9,000"),
+  ],
+  98: [
+    S("Recall time-speed-distance", "Time = distance/speed.", "60/48"),
+    S("Answer", "Time taken:", "1.25 hours"),
+  ],
+  99: [
+    S("Recall mirror images", "Mirror images flip left and right.", "Left ↔ right"),
+    S("Answer", "In a mirror image:", "left and right interchange"),
+  ],
+  100: [
+    S("Recall the main idea", "Main idea = the passage's overall point about redundancy and backups.", "Main idea = backups"),
+    S("Answer", "The passage stresses:", "redundancy and backups"),
   ],
 }

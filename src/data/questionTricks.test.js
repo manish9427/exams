@@ -212,7 +212,9 @@ test('ETO bank is complete with no negative marking', async () => {
 
   assert.equal(QUESTIONS.length, 100)
   assert.equal(QUESTIONS.filter((question) => question.section === 'etoCore').length, 79)
-  assert.equal(QUESTIONS.filter((question) => question.section === 'etoElectronics').length, 21)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'etoElectronics').length, 11)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'etoAptitude').length, 10)
+  assert.equal(QUESTIONS.find((question) => question.id === 100).passageId, 'etoSafety')
   assert.ok(PASSAGES.etoSafety)
   assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
 
@@ -224,6 +226,9 @@ test('ETO bank is complete with no negative marking', async () => {
   assert.equal(topicOf(1), 'General Electrical Engineering')
   assert.equal(topicOf(59), 'Electrical Machines')
   assert.equal(topicOf(88), 'Control Systems')
+  assert.equal(topicOf(92), 'English & Comprehension')
+  assert.equal(topicOf(96), 'Quantitative Aptitude')
+  assert.equal(topicOf(100), 'Reading Comprehension')
   assert.ok(eto.questions.every((question) => topicOf(question.id).length <= 30))
 })
 
