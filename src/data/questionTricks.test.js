@@ -211,11 +211,9 @@ test('ETO bank is complete with no negative marking', async () => {
   const { getTopicOfQuestion } = await import('./topics.js')
 
   assert.equal(QUESTIONS.length, 100)
-  assert.equal(QUESTIONS.filter((question) => question.section === 'etoCore').length, 57)
-  assert.equal(QUESTIONS.filter((question) => question.section === 'etoElectronics').length, 30)
-  assert.equal(QUESTIONS.filter((question) => question.section === 'etoAptitude').length, 13)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'etoCore').length, 79)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'etoElectronics').length, 21)
   assert.ok(PASSAGES.etoSafety)
-  assert.equal(QUESTIONS.find((question) => question.id === 100).passageId, 'etoSafety')
   assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
 
   const eto = getExam('anglo-eastern-eto', 'mock-1')
@@ -223,10 +221,20 @@ test('ETO bank is complete with no negative marking', async () => {
   assert.equal(eto.durationSeconds, 7200)
   assert.equal(eto.questions.length, 100)
   const topicOf = (id) => getTopicOfQuestion(eto.questions.find((question) => question.id === id), eto)
-  assert.equal(topicOf(1), 'AC/DC Circuits & Power')
-  assert.equal(topicOf(39), 'Electrical Machines')
-  assert.equal(topicOf(95), 'Quantitative Aptitude')
+  assert.equal(topicOf(1), 'General Electrical Engineering')
+  assert.equal(topicOf(59), 'Electrical Machines')
+  assert.equal(topicOf(88), 'Control Systems')
   assert.ok(eto.questions.every((question) => topicOf(question.id).length <= 30))
+})
+
+test('ETO syllabus notes match the official Online Entrance Test pattern', async () => {
+  const { ETO_SYLLABUS_NOTES } = await import('./eto.js')
+  const notes = ETO_SYLLABUS_NOTES.join('\n')
+  assert.ok(notes.includes('"online entrance test" consists of two parts [Total 3 hours]'))
+  assert.ok(notes.includes('Maths, Physics, Chemistry, English, Aptitude and General Knowledge (+ "Electrical Engineering topics" for ETO candidates) [Duration: 2 Hours]'))
+  assert.ok(notes.includes('Total 100 marks (Negative marking applies only for DNS candidates, No negative marking for GME/ETO candidates)'))
+  assert.ok(notes.includes('degree level for GME and ETO candidates'))
+  assert.ok(notes.includes('Part - 2 | Psy Test: "Personality based questions" [Duration: 1 Hour]'))
 })
 
 test('syllabus text matches CEN 08/2026 §15.1 exactly', async () => {

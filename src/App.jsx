@@ -374,7 +374,7 @@ export default function App() {
               value: day.id,
               label: `${day.label} — ${day.subtitle}`,
               meta: `${day.questions.length} Q`,
-              sub: examConfig.id === 'anglo-eastern-eto' ? '57 + 30 + 13 · 120 min' : '60 + 20 + 20 · 120 min',
+              sub: examConfig.id === 'anglo-eastern-eto' ? '79 + 21 · 120 min' : '60 + 20 + 20 · 120 min',
             }))}
           />
         )}

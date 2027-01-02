@@ -61,7 +61,7 @@ export const EXAMS = [
     passages: etoPassages,
     questions: etoQuestions,
     patternNote:
-      'Total Duration: 120 minutes | Total Questions: 100 | No negative marking — attempt all 100 questions. Sections: Core Electrical & Machines (57), Electronics, Power Systems & Control (30), English & Aptitude (13).',
+      'Online Entrance Test (total 3 hours): Part - 1 is 2 hours / 100 marks at degree level for ETO candidates (Maths, Physics, Chemistry, English, Aptitude, General Knowledge + Electrical Engineering topics; no negative marking for GME/ETO), followed by Part - 2 Psy Test ("personality based questions", 1 hour).',
     showSelectionProcess: false,
     days: [
       {
