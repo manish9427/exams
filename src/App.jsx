@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EXAMS, DEFAULT_EXAM_ID, DEFAULT_DAY_ID, getExam } from './data/exams.js'
 import { OFFICIAL_SYLLABUS_SECTIONS, OFFICIAL_SYLLABUS_NOTES } from './data/stationMaster.js'
+import { ETO_SYLLABUS_SECTIONS, ETO_SYLLABUS_NOTES } from './data/eto.js'
 import {
   formatQuestionRanges,
   getQuestionsForTopic,
@@ -373,7 +374,7 @@ export default function App() {
               value: day.id,
               label: `${day.label} — ${day.subtitle}`,
               meta: `${day.questions.length} Q`,
-              sub: '60 + 20 + 20 · 120 min',
+              sub: examConfig.id === 'anglo-eastern-eto' ? '57 + 30 + 13 · 120 min' : '60 + 20 + 20 · 120 min',
             }))}
           />
         )}
@@ -619,7 +620,11 @@ function InstructionsScreen({
           <div className="rail-badge">{exam.id === 'cat' ? 'CAT' : 'RRB'}</div>
           <div>
             <p className="eyebrow">
-              {exam.id === 'cat' ? 'Management Aptitude Test' : 'Railway Recruitment Board'}
+              {exam.id === 'anglo-eastern-eto'
+                ? 'Merchant Navy Sponsorship Preparation'
+                : exam.id === 'cat'
+                  ? 'Management Aptitude Test'
+                  : 'Railway Recruitment Board'}
             </p>
             <h1>{exam.name}<br />Online Mock Test</h1>
             {exam.activeDay && (
@@ -647,7 +652,7 @@ function InstructionsScreen({
           </div>
           <div className="info-card">
             <span className="info-label">Negative Marking</span>
-            <strong>{exam.negativeLabel} mark</strong>
+            <strong>{exam.negativeMarking ? `${exam.negativeLabel} mark` : 'None'}</strong>
           </div>
         </section>
 
@@ -658,7 +663,7 @@ function InstructionsScreen({
           </h2>
           <p className="pattern-note">{exam.patternNote}</p>
           <div className="syllabus-grid">
-            {OFFICIAL_SYLLABUS_SECTIONS.map((s, i) => (
+            {(exam.id === 'anglo-eastern-eto' ? ETO_SYLLABUS_SECTIONS : OFFICIAL_SYLLABUS_SECTIONS).map((s, i) => (
               <div className="syllabus-card" key={s.id}>
                 <div className="syllabus-card-head">
                   <span className="pattern-index">{i + 1}</span>
@@ -681,7 +686,7 @@ function InstructionsScreen({
               </div>
             ))}
           </div>
-          {OFFICIAL_SYLLABUS_NOTES.map((note) => (
+          {(exam.id === 'anglo-eastern-eto' ? ETO_SYLLABUS_NOTES : OFFICIAL_SYLLABUS_NOTES).map((note) => (
             <p className="pattern-note syllabus-note" key={note}>{note}</p>
           ))}
         </section>
@@ -712,9 +717,15 @@ function InstructionsScreen({
               from the passage, not from outside knowledge.
             </li>
             <li>
-              Each correct answer awards <b>+{exam.marksPerQuestion} mark</b>. Each wrong
-              answer carries <b>{exam.negativeLabel} mark</b>
-              {exam.id === 'cat' ? ' for MCQs; TITA questions have no negative marking.' : '.'}
+              Each correct answer awards <b>+{exam.marksPerQuestion} mark</b>.{' '}
+              {exam.negativeMarking ? (
+                <>
+                  Each wrong answer carries <b>{exam.negativeLabel} mark</b>
+                  {exam.id === 'cat' ? ' for MCQs; TITA questions have no negative marking.' : '.'}
+                </>
+              ) : (
+                <>There is <b>no negative marking</b> — attempt all questions.</>
+              )}
             </li>
             {exam.sectionTimeLimit && (
               <li>
@@ -1145,8 +1156,8 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
                 <LensButton text={currentQuestion.text} />
                 <div className="marks-meta">
                   <span className="marks-positive">+{exam.marksPerQuestion}</span>
-                  <span className={currentQuestion.type === 'tita' ? 'marks-tita' : 'marks-negative'}>
-                    {currentQuestion.type === 'tita' ? 'No negative' : `−${exam.negativeLabel}`}
+                  <span className={currentQuestion.type === 'tita' || !exam.negativeMarking ? 'marks-tita' : 'marks-negative'}>
+                    {currentQuestion.type === 'tita' || !exam.negativeMarking ? 'No negative' : `−${exam.negativeLabel}`}
                   </span>
                 </div>
               </div>
@@ -1365,9 +1376,15 @@ function ExamScreen({ exam, candidate, examId, dayId, startAtId, resumeSession, 
             </div>
             <ol>
               <li>
-                Each question carries {exam.marksPerQuestion} mark; {exam.negativeLabel} mark is
-                deducted for a wrong answer
-                {exam.id === 'cat' ? ' (MCQs only — TITA has no negative marking).' : '.'}
+                Each question carries {exam.marksPerQuestion} mark;{' '}
+                {exam.negativeMarking ? (
+                  <>
+                    {exam.negativeLabel} mark is deducted for a wrong answer
+                    {exam.id === 'cat' ? ' (MCQs only — TITA has no negative marking).' : '.'}
+                  </>
+                ) : (
+                  'there is no negative marking — attempt all questions.'
+                )}
               </li>
               {exam.sectionTimeLimit && (
                 <li>Each section has {exam.sectionTimeLimit / 60} minutes and advances automatically.</li>

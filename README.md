@@ -13,7 +13,7 @@ Production build: `npm run build`. Unit tests: `npm test`.
 
 ## Day-wise practice
 
-The navbar has a **Choose Exam** dropdown (currently RRB Station Master, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
+The navbar has a **Choose Exam** dropdown (RRB Station Master and Anglo-Eastern ETO, with a disabled "More exams coming soon" placeholder) next to the identically styled **Practice Day** dropdown:
 
 - **Day 1** — questions from the attached `RRB Station Master CEN No. 08_2026 — Day 1 Mock Test.pdf` (`src/data/day1Pdf.js`), 17-page paper (paper code SM-2026-MOCK-DAY-1, Easy-to-Moderate Graduate Level) with the same 30/30/20/20 pattern (Mathematics Q1–20 / Physics Q21–30; Logical Reasoning Q61–70 plus two 5-question RC passages Q71–80), DI data sets (divisions table, Rs. 120-crore budget pie chart, ticket-sales bar chart + caselet, Express/Suburban line graph, certification Venn, Data Sufficiency and floor Data Arrangement), formula-first solutions, and short per-question topic badges. This is now the only practice day (Days 2–6 removed).
 
@@ -25,6 +25,7 @@ Keying notes are documented at the top of each bank:
 - Day 1 Q56–60 directions add "E lives on floor 5" so the floor arrangement is unique (D–B–A–F–E–C); as printed a second arrangement (D–B–A–C–F–E) also satisfied the clues, and Q60 option C is corrected "E and A" → "F and E".
 - Day 1 Q92 corrects RAIL = 54 → 40 (18+1+9+12 per the stated sum-of-positions rule) and option A 36 → 33, since GATE = 7+1+20+5 = 33.
 - Day 1 Q97 corrects option C "F" → "Cannot be determined", since E and F are interchangeable opposite B and no such option was printed.
+- **Anglo-Eastern ETO** — authored mock from the official 18-section syllabus study guide (`src/data/etoPdf.js`, `src/data/eto.js`), 100 marks / 120 minutes / no negative marking: Core Electrical & Machines (Q1–60: AC/DC circuits, batteries, measurements, transformers, DC/induction/synchronous machines, protection), Electronics, Power Systems & Control (Q61–87), English & Aptitude (Q88–100, with a short RC passage on Q100). Formula-first solutions in `src/data/etoSolutions.js`, short topic badges in `src/data/etoTopics.js`.
 
 
 The papers use the official sections: Basic Science & Mathematics (30), Data Analysis & Interpretation (30), Logical Capability (20) and Mental Reasoning (20), with derived answer keys, their charts/tables/RC passages, and formula-first step-by-step explanations.
@@ -40,8 +41,9 @@ The papers use the official sections: Basic Science & Mathematics (30), Data Ana
 ## Data files
 
 - `src/data/stationMaster.js` — sections and exam constants
-- `src/data/day1Pdf.js`, `src/data/day1Solutions.js` — Day 1 question bank and formula-first solutions
+- `src/data/day1Pdf.js`, `src/data/day1Solutions.js` — Day 1 (Station Master) question bank and formula-first solutions
 - `src/data/day1Topics.js` — per-question topic tags
+- `src/data/eto.js`, `src/data/etoPdf.js`, `src/data/etoSolutions.js`, `src/data/etoTopics.js` — Anglo-Eastern ETO sections/syllabus, question bank, solutions and topic tags
 - `src/data/exams.js` — exam/day registry
 - `src/data/visuals.js`, `src/components/Visual.jsx` — charts, tables, Venn and other visuals
 - `src/data/questionTopics.js`, `src/data/topics.js` — paper-specific topic tags and quizzes

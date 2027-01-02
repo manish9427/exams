@@ -44,6 +44,9 @@ export function getTopicOfQuestion(q, exam) {
   if (q.section === 'varc') return 'Verbal Ability'
   if (q.section === 'dilr') return 'Data Interpretation & Statistics'
   if (q.section === 'qa') return mathTopic(q) || 'Quantitative Ability'
+  // Exams with fully tagged topics (ETC) always resolve above; any untagged
+  // question in a tagged-day exam falls back by section keyword match.
+  if (q.section.startsWith('eto')) return mathTopic(q) || 'Theory'
   return mathTopic(q) || 'Basic Science'
 }
 

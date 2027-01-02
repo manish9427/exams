@@ -6,9 +6,20 @@ import {
   NEGATIVE_MARKING_LABEL as smNegativeLabel,
 } from './stationMaster.js'
 import {
+  SECTIONS as etoSections,
+  EXAM_DURATION_SECONDS as etoDuration,
+  MARKS_PER_QUESTION as etoMarks,
+  NEGATIVE_MARKING as etoNegative,
+  NEGATIVE_MARKING_LABEL as etoNegativeLabel,
+} from './eto.js'
+import {
   PASSAGES as day1PdfPassages,
   QUESTIONS as day1PdfQuestions,
 } from './day1Pdf.js'
+import {
+  PASSAGES as etoPassages,
+  QUESTIONS as etoQuestions,
+} from './etoPdf.js'
 export const EXAMS = [
   {
     id: 'station-master',
@@ -33,6 +44,32 @@ export const EXAMS = [
         subtitle: 'Full-length mock test',
         questions: day1PdfQuestions,
         passages: day1PdfPassages,
+      },
+    ],
+  },
+  {
+    id: 'anglo-eastern-eto',
+    name: 'Anglo-Eastern ETO',
+    shortName: 'ETO',
+    tagline: 'ETO Entrance · 100 Marks',
+    durationSeconds: etoDuration,
+    sectionTimeLimit: null,
+    marksPerQuestion: etoMarks,
+    negativeMarking: etoNegative,
+    negativeLabel: etoNegativeLabel,
+    sections: etoSections,
+    passages: etoPassages,
+    questions: etoQuestions,
+    patternNote:
+      'Total Duration: 120 minutes | Total Questions: 100 | No negative marking — attempt all 100 questions. Sections: Core Electrical & Machines (57), Electronics, Power Systems & Control (30), English & Aptitude (13).',
+    showSelectionProcess: false,
+    days: [
+      {
+        id: 'mock-1',
+        label: 'Mock 1',
+        subtitle: 'Full-length mock test',
+        questions: etoQuestions,
+        passages: etoPassages,
       },
     ],
   },

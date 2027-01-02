@@ -1,0 +1,42 @@
+// Per-question topic tags for the ETO Mock Test (ETO-2026-01).
+// Short, specific labels (subtopics of the official syllabus sections) so the
+// per-question topic badge stays readable; see ETO_SYLLABUS_SECTIONS in eto.js
+// for the full syllabus wording.
+export const ETO_TOPICS = {
+  "anglo-eastern-eto:mock-1": {
+    "1": "AC/DC Circuits & Power", "2": "AC/DC Circuits & Power", "3": "AC/DC Circuits & Power",
+    "4": "AC/DC Circuits & Power", "5": "AC/DC Circuits & Power", "6": "AC/DC Circuits & Power",
+    "7": "AC/DC Circuits & Power", "8": "AC/DC Circuits & Power", "9": "AC/DC Circuits & Power",
+    "10": "AC/DC Circuits & Power", "11": "AC/DC Circuits & Power", "12": "AC/DC Circuits & Power",
+    "13": "General Electrical Engineering", "14": "General Electrical Engineering",
+    "15": "General Electrical Engineering", "16": "General Electrical Engineering",
+    "17": "Electronics & Rectifiers", "18": "Electronics & Rectifiers", "19": "Electronics & Rectifiers",
+    "20": "Electronics & Rectifiers", "21": "Electronics & Rectifiers",
+    "22": "Batteries", "23": "Batteries", "24": "Batteries", "25": "Batteries", "26": "Batteries",
+    "27": "Measurements & Instruments", "28": "Measurements & Instruments", "29": "Measurements & Instruments",
+    "30": "Measurements & Instruments", "31": "Measurements & Instruments", "32": "Measurements & Instruments",
+    "33": "Measurements & Instruments", "34": "Measurements & Instruments",
+    "35": "General Electrical Engineering", "36": "General Electrical Engineering",
+    "37": "Refrigeration", "38": "Refrigeration",
+    "39": "Electrical Machines", "40": "Electrical Machines", "41": "Electrical Machines",
+    "42": "Electrical Machines", "43": "Electrical Machines", "44": "Electrical Machines",
+    "45": "Electrical Machines", "46": "Electrical Machines", "47": "Electrical Machines",
+    "48": "Electrical Machines", "49": "Electrical Machines", "50": "Electrical Machines",
+    "51": "Electrical Machines", "52": "Electrical Machines", "53": "Electrical Machines",
+    "54": "Electrical Machines", "55": "Electrical Machines", "56": "Electrical Machines",
+    "57": "Electrical Machines", "58": "Electrical Machines", "59": "Electrical Machines", "60": "Electrical Machines",
+    "61": "Power Systems", "62": "Power Systems", "63": "Power Systems",
+    "64": "Protection & Switchgear", "65": "Protection & Switchgear", "66": "Protection & Switchgear", "67": "Protection & Switchgear",
+    "68": "Control Systems", "69": "Control Systems", "70": "Control Systems", "71": "Control Systems",
+    "72": "Signals & Systems", "73": "Signals & Systems", "74": "Signals & Systems", "75": "Signals & Systems",
+    "76": "Power Systems", "77": "Power Systems", "78": "Power Systems",
+    "79": "Power Electronics", "80": "Power Electronics", "81": "Power Electronics",
+    "82": "Power Electronics", "83": "Power Electronics", "84": "Power Electronics",
+    "85": "Power Electronics", "86": "Power Electronics", "87": "Power Electronics",
+    "88": "English & Comprehension", "89": "English & Comprehension", "90": "English & Comprehension",
+    "91": "Quantitative Aptitude", "92": "Quantitative Aptitude", "93": "Quantitative Aptitude",
+    "94": "Quantitative Aptitude", "95": "Quantitative Aptitude", "98": "Quantitative Aptitude",
+    "96": "Logical Reasoning", "97": "Logical Reasoning", "99": "Logical Reasoning",
+    "100": "Reading Comprehension",
+  },
+}

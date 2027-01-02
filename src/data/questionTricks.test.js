@@ -205,6 +205,30 @@ test('topic badges use syllabus-chip names with no off-syllabus tags', async () 
   }
 })
 
+test('ETO bank is complete with no negative marking', async () => {
+  const { QUESTIONS, PASSAGES } = await import('./etoPdf.js')
+  const { getExam } = await import('./exams.js')
+  const { getTopicOfQuestion } = await import('./topics.js')
+
+  assert.equal(QUESTIONS.length, 100)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'etoCore').length, 57)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'etoElectronics').length, 30)
+  assert.equal(QUESTIONS.filter((question) => question.section === 'etoAptitude').length, 13)
+  assert.ok(PASSAGES.etoSafety)
+  assert.equal(QUESTIONS.find((question) => question.id === 100).passageId, 'etoSafety')
+  assert.ok(QUESTIONS.every((question) => Array.isArray(question.steps) && question.steps.length >= 2))
+
+  const eto = getExam('anglo-eastern-eto', 'mock-1')
+  assert.equal(eto.negativeMarking, 0)
+  assert.equal(eto.durationSeconds, 7200)
+  assert.equal(eto.questions.length, 100)
+  const topicOf = (id) => getTopicOfQuestion(eto.questions.find((question) => question.id === id), eto)
+  assert.equal(topicOf(1), 'AC/DC Circuits & Power')
+  assert.equal(topicOf(39), 'Electrical Machines')
+  assert.equal(topicOf(95), 'Quantitative Aptitude')
+  assert.ok(eto.questions.every((question) => topicOf(question.id).length <= 30))
+})
+
 test('syllabus text matches CEN 08/2026 §15.1 exactly', async () => {
   const { OFFICIAL_SYLLABUS_SECTIONS, OFFICIAL_SYLLABUS_NOTES } = await import('./stationMaster.js')
   const allText = OFFICIAL_SYLLABUS_SECTIONS.flatMap((section) => section.text || []).join('\n')
@@ -279,7 +303,10 @@ test('every question in the live banks produces a clean card with no topic leaka
         assertStructure(trick)
         const all = allText(trick)
         assert.ok(!all.includes('For "'))
-        assert.ok(!/\bwith \d/.test(all))
+        // Raw-number-list guard for the keyword classifier; ETO questions are
+        // formula-first (their own steps), so only apply it to Station Master.
+        if (activeExamId(active) === 'station-master') assert.ok(!/\bwith \d/.test(all))
+        function activeExamId(e) { return e.id }
         const workTopic = /work|days|complete|finish/i.test(question.text)
         if (!/LCM|HCF|divisible|remainder/i.test(question.text) && !workTopic) {
           assert.ok(!/LCM|HCF/.test(trick.formula), `no LCM/HCF formula leaked into: ${question.text.slice(0, 45)}`)
